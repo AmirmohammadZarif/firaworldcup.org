@@ -1,0 +1,43 @@
+---
+/**
+ * A league marker. The hue is the league's own, used consistently everywhere
+ * a league appears so it reads as identification rather than decoration.
+ */
+interface Props {
+  league: string;
+  href?: string;
+  label?: string;
+}
+
+const { league, href, label } = Astro.props;
+
+const NAMES: Record<string, string> = {
+  challenge: "Challenge",
+  air: "Air",
+  sports: "Sports",
+  youth: "Youth",
+  simulation: "Simulation",
+};
+
+const text = label ?? NAMES[league] ?? league;
+const Tag = href ? "a" : "span";
+---
+
+<Tag
+  class="chip league-chip"
+  style={`--chip-color: var(--league-${league}, var(--ink-muted))`}
+  href={href}
+>
+  {text}
+</Tag>
+
+<style>
+  .league-chip {
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  a.league-chip:hover {
+    background: color-mix(in srgb, var(--chip-color) 12%, transparent);
+  }
+</style>

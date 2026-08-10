@@ -1,0 +1,197 @@
+---
+/**
+ * The upcoming world cup, presented as a fixture card.
+ *
+ * A federation's front page answers one question first — when and where is the
+ * next cup — so the hero is the fixture itself: dates, host, days remaining,
+ * set in the display face at poster scale. The poster art sits beside it as
+ * supporting material rather than as a backdrop with text laid over it.
+ */
+interface Props {
+  title: string;
+  startDate: Date;
+  endDate?: Date;
+  city?: string;
+  country?: string;
+  website?: string;
+  poster?: string;
+  eyebrow?: string;
+}
+
+const { title, startDate, endDate, city, country, website, poster, eyebrow = "Upcoming event" } =
+  Astro.props;
+
+const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
+  d.toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
+
+// Same month and year collapses to "16–21 July 2026".
+const sameMonth =
+  endDate &&
+  startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
+  startDate.getUTCMonth() === endDate.getUTCMonth();
+
+const dateLine = !endDate
+  ? fmt(startDate, { day: "numeric", month: "long", year: "numeric" })
+  : sameMonth
+    ? `${fmt(startDate, { day: "numeric" })}–${fmt(endDate, { day: "numeric", month: "long", year: "numeric" })}`
+    : `${fmt(startDate, { day: "numeric", month: "short" })} – ${fmt(endDate, { day: "numeric", month: "short", year: "numeric" })}`;
+
+const place = [city, country].filter(Boolean).join(", ");
+
+// Counted in whole UTC days so the number does not shift with the reader's zone.
+const DAY = 86_400_000;
+const startOfDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+const daysAway = Math.round((startOfDay(startDate) - startOfDay(new Date())) / DAY);
+const isFuture = daysAway > 0;
+---
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="fixture">
+      <p class="label eyebrow">{eyebrow}</p>
+
+      <p class="dates tabular">{dateLine}</p>
+      <h1 class="title">{title}</h1>
+      {place && <p class="place">{place}</p>}
+
+      <div class="actions">
+        {
+          website && (
+            <a class="cta" href={website} rel="noopener" target="_blank">
+              Event website
+            </a>
+          )
+        }
+        {
+          isFuture && (
+            <p class="countdown">
+              <span class="count tabular">{daysAway}</span>
+              <span class="label">{daysAway === 1 ? "day to go" : "days to go"}</span>
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      poster && (
+        <div class="poster">
+          <img src={poster} alt={`${title} poster`} width="520" height="700" fetchpriority="high" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--brand-surface);
+    color: var(--brand-on-surface);
+    padding-block: var(--space-xl);
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .fixture {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .eyebrow {
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  .dates {
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  .title {
+    font-size: var(--step-5);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.9;
+    margin-block: var(--space-2xs);
+  }
+
+  .place {
+    font-size: var(--step-1);
+    opacity: 0.82;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
+  }
+
+  .cta {
+    display: inline-block;
+    background: var(--brand-on-surface);
+    color: var(--brand-surface);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85em 1.6em;
+    border-radius: var(--radius-sm);
+    transition: transform 0.15s ease;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+  }
+
+  /* The countdown is the one figure on the page that earns display scale. */
+  .countdown {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding-inline-start: var(--space-m);
+    border-inline-start: 1px solid color-mix(in srgb, var(--brand-on-surface) 30%, transparent);
+  }
+
+  .count {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+
+  .countdown .label {
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  .poster img {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-pop);
+  }
+
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    .poster {
+      max-width: 18rem;
+    }
+  }
+</style>

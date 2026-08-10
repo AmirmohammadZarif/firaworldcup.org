@@ -1,0 +1,11 @@
+{
+  "name": "@fira/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Design tokens shared by every FIRA site",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./brand": "./brand.mjs"
+  }
+}

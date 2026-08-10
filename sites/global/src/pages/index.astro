@@ -1,0 +1,178 @@
+---
+import Base from "../layouts/Base.astro";
+import EventHero from "@fira/ui/EventHero.astro";
+import EventCard from "@fira/ui/EventCard.astro";
+import NewsCard from "@fira/ui/NewsCard.astro";
+import SectionHead from "@fira/ui/SectionHead.astro";
+import { getNews, getLeagues, getEventGroups } from "../lib/content";
+
+const [news, leagues, events] = await Promise.all([getNews(), getLeagues(), getEventGroups()]);
+
+const latest = news.slice(0, 4);
+const regional = events.regional.slice(0, 4);
+const past = events.past.slice(0, 3);
+---
+
+<Base>
+  {
+    events.featured && (
+      <EventHero
+        eyebrow={events.next ? "Upcoming event" : "Most recent event"}
+        title={events.featured.data.title}
+        startDate={events.featured.data.startDate}
+        endDate={events.featured.data.endDate}
+        city={events.featured.data.city}
+        country={events.featured.data.country}
+        website={events.featured.data.website}
+        poster={events.featured.data.poster}
+      />
+    )
+  }
+
+  <div class="wrap stack">
+    <section>
+      <SectionHead eyebrow="Competition" title="Leagues" href="/leagues" />
+      <ul class="leagues">
+        {
+          leagues.map((league) => (
+            <li style={`--hue: var(--league-${league.data.slug})`}>
+              <a href={`/leagues/${league.data.slug}`}>
+                <span class="league-name">{league.data.title}</span>
+                {league.data.summary && <span class="league-note">{league.data.summary}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <SectionHead eyebrow="Latest" title="News" href="/news" />
+      <div class="list">
+        {
+          latest.map((entry) => (
+            <NewsCard
+              href={`/news/${entry.id}`}
+              title={entry.data.title}
+              date={entry.data.date}
+              summary={entry.data.summary}
+              cover={entry.data.cover}
+              coverAlt={entry.data.coverAlt}
+              leagues={entry.data.leagues}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      regional.length > 0 && (
+        <section>
+          <SectionHead eyebrow="Around the world" title="Regional events" href="/events" />
+          <div class="grid">
+            {regional.map((event) => (
+              <EventCard
+                title={event.data.title}
+                startDate={event.data.startDate}
+                endDate={event.data.endDate}
+                city={event.data.city}
+                country={event.data.country}
+                website={event.data.website}
+                kind={event.data.kind}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      past.length > 0 && (
+        <section>
+          <SectionHead eyebrow="Archive" title="Past world cups" href="/events" />
+          <div class="grid">
+            {past.map((event) => (
+              <EventCard
+                title={event.data.title}
+                startDate={event.data.startDate}
+                endDate={event.data.endDate}
+                city={event.data.city}
+                country={event.data.country}
+                website={event.data.website}
+                kind={event.data.kind}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    padding-block: var(--space-2xl);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  /* League tiles are a row of colour-coded bars — the hue is the league's own
+     identity, carried through from the chips in the news list. */
+  .leagues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .leagues a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    height: 100%;
+    padding: var(--space-m);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: var(--stripe) solid var(--hue);
+    border-radius: var(--radius-sm);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .leagues a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raise);
+  }
+
+  .league-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    color: var(--hue);
+    line-height: 1;
+  }
+
+  .league-note {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+</style>

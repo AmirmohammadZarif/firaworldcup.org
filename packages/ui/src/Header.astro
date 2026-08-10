@@ -1,0 +1,171 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+/**
+ * Site header. Nav items are passed in rather than hard-coded so a country
+ * site can carry a different structure without forking the component.
+ */
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName: string;
+  shortName?: string;
+  tagline?: string;
+  nav: NavItem[];
+  current?: string;
+}
+
+const { siteName, shortName, tagline, nav, current } = Astro.props;
+const mark = shortName ?? siteName;
+---
+
+<header class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap bar">
+    <a class="wordmark" href="/">
+      <span class="mark">{mark}</span>
+      {tagline && <span class="tagline">{tagline}</span>}
+      <span class="visually-hidden">{siteName} — home</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current === item.href ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--brand-surface);
+    color: var(--brand-on-surface);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-surface) 70%, #000);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .skip {
+    position: absolute;
+    left: var(--space-m);
+    top: -3rem;
+    background: var(--surface);
+    color: var(--ink);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius);
+    transition: top 0.15s ease;
+    z-index: 1;
+  }
+
+  .skip:focus {
+    top: var(--space-xs);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: 4rem;
+    padding-block: var(--space-xs);
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1;
+    flex: none;
+  }
+
+  .mark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.72;
+    margin-top: 0.28rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-inline-start: auto;
+  }
+
+  .nav a {
+    display: block;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--radius-sm);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  .nav a:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--brand-on-surface) 12%, transparent);
+  }
+
+  /* The current section keeps an underline rather than a fill, so it reads as
+     position rather than as another hoverable target. */
+  .nav a[aria-current="page"] {
+    opacity: 1;
+    box-shadow: inset 0 -2px 0 currentColor;
+  }
+
+  @media (max-width: 62rem) {
+    .bar {
+      flex-wrap: wrap;
+      row-gap: var(--space-xs);
+    }
+
+    .nav {
+      order: 3;
+      width: 100%;
+      margin-inline-start: 0;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+      padding-bottom: var(--space-2xs);
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+  }
+</style>

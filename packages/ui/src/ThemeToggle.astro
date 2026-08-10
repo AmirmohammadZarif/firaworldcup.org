@@ -1,0 +1,93 @@
+---
+/**
+ * Light/dark switch. Writes data-theme on <html>, which the token layer treats
+ * as authoritative over the OS preference in both directions.
+ */
+---
+
+<button class="toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17">
+    <circle cx="12" cy="12" r="4.2" fill="currentColor"></circle>
+    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 2.6v2.4M12 19v2.4M21.4 12H19M5 12H2.6"></path>
+      <path d="M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7M18.6 18.6l-1.7-1.7M7.1 7.1L5.4 5.4"></path>
+    </g>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17">
+    <path
+      d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"
+      fill="currentColor"></path>
+  </svg>
+</button>
+
+<script is:inline>
+  // Applied before paint by the inline script in the layout head; this only
+  // handles the click and remembers the choice.
+  (() => {
+    const button = document.querySelector("[data-theme-toggle]");
+    if (!button) return;
+
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const current = root.dataset.theme ?? (prefersDark ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("fira-theme", next);
+      } catch {
+        // Private mode — the choice just won't persist.
+      }
+    });
+  })();
+</script>
+
+<style>
+  .toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    border-radius: var(--radius);
+    cursor: pointer;
+    opacity: 0.85;
+  }
+
+  .toggle:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .toggle svg {
+    grid-area: 1 / 1;
+  }
+
+  /* Show whichever icon represents the theme the click will switch *to*. */
+  .moon {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .moon {
+    display: block;
+  }
+
+  :global(:root[data-theme="dark"]) .sun {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .moon {
+      display: block;
+    }
+
+    :global(:root:not([data-theme="light"])) .sun {
+      display: none;
+    }
+  }
+</style>

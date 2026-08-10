@@ -22,3 +22,6 @@ sites/*/public/uploads/*.m4v
 
 .DS_Store
 *.log
+
+# Local editor/agent scratch config
+.claude/

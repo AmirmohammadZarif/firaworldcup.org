@@ -1,0 +1,10 @@
+{
+  "name": "@fira/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro components shared by every FIRA site",
+  "exports": {
+    "./*": "./src/*"
+  }
+}

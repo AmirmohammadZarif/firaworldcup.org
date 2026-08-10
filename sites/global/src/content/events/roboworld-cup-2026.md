@@ -1,0 +1,15 @@
+---
+title: FIRA RoboWorld Cup and Summit 2026
+startDate: 2026-07-16
+endDate: 2026-07-21
+kind: world
+city: Markham, Ontario
+country: Canada
+website: https://firacanada.ca/
+poster: /uploads/2025-09-markham-7616246398_42abf3b059_k.webp
+summary: The 31st RoboWorld Cup and Summit, hosted by the Canadian National Robotic Society.
+draft: false
+---
+
+The 31st FIRA RoboWorld Cup and Summit is hosted by the Canadian National
+Robotic Society in Markham, Ontario.

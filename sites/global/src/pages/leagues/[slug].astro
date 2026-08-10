@@ -1,0 +1,259 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import { marked } from "marked";
+import Base from "../../layouts/Base.astro";
+import Prose from "@fira/ui/Prose.astro";
+import NewsCard from "@fira/ui/NewsCard.astro";
+import SectionHead from "@fira/ui/SectionHead.astro";
+import { getLeagues, getNewsForLeague } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const leagues = await getLeagues();
+  return Promise.all(
+    leagues.map(async (entry) => ({
+      params: { slug: entry.data.slug },
+      props: { entry, news: await getNewsForLeague(entry.data.slug) },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { entry, news } = Astro.props;
+const { Content } = await render(entry);
+const { title, slug, summary, admin, rules } = entry.data;
+
+/**
+ * Rules render differently per format: a PDF is a download, a Google Doc is an
+ * outbound link (the document stays on Drive so it can be updated without a
+ * commit), and Markdown is written straight into the page.
+ */
+const hasRules = rules.format !== "none";
+const rulesFile = rules.format === "pdf" && rules.file ? rules.file : null;
+const rulesUrl = rules.format === "google_doc" && rules.url ? rules.url : null;
+// Inline rules are authored as Markdown in frontmatter, so they have to be
+// converted here — handing the raw source to set:html would print the
+// asterisks and hashes verbatim.
+const rulesText =
+  rules.format === "markdown" && rules.content ? await marked.parse(rules.content) : null;
+const rulesMissing = hasRules && !rulesFile && !rulesUrl && !rulesText;
+---
+
+<Base title={title} section="/leagues" description={summary}>
+  <div class="wrap page" style={`--hue: var(--league-${slug})`}>
+    <nav class="crumb"><a href="/leagues">← All leagues</a></nav>
+
+    <header class="head">
+      <p class="label">League</p>
+      <h1>{title}</h1>
+      {summary && <p class="lede">{summary}</p>}
+    </header>
+
+    <div class="cols">
+      <div class="main">
+        <Prose>
+          <Content />
+        </Prose>
+
+        <section class="rules">
+          <h2>Rules</h2>
+          {rulesFile && (
+            <a class="button" href={rulesFile} download>
+              Download the rulebook (PDF)
+            </a>
+          )}
+          {rulesUrl && (
+            <a class="button" href={rulesUrl} rel="noopener" target="_blank">
+              Open the rulebook in Google Docs
+            </a>
+          )}
+          {rulesText && (
+            <div class="rules-body">
+              <Prose set:html={rulesText} />
+            </div>
+          )}
+          {(!hasRules || rulesMissing) && (
+            <p class="empty">
+              The rulebook for this league has not been published yet. The
+              league admin can add it from the site editor.
+            </p>
+          )}
+        </section>
+      </div>
+
+      <aside class="side">
+        <h2 class="label">League admin</h2>
+        {
+          admin.name || admin.email ? (
+            <div class="admin">
+              {admin.name && <p class="admin-name">{admin.name}</p>}
+              {admin.email && (
+                <a class="admin-mail" href={`mailto:${admin.email}`}>
+                  {admin.email}
+                </a>
+              )}
+            </div>
+          ) : (
+            <p class="empty">Not assigned yet.</p>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      news.length > 0 && (
+        <section class="news">
+          <SectionHead eyebrow={title} title="Related news" />
+          <div class="list">
+            {news.map((item) => (
+              <NewsCard
+                href={`/news/${item.id}`}
+                title={item.data.title}
+                date={item.data.date}
+                summary={item.data.summary}
+                cover={item.data.cover}
+                coverAlt={item.data.coverAlt}
+                leagues={item.data.leagues}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-l) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .crumb a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+
+  .crumb a:hover {
+    color: var(--brand-accent);
+  }
+
+  .head {
+    border-bottom: var(--stripe) solid var(--hue);
+    padding-bottom: var(--space-m);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+    color: var(--hue);
+  }
+
+  .lede {
+    margin-top: var(--space-xs);
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    max-width: var(--prose-width);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    gap: var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-m);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    min-width: 0;
+  }
+
+  .rules h2,
+  .news h2 {
+    font-size: var(--step-2);
+    text-transform: uppercase;
+    margin-bottom: var(--space-s);
+  }
+
+  .button {
+    display: inline-block;
+    background: var(--hue);
+    color: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85em 1.5em;
+    border-radius: var(--radius-sm);
+  }
+
+  .button:hover {
+    filter: brightness(1.08);
+  }
+
+  .rules-body {
+    margin-top: var(--space-m);
+  }
+
+  .empty {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    max-width: var(--measure);
+  }
+
+  .side {
+    padding: var(--space-m);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .admin {
+    margin-top: var(--space-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .admin-name {
+    font-weight: 600;
+  }
+
+  .admin-mail {
+    color: var(--brand-accent);
+    font-size: var(--step--1);
+    word-break: break-word;
+  }
+
+  .news {
+    margin-top: var(--space-l);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  @media (max-width: 58rem) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    .side {
+      position: static;
+    }
+  }
+</style>

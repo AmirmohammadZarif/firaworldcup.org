@@ -1,0 +1,23 @@
+{
+  "siteName": "FIRA RoboWorld Cup",
+  "shortName": "FIRA",
+  "tagline": "Enjoy Robots. Enjoy Life.",
+  "description": "The Federation of International Robot-sport Association — world cups, leagues, results and research since 1996.",
+  "domain": "firaworldcup.org",
+  "url": "https://firaworldcup.org",
+  "logo": "/brand/fira-logo.svg",
+  "locale": "en",
+  "colors": {
+    "primary": "#001351",
+    "accent": "#0e4de3",
+    "onPrimary": "#ffffff",
+    "primaryDark": "#0a1326",
+    "accentDark": "#7ea2ff",
+    "onPrimaryDark": "#e8edf8"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/fira_robotsports/",
+    "linkedin": "https://www.linkedin.com/company/fira-roboworldcup/",
+    "youtube": "https://www.youtube.com/@firaroboworldcup"
+  }
+}
