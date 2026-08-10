@@ -1,0 +1,16 @@
+{
+  "name": "@fira/wp-export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One-off migration of firaworldcup.org WordPress content into Markdown collections",
+  "bin": {
+    "fira-wp-export": "./export.mjs"
+  },
+  "scripts": {
+    "export": "node export.mjs"
+  },
+  "dependencies": {
+    "turndown": "^7.2.0"
+  }
+}

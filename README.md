@@ -1,2 +1,107 @@
-# firaworldcup.org
-FIRA RoboWorld Cup Website - FIRA OSS
+# FIRA Open Source Website Platform
+
+The open-source website platform for the **Federation of International
+Robot-sport Association (FIRA)** and its national federations.
+
+This repository replaces the WordPress site at
+[firaworldcup.org](https://firaworldcup.org) with a static, Git-based setup so
+that HQ members can publish content without touching code, and so that any
+country or event can stand up its own branded site from the same foundation.
+
+## Status
+
+Phase 1 of 7 — **content migration** — is complete. The WordPress content has
+been exported to Markdown; the Astro site that renders it is not built yet.
+
+| Phase | What | State |
+|-------|------|-------|
+| 1 | Export WordPress content to Markdown | done |
+| 2 | Shared design system (`packages/ui`, `packages/theme`) | not started |
+| 3 | Build the global site | not started |
+| 4 | Sveltia CMS + GitHub login for HQ editors | not started |
+| 5 | Telegram bot and trusted-email intake | not started |
+| 6 | First country site | not started |
+| 7 | DNS cutover | not started |
+
+## Layout
+
+```
+packages/ui        Shared Astro components (news cards, event lists, hero…)
+packages/theme     Design tokens — colours, type, spacing — as CSS variables
+sites/global       firaworldcup.org
+sites/_template    Starting point for a new country or event site
+tools/wp-export    One-off WordPress → Markdown migration
+workers/           Cloudflare Workers: Telegram bot, trusted-email intake
+```
+
+Every site under `sites/` deploys as its own Cloudflare Pages project but
+shares the design system, so a new country site means filling in a config file
+rather than writing code.
+
+## Content
+
+Content lives as Markdown with YAML frontmatter under
+`sites/<site>/src/content/`:
+
+| Collection | Holds |
+|------------|-------|
+| `news/` | Announcements and articles |
+| `events/` | World cups, regional events, camps |
+| `leagues/` | Challenge, Air, Sports, Youth, Simulation |
+| `results/` | Standings, tied to a league and an event |
+| `teams/` | Registered teams, tied to one or more leagues |
+| `pages/` | About, Organization, Research, Education, Info |
+
+Each league names an admin who is authorised to post that league's results and
+teams, and carries its rules as a PDF, inline Markdown, or a Google Docs link.
+
+## Running the migration
+
+The exporter is idempotent — it overwrites the generated Markdown but keeps
+already-downloaded media, so it is safe to re-run while tuning the conversion.
+
+```bash
+npm install
+npm run wp:export
+```
+
+Useful flags:
+
+| Flag | Effect |
+|------|--------|
+| `--dry-run` | Convert and report without writing anything |
+| `--skip-media` | Skip the ~200 MB media download |
+| `--no-cache` | Re-fetch from the REST API instead of the local cache |
+
+Video files are downloaded but deliberately **not** committed — see
+[Media](#media) below.
+
+### What the last run produced
+
+- 49 news entries, 19 pages, 428 media files (199 MB on disk)
+- Divi and Divi Supreme page-builder markup stripped; headings held in module
+  attributes were recovered rather than dropped
+- Media rehosted locally, including gallery images that WordPress never
+  registered as attachments
+- Internal links rewritten to their new paths
+
+Two things need a human:
+
+- `pages/upcoming-event` and `pages/videos` were pure page-builder layouts with
+  no text of their own, so they came out empty and must be rebuilt.
+- 18 links point at `/upload/images/…` paths that already return 404 on the
+  live WordPress site. They are left as-is and listed in the migration report.
+
+## Media
+
+Images live in the repository under `sites/<site>/public/uploads/` (~72 MB).
+
+The 17 video files the old site used (~127 MB) are **not** committed. They are
+undiffable binaries that every clone would carry forever, and removing them
+later would mean rewriting history. `npm run wp:export` downloads them to the
+same directory, where `.gitignore` keeps them local; they will be served from
+object storage and linked from the site instead.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
