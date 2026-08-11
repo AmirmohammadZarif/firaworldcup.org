@@ -101,7 +101,15 @@ const results = defineCollection({
   schema: z.object({
     title: z.string(),
     league: z.enum(LEAGUE_IDS),
-    event: reference("events"),
+    /**
+     * Optional because the intake paths cannot supply it: a result phoned in
+     * over Telegram names a league and a date, not an event entry. Required
+     * here would mean one such message failing validation and taking the whole
+     * site build down with it — `draft: true` does not exempt an entry from
+     * validation. The CMS still requires it, because an editor has the
+     * information to hand.
+     */
+    event: reference("events").optional(),
     date: z.coerce.date(),
     /** Ordered standings. Rank is explicit so ties can repeat a position. */
     standings: z

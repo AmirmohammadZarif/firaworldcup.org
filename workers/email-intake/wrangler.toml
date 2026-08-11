@@ -1,0 +1,15 @@
+name = "fira-email-intake"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+
+# Secrets are set with `wrangler secret put`, never in this file:
+#   GITHUB_TOKEN      fine-grained token, Contents: read and write
+#   TRUSTED_SENDERS   comma-separated addresses allowed to publish
+#
+# The allowlist is matched against the authenticated envelope sender, so an
+# address here is only as safe as the account behind it.
+
+[vars]
+GITHUB_REPO = "AmirmohammadZarif/firaworldcup.org"
+GITHUB_BRANCH = "main"
+COMMIT_EMAIL = "bot@firaworldcup.org"

@@ -1,0 +1,14 @@
+name = "fira-telegram-intake"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+
+# Secrets are set with `wrangler secret put`, never in this file:
+#   TELEGRAM_BOT_TOKEN       from @BotFather
+#   TELEGRAM_WEBHOOK_SECRET  a random string, also passed to setWebhook
+#   GITHUB_TOKEN             fine-grained token, Contents: read and write
+#   HQ_TELEGRAM_IDS          comma-separated Telegram user ids
+
+[vars]
+GITHUB_REPO = "AmirmohammadZarif/firaworldcup.org"
+GITHUB_BRANCH = "main"
+COMMIT_EMAIL = "bot@firaworldcup.org"

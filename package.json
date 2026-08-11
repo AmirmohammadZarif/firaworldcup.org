@@ -15,6 +15,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "wp:export": "node tools/wp-export/export.mjs"
+    "wp:export": "node tools/wp-export/export.mjs",
+    "test": "npm test --workspaces --if-present"
   }
 }

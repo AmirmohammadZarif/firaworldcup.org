@@ -1,0 +1,18 @@
+{
+  "name": "@fira/worker-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared helpers for the content-intake Workers: GitHub commits, Markdown building, authorisation",
+  "exports": {
+    "./github": "./src/github.mjs",
+    "./markdown": "./src/markdown.mjs",
+    "./authorisation": "./src/authorisation.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  }
+}

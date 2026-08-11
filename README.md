@@ -19,7 +19,7 @@ been exported to Markdown; the Astro site that renders it is not built yet.
 | 2 | Shared design system (`packages/ui`, `packages/theme`) | done |
 | 3 | Build the global site | done |
 | 4 | Sveltia CMS + GitHub login for HQ editors | built; needs OAuth credentials |
-| 5 | Telegram bot and trusted-email intake | not started |
+| 5 | Telegram bot and trusted-email intake | built; needs deploying |
 | 6 | First country site | not started |
 | 7 | DNS cutover | not started |
 
@@ -63,6 +63,30 @@ finds a changed editor one morning. Upgrade deliberately:
 
 ```bash
 npm i -w @fira/site-global -D @sveltia/cms@<version>
+```
+
+## Posting from Telegram and email
+
+Two Cloudflare Workers let trusted people publish without opening the editor.
+Both commit straight to `main`, and both resolve who the sender is themselves
+rather than believing what the message says.
+
+- [`workers/telegram-bot`](workers/telegram-bot/README.md) — HQ posts news and
+  events; a league admin posts results and teams for their own league, keyed on
+  `admin.telegram_id` in that league's file.
+- [`workers/email-intake`](workers/email-intake/README.md) — mail to an intake
+  address becomes a news entry.
+
+Only news publishes immediately. Events, results and teams arrive as drafts,
+because a message cannot carry a date range or a squad list; someone finishes
+them at `/admin`.
+
+> Read the email worker's README before adding an address to its allowlist. It
+> matches the *envelope* sender rather than the `From:` header, and the reason
+> matters: an allowlist checked against `From:` would stop nobody.
+
+```bash
+npm test          # authorisation and sender-verification rules
 ```
 
 ## Content
