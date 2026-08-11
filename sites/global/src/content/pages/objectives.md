@@ -1,6 +1,5 @@
 ---
 title: Objectives
-slug: objectives
 cover: /uploads/2021-09-medical-history.png
 draft: false
 source:

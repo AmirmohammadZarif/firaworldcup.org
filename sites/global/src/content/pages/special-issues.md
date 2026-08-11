@@ -1,6 +1,5 @@
 ---
 title: Special Issues
-slug: special-issues
 draft: false
 source:
   origin: wordpress

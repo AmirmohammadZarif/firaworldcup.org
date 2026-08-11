@@ -1,6 +1,5 @@
 ---
 title: Videos
-slug: videos
 draft: false
 source:
   origin: wordpress

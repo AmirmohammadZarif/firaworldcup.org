@@ -1,6 +1,5 @@
 ---
 title: Code of Conduct
-slug: code-of-conduct
 draft: false
 source:
   origin: wordpress

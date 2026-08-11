@@ -9,13 +9,13 @@ admin:
   name: ""
   email: ""
   telegram_id: ~
-# Rules can be a PDF, Markdown written inline, or a link to a Google Doc.
-# Set `format` and fill in only the matching field.
+# Rules can be a PDF, a Google Doc link, or Markdown written inline.
+# `type` picks the shape; each type carries only its own field.
+#   type: pdf          -> file: /rules/<league>.pdf
+#   type: google_doc   -> url:  https://docs.google.com/...
+#   type: markdown     -> content: |  (the rules, inline)
 rules:
-  format: pdf
-  file: ""
-  url: ""
-  content: ""
+  type: none
 draft: false
 ---
 

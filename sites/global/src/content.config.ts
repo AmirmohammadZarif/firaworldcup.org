@@ -60,17 +60,21 @@ const leagues = defineCollection({
       })
       .default({}),
     /**
-     * Rules come in whichever form the league already keeps them in. Only the
-     * field matching `format` is used; the CMS shows just that one.
+     * Rules come in whichever form the league already keeps them in.
+     *
+     * A discriminated union rather than one object with every field, so a
+     * league cannot be saved claiming to have a PDF while carrying only a
+     * link. It also matches the CMS's variable-type widget one-to-one: the
+     * editor picks the type and is shown only that type's field.
      */
     rules: z
-      .object({
-        format: z.enum(["pdf", "markdown", "google_doc", "none"]).default("none"),
-        file: z.string().default(""),
-        url: z.string().default(""),
-        content: z.string().default(""),
-      })
-      .default({}),
+      .discriminatedUnion("type", [
+        z.object({ type: z.literal("pdf"), file: z.string().min(1) }),
+        z.object({ type: z.literal("google_doc"), url: z.string().url() }),
+        z.object({ type: z.literal("markdown"), content: z.string().min(1) }),
+        z.object({ type: z.literal("none") }),
+      ])
+      .default({ type: "none" }),
   }),
 });
 
@@ -134,7 +138,8 @@ const pages = defineCollection({
   loader: markdown("pages"),
   schema: z.object({
     title: z.string(),
-    slug: z.string(),
+    // The URL comes from the filename, not a separate slug field: two pages
+    // could otherwise claim the same slug and collide when routes are built.
     parent: z.string().optional(),
     order: z.number().optional(),
     cover: z.string().optional(),

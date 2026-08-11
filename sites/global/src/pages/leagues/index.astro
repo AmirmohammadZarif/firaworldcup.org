@@ -4,7 +4,7 @@ import { getLeagues } from "../../lib/content";
 
 const leagues = await getLeagues();
 
-const RULE_LABEL: Record<string, string> = {
+const RULES_LABEL: Record<string, string> = {
   pdf: "PDF",
   markdown: "On this site",
   google_doc: "Google Docs",
@@ -31,7 +31,7 @@ const RULE_LABEL: Record<string, string> = {
               <span class="name">{league.data.title}</span>
               {league.data.summary && <span class="note">{league.data.summary}</span>}
               <span class="label rules">
-                Rules: {RULE_LABEL[league.data.rules.format] ?? league.data.rules.format}
+                Rules: {RULES_LABEL[league.data.rules.type] ?? league.data.rules.type}
               </span>
             </a>
           </li>

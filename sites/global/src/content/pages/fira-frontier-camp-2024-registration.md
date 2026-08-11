@@ -1,6 +1,5 @@
 ---
 title: FIRA Frontier Camp 2024 Registration
-slug: fira-frontier-camp-2024-registration
 draft: false
 source:
   origin: wordpress

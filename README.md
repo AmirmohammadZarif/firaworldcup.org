@@ -16,9 +16,9 @@ been exported to Markdown; the Astro site that renders it is not built yet.
 | Phase | What | State |
 |-------|------|-------|
 | 1 | Export WordPress content to Markdown | done |
-| 2 | Shared design system (`packages/ui`, `packages/theme`) | not started |
-| 3 | Build the global site | not started |
-| 4 | Sveltia CMS + GitHub login for HQ editors | not started |
+| 2 | Shared design system (`packages/ui`, `packages/theme`) | done |
+| 3 | Build the global site | done |
+| 4 | Sveltia CMS + GitHub login for HQ editors | built; needs OAuth credentials |
 | 5 | Telegram bot and trusted-email intake | not started |
 | 6 | First country site | not started |
 | 7 | DNS cutover | not started |
@@ -37,6 +37,33 @@ workers/           Cloudflare Workers: Telegram bot, trusted-email intake
 Every site under `sites/` deploys as its own Cloudflare Pages project but
 shares the design system, so a new country site means filling in a config file
 rather than writing code.
+
+## Editing the site
+
+HQ edits at **`/admin`** — a form-based editor over the same Markdown files, so
+nobody needs to touch Git or Markdown directly. Saving commits straight to
+`main`, and the site rebuilds.
+
+Sign-in uses GitHub, which needs an OAuth worker deployed once. Until that is
+done the editor loads but cannot log in — see
+[`workers/cms-auth/README.md`](workers/cms-auth/README.md), which also covers
+running the editor against a local checkout with no GitHub account at all.
+
+The editor's field definitions in
+[`public/admin/config.yml`](sites/global/public/admin/config.yml) must stay in
+step with the schemas in
+[`src/content.config.ts`](sites/global/src/content.config.ts): the CMS will
+save an entry the build then rejects. `npm run build` validates the config
+against Sveltia's own JSON schema first, so a mistyped widget fails loudly
+rather than silently vanishing from the form.
+
+The editor itself is served from this site rather than a CDN and pinned in
+`package.json`. Sveltia ships new versions most days; the pin means HQ never
+finds a changed editor one morning. Upgrade deliberately:
+
+```bash
+npm i -w @fira/site-global -D @sveltia/cms@<version>
+```
 
 ## Content
 

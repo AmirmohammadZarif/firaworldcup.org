@@ -23,19 +23,17 @@ const { Content } = await render(entry);
 const { title, slug, summary, admin, rules } = entry.data;
 
 /**
- * Rules render differently per format: a PDF is a download, a Google Doc is an
+ * Rules render differently per type: a PDF is a download, a Google Doc is an
  * outbound link (the document stays on Drive so it can be updated without a
  * commit), and Markdown is written straight into the page.
+ *
+ * The schema is a discriminated union, so each branch is guaranteed to carry
+ * its own field — there is no half-filled state to guard against.
+ *
+ * Inline rules are authored as Markdown, so they are parsed here; handing the
+ * raw source to set:html would print the asterisks and hashes verbatim.
  */
-const hasRules = rules.format !== "none";
-const rulesFile = rules.format === "pdf" && rules.file ? rules.file : null;
-const rulesUrl = rules.format === "google_doc" && rules.url ? rules.url : null;
-// Inline rules are authored as Markdown in frontmatter, so they have to be
-// converted here — handing the raw source to set:html would print the
-// asterisks and hashes verbatim.
-const rulesText =
-  rules.format === "markdown" && rules.content ? await marked.parse(rules.content) : null;
-const rulesMissing = hasRules && !rulesFile && !rulesUrl && !rulesText;
+const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) : null;
 ---
 
 <Base title={title} section="/leagues" description={summary}>
@@ -56,13 +54,13 @@ const rulesMissing = hasRules && !rulesFile && !rulesUrl && !rulesText;
 
         <section class="rules">
           <h2>Rules</h2>
-          {rulesFile && (
-            <a class="button" href={rulesFile} download>
+          {rules.type === "pdf" && (
+            <a class="button" href={rules.file} download>
               Download the rulebook (PDF)
             </a>
           )}
-          {rulesUrl && (
-            <a class="button" href={rulesUrl} rel="noopener" target="_blank">
+          {rules.type === "google_doc" && (
+            <a class="button" href={rules.url} rel="noopener" target="_blank">
               Open the rulebook in Google Docs
             </a>
           )}
@@ -71,7 +69,7 @@ const rulesMissing = hasRules && !rulesFile && !rulesUrl && !rulesText;
               <Prose set:html={rulesText} />
             </div>
           )}
-          {(!hasRules || rulesMissing) && (
+          {rules.type === "none" && (
             <p class="empty">
               The rulebook for this league has not been published yet. The
               league admin can add it from the site editor.

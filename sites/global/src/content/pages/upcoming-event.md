@@ -1,6 +1,5 @@
 ---
 title: Upcoming Event
-slug: upcoming-event
 draft: false
 source:
   origin: wordpress

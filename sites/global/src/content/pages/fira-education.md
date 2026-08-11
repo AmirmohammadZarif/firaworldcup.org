@@ -1,6 +1,5 @@
 ---
 title: FIRA Education
-slug: fira-education
 draft: false
 source:
   origin: wordpress

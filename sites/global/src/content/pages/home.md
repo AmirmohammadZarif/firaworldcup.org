@@ -1,6 +1,5 @@
 ---
 title: Home
-slug: home
 draft: false
 source:
   origin: wordpress

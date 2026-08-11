@@ -1,6 +1,5 @@
 ---
 title: Join FIRA
-slug: join-fira
 draft: false
 source:
   origin: wordpress

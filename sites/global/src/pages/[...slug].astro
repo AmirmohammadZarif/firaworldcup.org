@@ -16,8 +16,8 @@ export const getStaticPaths = (async () => {
   const EXCLUDED = new Set(["home", "upcoming-event", "videos"]);
 
   return pages
-    .filter((entry) => !EXCLUDED.has(entry.data.slug) && entry.body.trim().length > 0)
-    .map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+    .filter((entry) => !EXCLUDED.has(entry.id) && (entry.body ?? "").trim().length > 0)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;

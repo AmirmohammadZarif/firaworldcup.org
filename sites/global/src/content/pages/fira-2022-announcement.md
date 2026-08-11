@@ -1,6 +1,5 @@
 ---
 title: FIRA 2022 Announcement
-slug: fira-2022-announcement
 cover: /uploads/2022-01-Screen-Shot-2022-01-11-at-7.14.34-PM.png
 draft: false
 source:

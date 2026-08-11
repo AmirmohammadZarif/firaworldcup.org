@@ -1,6 +1,5 @@
 ---
 title: FIRA RoboWorld Cup 2019
-slug: fira-roboworld-cup-2019
 parent: photos
 draft: false
 source:

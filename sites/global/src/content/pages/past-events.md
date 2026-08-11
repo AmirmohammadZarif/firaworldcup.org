@@ -1,6 +1,5 @@
 ---
 title: Past events
-slug: past-events
 cover: /uploads/2021-09-Screen-Shot-2021-09-06-at-4.27.49-PM.png
 draft: false
 source:

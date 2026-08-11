@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.186.0/schema/sveltia-cms.json
+#
+# Sveltia CMS — the editor HQ uses at /admin.
+#
+# Every field here mirrors a Zod schema in src/content.config.ts. If the two
+# drift, the CMS will happily save an entry that then fails the build, so treat
+# a change in one as a change in both.
+#
+# Paths are relative to the repository root, not to this site.
+#
+# Validate after editing:
+#   node sites/global/scripts/check-cms-config.mjs
+#
+
+backend:
+  name: github
+  repo: AmirmohammadZarif/firaworldcup.org
+  branch: main
+  # The OAuth worker that exchanges a GitHub login for a token.
+  # See workers/cms-auth/README.md — this must be set before login works.
+  base_url: https://REPLACE-ME.workers.dev
+
+media_folder: sites/global/public/uploads
+public_folder: /uploads
+
+# Trusted editors publish straight to main, so there is no editorial queue.
+publish_mode: simple
+
+collections:
+  # ---- News --------------------------------------------------------------
+  - name: news
+    label: News
+    label_singular: News entry
+    folder: sites/global/src/content/news
+    create: true
+    slug: "{{slug}}"
+    preview_path: news/{{slug}}
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: HH:mm:ss
+        format: YYYY-MM-DDTHH:mm:ss
+      - label: Summary
+        name: summary
+        widget: text
+        required: false
+        hint: Shown in listings and used as the page description.
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - label: Cover description
+        name: coverAlt
+        widget: string
+        required: false
+        hint: Describes the image for screen readers. Leave empty if decorative.
+      - label: Leagues
+        name: leagues
+        widget: select
+        multiple: true
+        required: false
+        hint: An entry can belong to more than one league.
+        # Defined once here and referenced by every other collection below.
+        options: &league_options
+          - { label: Challenge, value: challenge }
+          - { label: Air, value: air }
+          - { label: Sports, value: sports }
+          - { label: Youth, value: youth }
+          - { label: Simulation, value: simulation }
+      - { label: Topics, name: topics, widget: list, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - &draft_field
+        label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        hint: Drafts are kept out of the published site.
+      # Records where an entry came from. Filled automatically for anything
+      # written here; the bot and email intake set their own value.
+      - &source_field
+        label: Source
+        name: source
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: origin, widget: hidden, default: cms }
+          - { label: Author, name: author, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  # ---- Events ------------------------------------------------------------
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: sites/global/src/content/events
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [startDate, title]
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Kind
+        name: kind
+        widget: select
+        default: world
+        options:
+          - { label: World cup, value: world }
+          - { label: Regional event, value: regional }
+          - { label: Camp, value: camp }
+          - { label: Summit, value: summit }
+      - label: Start date
+        name: startDate
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: End date
+        name: endDate
+        widget: datetime
+        required: false
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: Leave empty for a single-day event.
+      - { label: City, name: city, widget: string, required: false }
+      - { label: Country, name: country, widget: string, required: false }
+      - label: Event website
+        name: website
+        widget: string
+        required: false
+        pattern: ["^https?://", "Must start with http:// or https://"]
+      - { label: Poster, name: poster, widget: image, required: false }
+      - { label: Summary, name: summary, widget: text, required: false }
+      - *draft_field
+      - *source_field
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  # ---- Leagues -----------------------------------------------------------
+  # A file collection, not a folder: the five leagues are structural, and the
+  # site's schema only knows these ids. Adding a sixth is a code change, so the
+  # editor deliberately cannot create one.
+  - name: leagues
+    label: Leagues
+    files:
+      - name: challenge
+        label: FIRA Challenge
+        file: sites/global/src/content/leagues/challenge.md
+        fields: &league_fields
+          - { label: Title, name: title, widget: string }
+          - label: Identifier
+            name: slug
+            widget: select
+            options: *league_options
+            hint: Must not be changed — the site's URLs and colours key off it.
+          - { label: Order, name: order, widget: number, value_type: int, default: 99 }
+          - { label: Summary, name: summary, widget: text, required: false }
+          - label: League admin
+            name: admin
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Email, name: email, widget: string, required: false }
+              - label: Telegram user ID
+                name: telegram_id
+                widget: number
+                value_type: int
+                required: false
+                hint: Lets this person post results and teams for this league via the bot.
+          # A variable-type field: the editor picks one shape and is shown only
+          # that shape's input, which is why the schema is a discriminated union.
+          - label: Rules
+            name: rules
+            widget: object
+            types:
+              - { name: none, label: Not published yet }
+              - name: pdf
+                label: PDF rulebook
+                fields:
+                  - label: Rulebook file
+                    name: file
+                    widget: file
+                    media_folder: /sites/global/public/rules
+                    public_folder: /rules
+              - name: google_doc
+                label: Google Doc
+                fields:
+                  - label: Document link
+                    name: url
+                    widget: string
+                    pattern:
+                      - "^https://docs\\.google\\.com/"
+                      - Must be a docs.google.com link
+                    hint: The document must be shared as “anyone with the link can view”.
+              - name: markdown
+                label: Written here
+                fields:
+                  - { label: Rules, name: content, widget: markdown }
+          - *draft_field
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: air
+        label: FIRA Air
+        file: sites/global/src/content/leagues/air.md
+        fields: *league_fields
+      - name: sports
+        label: FIRA Sports
+        file: sites/global/src/content/leagues/sports.md
+        fields: *league_fields
+      - name: youth
+        label: FIRA Youth
+        file: sites/global/src/content/leagues/youth.md
+        fields: *league_fields
+      - name: simulation
+        label: FIRA Simulation
+        file: sites/global/src/content/leagues/simulation.md
+        fields: *league_fields
+
+  # ---- Results -----------------------------------------------------------
+  - name: results
+    label: Results
+    label_singular: Result
+    folder: sites/global/src/content/results
+    create: true
+    slug: "{{fields.league}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: League, name: league, widget: select, options: *league_options }
+      - label: Event
+        name: event
+        widget: relation
+        collection: events
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: Standings
+        name: standings
+        widget: list
+        required: false
+        summary: "{{fields.rank}}. {{fields.team}}"
+        fields:
+          - { label: Rank, name: rank, widget: number, value_type: int }
+          - { label: Team, name: team, widget: string }
+          - { label: Country, name: country, widget: string, required: false }
+          - { label: Score, name: score, widget: string, required: false }
+      - *draft_field
+      - *source_field
+      - { label: Notes, name: body, widget: markdown, required: false }
+
+  # ---- Teams -------------------------------------------------------------
+  - name: teams
+    label: Teams
+    label_singular: Team
+    folder: sites/global/src/content/teams
+    create: true
+    identifier_field: name
+    slug: "{{slug}}"
+    sortable_fields: [name, country]
+    summary: "{{name}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Country, name: country, widget: string, required: false }
+      - { label: Organisation, name: organisation, widget: string, required: false }
+      - { label: Logo, name: logo, widget: image, required: false }
+      - label: Leagues
+        name: leagues
+        widget: select
+        multiple: true
+        required: false
+        options: *league_options
+      - { label: Members, name: members, widget: list, required: false }
+      - label: Website
+        name: website
+        widget: string
+        required: false
+        pattern: ["^https?://", "Must start with http:// or https://"]
+      - *draft_field
+      - *source_field
+      - { label: About, name: body, widget: markdown, required: false }
+
+  # ---- Pages -------------------------------------------------------------
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: sites/global/src/content/pages
+    create: true
+    slug: "{{slug}}"
+    preview_path: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Parent page
+        name: parent
+        widget: string
+        required: false
+        hint: Filename of the page this sits under, if any.
+      - { label: Order, name: order, widget: number, value_type: int, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - *draft_field
+      - *source_field
+      - { label: Body, name: body, widget: markdown }

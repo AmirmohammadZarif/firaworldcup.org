@@ -1,6 +1,5 @@
 ---
 title: FIRA Frontier
-slug: fira-frontier
 draft: false
 source:
   origin: wordpress

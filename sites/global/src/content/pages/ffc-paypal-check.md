@@ -1,6 +1,5 @@
 ---
 title: FFC PayPal Check
-slug: ffc-paypal-check
 draft: false
 source:
   origin: wordpress

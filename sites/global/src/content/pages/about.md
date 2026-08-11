@@ -1,6 +1,5 @@
 ---
 title: About FIRA
-slug: about
 cover: /uploads/2021-09-20100422104927_3.jpeg
 draft: false
 source:

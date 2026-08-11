@@ -1,6 +1,5 @@
 ---
 title: Event Proposals
-slug: event-proposals
 cover: /uploads/2021-10-FeaturedImageFeatured-Image-Style-3.png
 draft: false
 source:

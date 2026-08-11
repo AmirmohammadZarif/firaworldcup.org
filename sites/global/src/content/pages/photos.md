@@ -1,6 +1,5 @@
 ---
 title: Photos
-slug: photos
 draft: false
 source:
   origin: wordpress

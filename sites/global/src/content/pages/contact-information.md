@@ -1,6 +1,5 @@
 ---
 title: Contact Information
-slug: contact-information
 cover: /uploads/2021-10-contact.png
 draft: false
 source:
