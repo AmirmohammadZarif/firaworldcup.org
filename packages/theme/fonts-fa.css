@@ -1,0 +1,37 @@
+/*
+ * Persian sites.
+ *
+ * Vazirmatn covers Arabic-script Persian including the four letters Arabic
+ * lacks (پ چ ژ گ) and Persian digits, and has the weight range the display
+ * type needs. Barlow stays loaded behind it for Latin runs — brand names,
+ * "FIRA", league names in English — which Vazirmatn also covers but less
+ * distinctively.
+ */
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/700.css";
+
+:root {
+  /*
+   * Persian has no uppercase, so the condensed display face buys nothing here
+   * and its Latin-only glyphs would fall back mid-word. One family throughout,
+   * differentiated by weight instead.
+   */
+  --font-body: "Vazirmatn Variable", "Barlow", system-ui, sans-serif;
+  --font-display: "Vazirmatn Variable", "Barlow", system-ui, sans-serif;
+  --font-mono: "Vazirmatn Variable", ui-monospace, monospace;
+
+  /* Persian letterforms carry more vertical detail than Latin and need the
+     extra room to stay readable. */
+  --leading-body: 1.85;
+}
+
+/*
+ * Uppercasing is a Latin idea. Applied to Persian it does nothing to the
+ * script itself but does mangle any embedded Latin, and the letter-spacing
+ * that goes with it breaks the cursive joins Persian depends on.
+ */
+[lang^="fa"] :is(h1, h2, h3, h4, .label, .eyebrow) {
+  text-transform: none;
+  letter-spacing: normal;
+}

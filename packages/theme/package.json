@@ -6,6 +6,13 @@
   "description": "Design tokens shared by every FIRA site",
   "exports": {
     "./tokens.css": "./tokens.css",
-    "./brand": "./brand.mjs"
+    "./brand": "./brand.mjs",
+    "./fonts-latin.css": "./fonts-latin.css",
+    "./fonts-fa.css": "./fonts-fa.css"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource-variable/vazirmatn": "^5.3.0"
   }
 }

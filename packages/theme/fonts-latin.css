@@ -1,0 +1,10 @@
+/*
+ * Latin-script sites. Barlow for text, Barlow Condensed for display.
+ * Loaded by the site-core integration, so a page never has to remember it.
+ */
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/barlow-condensed/900.css";
