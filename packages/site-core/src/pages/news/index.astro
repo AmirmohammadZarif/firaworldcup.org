@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import NewsCard from "@fira/ui/NewsCard.astro";
+import site from "virtual:fira/site";
+
+import { getNews } from "../../content.ts";
+import { strings } from "../../i18n.ts";
+
+const t = strings(site.locale);
+const news = await getNews();
+---
+
+<Base title={t.news} section="/news" description={t.newsDescription}>
+  <div class="wrap page">
+    <header class="head">
+      <p class="label">{t.entries(news.length)}</p>
+      <h1>{t.news}</h1>
+    </header>
+
+    {
+      news.length === 0 ? (
+        <p class="empty">{t.noNews}</p>
+      ) : (
+        <div class="list">
+          {news.map((entry) => (
+            <NewsCard
+              href={`/news/${entry.id}`}
+              title={entry.data.title}
+              date={entry.data.date}
+              locale={site.locale}
+              summary={entry.data.summary}
+              cover={entry.data.cover}
+              coverAlt={entry.data.coverAlt}
+              categories={entry.data.categories ?? []}
+            />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+    margin-bottom: var(--space-l);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .empty {
+    color: var(--ink-muted);
+  }
+</style>

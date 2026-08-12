@@ -1,11 +1,14 @@
 ---
+import { formatDateRange, isoDate } from "./dates.ts";
+
 /**
- * The upcoming world cup, presented as a fixture card.
+ * The upcoming cup, as a full-bleed billboard.
  *
  * A federation's front page answers one question first — when and where is the
- * next cup — so the hero is the fixture itself: dates, host, days remaining,
- * set in the display face at poster scale. The poster art sits beside it as
- * supporting material rather than as a backdrop with text laid over it.
+ * next cup — so the host city fills the frame, the poster sits in it as the
+ * artefact people recognise, and the fixture is set beside them. The eyebrow
+ * is knocked out of the image rather than printed over it, which is what stops
+ * a word that large from flattening the photograph behind it.
  */
 interface Props {
   title: string;
@@ -15,114 +18,210 @@ interface Props {
   country?: string;
   website?: string;
   poster?: string;
+  posterAlt?: string;
+  /** Photograph of the host city, behind everything. */
+  image?: string;
   eyebrow?: string;
+  ctaLabel?: string;
+  locale?: string;
 }
 
-const { title, startDate, endDate, city, country, website, poster, eyebrow = "Upcoming event" } =
-  Astro.props;
+const {
+  title,
+  startDate,
+  endDate,
+  city,
+  country,
+  website,
+  poster,
+  posterAlt,
+  image,
+  eyebrow = "Upcoming event",
+  ctaLabel = "Event website",
+  locale = "en",
+} = Astro.props;
 
-const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-  d.toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
-
-// Same month and year collapses to "16–21 July 2026".
-const sameMonth =
-  endDate &&
-  startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
-  startDate.getUTCMonth() === endDate.getUTCMonth();
-
-const dateLine = !endDate
-  ? fmt(startDate, { day: "numeric", month: "long", year: "numeric" })
-  : sameMonth
-    ? `${fmt(startDate, { day: "numeric" })}–${fmt(endDate, { day: "numeric", month: "long", year: "numeric" })}`
-    : `${fmt(startDate, { day: "numeric", month: "short" })} – ${fmt(endDate, { day: "numeric", month: "short", year: "numeric" })}`;
-
+const dateLine = formatDateRange(startDate, endDate, locale);
 const place = [city, country].filter(Boolean).join(", ");
 
-// Counted in whole UTC days so the number does not shift with the reader's zone.
-const DAY = 86_400_000;
-const startOfDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-const daysAway = Math.round((startOfDay(startDate) - startOfDay(new Date())) / DAY);
-const isFuture = daysAway > 0;
+// The letterforms are filled with the poster where there is one — it is the
+// more colourful of the two and reads better at this size — and with the city
+// photograph otherwise.
+const fill = poster ?? image;
 ---
 
-<section class="hero">
-  <div class="wrap grid">
-    <div class="fixture">
-      <p class="label eyebrow">{eyebrow}</p>
+<section class:list={["hero", { "has-image": Boolean(image) }]}>
+  {
+    image && (
+      <img class="backdrop" src={image} alt="" aria-hidden="true" fetchpriority="high" />
+    )
+  }
 
-      <p class="dates tabular">{dateLine}</p>
-      <h1 class="title">{title}</h1>
-      {place && <p class="place">{place}</p>}
+  <div class="wrap inner">
+    <p
+      class:list={["eyebrow", { knockout: Boolean(fill) }]}
+      style={fill ? `--fill: url("${fill}")` : undefined}
+    >
+      {eyebrow}
+    </p>
 
-      <div class="actions">
-        {
-          website && (
-            <a class="cta" href={website} rel="noopener" target="_blank">
-              Event website
-            </a>
-          )
-        }
-        {
-          isFuture && (
-            <p class="countdown">
-              <span class="count tabular">{daysAway}</span>
-              <span class="label">{daysAway === 1 ? "day to go" : "days to go"}</span>
-            </p>
-          )
-        }
+    <div class="grid">
+      {
+        poster && (
+          <div class="poster">
+            <img
+              src={poster}
+              alt={posterAlt ?? `${title} poster`}
+              width="520"
+              height="700"
+              fetchpriority="high"
+            />
+          </div>
+        )
+      }
+
+      <div class="fixture">
+        <time class="dates" datetime={isoDate(startDate)}>{dateLine}</time>
+        <h1 class="title">{title}</h1>
+        {place && <p class="place">{place}</p>}
       </div>
-    </div>
 
-    {
-      poster && (
-        <div class="poster">
-          <img src={poster} alt={`${title} poster`} width="520" height="700" fetchpriority="high" />
-        </div>
-      )
-    }
+      {
+        website && (
+          <div class="actions">
+            <a class="cta" href={website} rel="noopener" target="_blank">
+              {ctaLabel}
+              <span class="chev" aria-hidden="true" />
+            </a>
+          </div>
+        )
+      }
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
     background: var(--brand-surface);
     color: var(--brand-on-surface);
-    padding-block: var(--space-xl);
+    padding-block: var(--space-xl) var(--space-2xl);
     overflow: hidden;
   }
 
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /*
+   * Two layers: a flat scrim for a predictable contrast floor, and a wash of
+   * the brand colour so a host city's photograph still reads as this site's
+   * page. Without the scrim the white type would depend on how bright that
+   * particular photograph happens to be.
+   */
+  .has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--brand-surface) 55%, transparent),
+        color-mix(in srgb, var(--brand-surface) 82%, transparent)
+      ),
+      rgb(0 0 0 / 0.35);
+  }
+
+  .has-image {
+    color: #fff;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  /* ---- Knockout eyebrow -------------------------------------------------- */
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /*
+   * Guarded twice over. `background-clip: text` makes the glyphs transparent,
+   * so a browser that ignores it would paint nothing at all — the @supports
+   * rule means the plain-coloured heading stays put unless the clip is
+   * actually going to work.
+   */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .eyebrow.knockout {
+      background-image: var(--fill);
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* Keeps the word legible where the fill goes dark or low-contrast. */
+      -webkit-text-stroke: 1px color-mix(in srgb, currentColor 45%, transparent);
+    }
+  }
+
+  /* An animated fill would be motion nobody asked for. */
+  @media (prefers-contrast: more) {
+    .eyebrow.knockout {
+      background-image: none;
+      color: inherit;
+      -webkit-text-stroke: 0;
+    }
+  }
+
+  /* ---- Fixture ----------------------------------------------------------- */
+
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
-    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    gap: var(--space-l) var(--space-xl);
     align-items: center;
+  }
+
+  .poster img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-pop);
   }
 
   .fixture {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: var(--space-2xs);
     min-width: 0;
   }
 
-  .eyebrow {
-    color: inherit;
-    opacity: 0.7;
-  }
-
   .dates {
-    font-family: var(--font-mono);
     font-size: var(--step-1);
-    letter-spacing: 0.02em;
     opacity: 0.92;
   }
 
   .title {
     font-size: var(--step-5);
     font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.015em;
-    line-height: 0.9;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
     margin-block: var(--space-2xs);
   }
 
@@ -131,67 +230,67 @@ const isFuture = daysAway > 0;
     opacity: 0.82;
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-m);
-    margin-top: var(--space-m);
-  }
-
   .cta {
-    display: inline-block;
-    background: var(--brand-on-surface);
-    color: var(--brand-surface);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    background: #fff;
+    color: #111;
+    font-weight: 700;
+    font-size: var(--step-0);
     text-decoration: none;
-    padding: 0.85em 1.6em;
-    border-radius: var(--radius-sm);
-    transition: transform 0.15s ease;
+    padding: 0.95em 1.8em;
+    border-radius: 999px;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   }
 
   .cta:hover {
     transform: translateY(-2px);
-  }
-
-  /* The countdown is the one figure on the page that earns display scale. */
-  .countdown {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-xs);
-    padding-inline-start: var(--space-m);
-    border-inline-start: 1px solid color-mix(in srgb, var(--brand-on-surface) 30%, transparent);
-  }
-
-  .count {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--step-3);
-    line-height: 1;
-  }
-
-  .countdown .label {
-    color: inherit;
-    opacity: 0.7;
-  }
-
-  .poster img {
-    width: 100%;
-    border-radius: var(--radius-sm);
     box-shadow: var(--shadow-pop);
   }
 
-  @media (max-width: 60rem) {
+  /* Points the way the reader reads, so it flips with the writing direction. */
+  .chev {
+    width: 0.4em;
+    height: 0.4em;
+    border-top: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  :global([dir="rtl"]) .chev {
+    transform: rotate(-135deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+
+    .cta:hover {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 62rem) {
+    .grid {
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-l);
     }
 
     .poster {
-      max-width: 18rem;
+      max-width: 14rem;
     }
   }
 </style>

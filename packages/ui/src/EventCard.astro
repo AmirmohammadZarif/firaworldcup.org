@@ -1,8 +1,17 @@
 ---
+import { formatDateRange } from "./dates.ts";
+
 /**
  * A past or regional event in a list. Status is carried by a coloured dot and
  * a word, not by colour alone.
  */
+/** Status words, passed in so a non-English site can translate them. */
+interface Labels {
+  live?: string;
+  concluded?: string;
+  upcoming?: string;
+}
+
 interface Props {
   title: string;
   startDate: Date;
@@ -11,30 +20,31 @@ interface Props {
   country?: string;
   website?: string;
   kind?: string;
+  locale?: string;
+  labels?: Labels;
 }
 
-const { title, startDate, endDate, city, country, website, kind } = Astro.props;
+const {
+  title,
+  startDate,
+  endDate,
+  city,
+  country,
+  website,
+  kind,
+  locale = "en",
+  labels = {},
+} = Astro.props;
 
-const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-  d.toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
+const t = { live: "Live now", concluded: "Concluded", upcoming: "Upcoming", ...labels };
 
-const sameMonth =
-  endDate &&
-  startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
-  startDate.getUTCMonth() === endDate.getUTCMonth();
-
-const dateLine = !endDate
-  ? fmt(startDate, { day: "numeric", month: "short", year: "numeric" })
-  : sameMonth
-    ? `${fmt(startDate, { day: "numeric" })}–${fmt(endDate, { day: "numeric", month: "short", year: "numeric" })}`
-    : `${fmt(startDate, { day: "numeric", month: "short" })} – ${fmt(endDate, { day: "numeric", month: "short", year: "numeric" })}`;
-
+const dateLine = formatDateRange(startDate, endDate, locale);
 const place = [city, country].filter(Boolean).join(", ");
 const now = Date.now();
 const finished = (endDate ?? startDate).getTime() < now;
 const running = !finished && startDate.getTime() <= now;
 
-const status = running ? "Live now" : finished ? "Concluded" : "Upcoming";
+const status = running ? t.live : finished ? t.concluded : t.upcoming;
 const statusColor = running
   ? "var(--status-live)"
   : finished

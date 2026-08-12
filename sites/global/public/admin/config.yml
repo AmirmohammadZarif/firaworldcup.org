@@ -361,3 +361,125 @@ collections:
       - *draft_field
       - *source_field
       - { label: Body, name: body, widget: markdown }
+
+  # ---- Site settings -----------------------------------------------------
+  # The menu, the brand colours and the social links, edited as a form rather
+  # than as JSON. The menu especially: its shape is editorial — which leagues
+  # HQ wants surfaced, and in what order — so it does not belong in code where
+  # only a developer could change it.
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Site and menu
+        file: sites/global/theme.config.json
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - label: Short name
+            name: shortName
+            widget: string
+            hint: The wordmark in the header. Keep it short.
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Description, name: description, widget: text }
+          - { label: Domain, name: domain, widget: string }
+          - { label: URL, name: url, widget: string }
+          - { label: Logo, name: logo, widget: image, required: false }
+          - label: Language
+            name: locale
+            widget: select
+            options:
+              - { label: English, value: en }
+              - { label: فارسی (Persian), value: fa }
+            hint: Sets the page language and, for Persian, right-to-left layout and the Jalali calendar.
+          - { label: Repository, name: repoUrl, widget: string, required: false }
+
+          # Three levels, which is what the national committees actually use:
+          # a section, the categories inside it, and their leagues.
+          - label: Menu
+            name: nav
+            widget: list
+            label_singular: Menu item
+            summary: "{{fields.label}}"
+            hint: The main navigation. Drag to reorder.
+            fields:
+              - { label: Label, name: label, widget: string }
+              - label: Link
+                name: href
+                widget: string
+                hint: A path such as /news, or a full https:// address.
+              - label: Submenu
+                name: children
+                widget: list
+                required: false
+                label_singular: Submenu item
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+                  - label: Sub-submenu
+                    name: children
+                    widget: list
+                    required: false
+                    label_singular: Item
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Label, name: label, widget: string }
+                      - { label: Link, name: href, widget: string }
+
+          - label: Colours
+            name: colors
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Primary, name: primary, widget: color }
+              - { label: Accent, name: accent, widget: color }
+              - { label: On primary, name: onPrimary, widget: color }
+              - { label: Primary (dark mode), name: primaryDark, widget: color }
+              - { label: Accent (dark mode), name: accentDark, widget: color }
+              - { label: On primary (dark mode), name: onPrimaryDark, widget: color }
+
+          # Declared even though the global site leaves them empty: Sveltia
+          # writes back only the fields it knows about, so an undeclared key
+          # would be silently dropped the first time an editor saves.
+          - label: Footer contact lines
+            name: contact
+            widget: list
+            required: false
+            collapsed: true
+            field: { label: Line, name: line, widget: string }
+            hint: An address, a phone number, an email — one per line.
+
+          - label: Copyright holder
+            name: copyright
+            widget: string
+            required: false
+            hint: Leave empty to use the site name.
+
+          - label: Footer link columns
+            name: footerGroups
+            widget: list
+            required: false
+            collapsed: true
+            label_singular: Column
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Column title, name: title, widget: string }
+              - label: Links
+                name: items
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+
+          - label: Social links
+            name: social
+            widget: object
+            collapsed: true
+            required: false
+            fields:
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+              - { label: Telegram, name: telegram, widget: string, required: false }
+              - { label: Aparat, name: aparat, widget: string, required: false }

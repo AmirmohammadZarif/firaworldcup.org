@@ -1,0 +1,19 @@
+{
+  "name": "@fira/site-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The pages, layout and content queries every FIRA site shares",
+  "exports": {
+    ".": "./src/integration.mjs",
+    "./content": "./src/content.ts",
+    "./schemas": "./src/schemas.ts",
+    "./i18n": "./src/i18n.ts",
+    "./dates": "./src/dates.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@fira/theme": "*",
+    "@fira/ui": "*"
+  }
+}

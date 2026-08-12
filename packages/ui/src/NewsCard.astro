@@ -1,5 +1,6 @@
 ---
 import CategoryChip from "./CategoryChip.astro";
+import { formatShortDate, isoDate } from "./dates.ts";
 
 /**
  * One entry in a news listing.
@@ -16,19 +17,17 @@ interface Props {
   cover?: string;
   coverAlt?: string;
   categories?: string[];
+  locale?: string;
 }
 
-const { href, title, date, summary, cover, coverAlt, categories = [] } = Astro.props;
+const { href, title, date, summary, cover, coverAlt, categories = [], locale = "en" } =
+  Astro.props;
 
 const stripe = categories.length
   ? `var(--category-${categories[0]})`
   : "var(--line-strong)";
-const iso = date.toISOString().slice(0, 10);
-const displayDate = date.toLocaleDateString("en-GB", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-});
+const iso = isoDate(date);
+const displayDate = formatShortDate(date, locale);
 ---
 
 <article class="card" style={`--stripe-color: ${stripe}`}>
@@ -70,15 +69,15 @@ const displayDate = date.toLocaleDateString("en-GB", {
     padding: var(--space-m) var(--space-m) var(--space-m) var(--space-s);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-left: var(--stripe) solid var(--stripe-color);
+    border-inline-start: var(--stripe) solid var(--stripe-color);
     border-radius: var(--radius-sm);
     transition:
-      border-left-width 0.15s ease,
+      border-inline-start-width 0.15s ease,
       box-shadow 0.15s ease;
   }
 
   .card:hover {
-    border-left-width: 8px;
+    border-inline-start-width: 8px;
     box-shadow: var(--shadow-raise);
   }
 

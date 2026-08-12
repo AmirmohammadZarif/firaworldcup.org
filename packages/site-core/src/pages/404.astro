@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "virtual:fira/site";
+
+import { strings } from "../i18n.ts";
+
+const t = strings(site.locale);
+
+/**
+ * Top-level destinations, taken from the configured menu.
+ *
+ * Derived rather than listed so this page cannot rot: the previous hard-coded
+ * version still offered /leagues months after that URL became a redirect.
+ * External links are dropped — someone who mistyped a path wants their way
+ * back into this site, not off it.
+ */
+const links = [
+  { label: t.home, href: "/" },
+  ...(site.nav ?? []).filter((item: { href: string }) => item.href.startsWith("/")),
+].slice(0, 5);
+---
+
+<Base title={t.notFound}>
+  <div class="wrap page">
+    <p class="code">404</p>
+    <h1>{t.notFound}</h1>
+    <p class="note">{t.notFoundBody}</p>
+
+    <div class="links">
+      {links.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    align-items: start;
+  }
+
+  .code {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-5);
+    line-height: 0.85;
+    color: var(--line-strong);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    text-transform: uppercase;
+  }
+
+  .note {
+    max-width: var(--prose-width);
+    color: var(--ink-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin-top: var(--space-s);
+  }
+
+  .links a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+</style>

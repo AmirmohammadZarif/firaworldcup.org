@@ -1,14 +1,47 @@
 ---
+/** A titled column of links, for sites that need more than social icons. */
+interface LinkGroup {
+  title: string;
+  items: { label: string; href: string }[];
+}
+
+/** Chrome text, passed in so a non-English site can translate it. */
+interface Labels {
+  social?: string;
+  editOnGitHub?: string;
+}
+
 interface Props {
   siteName: string;
   tagline?: string;
   social?: Record<string, string>;
+  /** Extra link columns — "important links", registration, and so on. */
+  groups?: LinkGroup[];
+  /** Free-text contact lines: an address, a phone number, an email. */
+  contact?: string[];
+  /**
+   * Who holds the copyright, when that is not the site itself. A national
+   * committee owns its own site's content, not the federation.
+   */
+  copyright?: string;
   repoUrl?: string;
+  labels?: Labels;
 }
 
-const { siteName, tagline, social = {}, repoUrl } = Astro.props;
+const {
+  siteName,
+  tagline,
+  social = {},
+  groups = [],
+  contact = [],
+  copyright,
+  repoUrl,
+  labels = {},
+} = Astro.props;
+
 const year = new Date().getFullYear();
 const links = Object.entries(social).filter(([, url]) => Boolean(url));
+const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...labels };
 ---
 
 <footer class="site-footer">
@@ -16,11 +49,36 @@ const links = Object.entries(social).filter(([, url]) => Boolean(url));
     <div class="identity">
       <p class="name">{siteName}</p>
       {tagline && <p class="label">{tagline}</p>}
+
+      {
+        contact.length > 0 && (
+          <address class="contact">
+            {contact.map((line) => (
+              <span class="label">{line}</span>
+            ))}
+          </address>
+        )
+      }
     </div>
 
     {
+      groups.map((group) => (
+        <nav class="group" aria-label={group.title}>
+          <p class="label group-title">{group.title}</p>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+
+    {
       links.length > 0 && (
-        <nav class="social" aria-label="Social">
+        <nav class="social" aria-label={t.social}>
           {links.map(([name, url]) => (
             <a href={url} rel="me noopener" target="_blank">
               {name}
@@ -31,11 +89,11 @@ const links = Object.entries(social).filter(([, url]) => Boolean(url));
     }
 
     <div class="meta">
-      <p class="label">© {year} {siteName}</p>
+      <p class="label">© {year} {copyright ?? siteName}</p>
       {
         repoUrl && (
           <a class="label repo" href={repoUrl} rel="noopener" target="_blank">
-            Edit this site on GitHub
+            {t.editOnGitHub}
           </a>
         )
       }
@@ -78,6 +136,35 @@ const links = Object.entries(social).filter(([, url]) => Boolean(url));
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    font-style: normal;
+  }
+
+  .group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .group-title {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .group a {
+    color: inherit;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  .group a:hover {
+    text-decoration-color: currentColor;
   }
 
   .social {

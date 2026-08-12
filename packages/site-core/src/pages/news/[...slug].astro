@@ -1,0 +1,141 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Prose from "@fira/ui/Prose.astro";
+import CategoryChip from "@fira/ui/CategoryChip.astro";
+import { formatDate, isoDate } from "@fira/ui/dates";
+import site from "virtual:fira/site";
+
+import { getNews } from "../../content.ts";
+import { strings } from "../../i18n.ts";
+
+export const getStaticPaths = (async () => {
+  const news = await getNews();
+  return news.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, summary, cover, coverAlt, topics, source } = entry.data;
+
+// Only the global site files news under categories; a country site's news has
+// no taxonomy, so this is read defensively rather than assumed.
+const categories: string[] = entry.data.categories ?? [];
+
+const t = strings(site.locale);
+---
+
+<Base title={title} description={summary} section="/news">
+  <article class="wrap page">
+    <nav class="crumb">
+      <a href="/news">{t.allNews}</a>
+    </nav>
+
+    <header class="head">
+      <div class="meta">
+        <time class="label" datetime={isoDate(date)}>{formatDate(date, site.locale)}</time>
+        {categories.map((id) => <CategoryChip category={id} href={`/categories/${id}`} />)}
+      </div>
+
+      <h1>{title}</h1>
+      {summary && <p class="lede">{summary}</p>}
+    </header>
+
+    {cover && <img class="cover" src={cover} alt={coverAlt ?? ""} width="1200" height="630" />}
+
+    <Prose>
+      <Content />
+    </Prose>
+
+    <footer class="foot">
+      {topics.length > 0 && <p class="label">{t.filedUnder}: {topics.join(", ")}</p>}
+      {
+        source?.origin === "wordpress" && source.url && (
+          <p class="label">
+            {t.originallyPublished} <a href={source.url}>{t.previousSite}</a>.
+          </p>
+        )
+      }
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-l) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .crumb a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+
+  /* An arrow pointing back the way the reader came, in either direction. */
+  .crumb a::before {
+    content: "←";
+    margin-inline-end: 0.4em;
+  }
+
+  :global([dir="rtl"]) .crumb a::before {
+    content: "→";
+  }
+
+  .crumb a:hover {
+    color: var(--brand-accent);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    max-width: var(--prose-width);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    text-transform: uppercase;
+  }
+
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .cover {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+  }
+
+  .foot {
+    max-width: var(--prose-width);
+    margin-top: var(--space-l);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .foot a {
+    color: var(--brand-accent);
+  }
+</style>

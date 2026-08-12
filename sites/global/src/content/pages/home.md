@@ -1,5 +1,7 @@
 ---
 title: Home
+parent: ''
+order: null
 draft: false
 source:
   origin: wordpress

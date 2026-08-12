@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import EventCard from "@fira/ui/EventCard.astro";
+import SectionHead from "@fira/ui/SectionHead.astro";
+import site from "virtual:fira/site";
+
+import { getEventGroups } from "../../content.ts";
+import { strings } from "../../i18n.ts";
+
+const t = strings(site.locale);
+const { upcoming, past, regional } = await getEventGroups();
+
+const sections = [
+  { title: t.upcoming, events: upcoming },
+  { title: t.regional, events: regional },
+  { title: t.past, events: past },
+].filter((section) => section.events.length > 0);
+
+const cardLabels = { live: t.liveNow, concluded: t.concluded, upcoming: t.upcomingStatus };
+---
+
+<Base title={t.events} section="/events" description={t.eventsDescription}>
+  <div class="wrap page">
+    <header class="head">
+      <p class="label">{t.calendar}</p>
+      <h1>{t.events}</h1>
+    </header>
+
+    {
+      sections.length === 0 ? (
+        <p class="empty">{t.noEvents}</p>
+      ) : (
+        sections.map((section) => (
+          <section>
+            <SectionHead title={section.title} />
+            <div class="grid">
+              {section.events.map((event) => (
+                <EventCard
+                  title={event.data.title}
+                  startDate={event.data.startDate}
+                  endDate={event.data.endDate}
+                  city={event.data.city}
+                  country={event.data.country}
+                  website={event.data.website}
+                  kind={event.data.kind}
+                  locale={site.locale}
+                  labels={cardLabels}
+                />
+              ))}
+            </div>
+          </section>
+        ))
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .empty {
+    color: var(--ink-muted);
+  }
+</style>

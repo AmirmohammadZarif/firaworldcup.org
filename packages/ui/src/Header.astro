@@ -5,9 +5,22 @@ import ThemeToggle from "./ThemeToggle.astro";
  * Site header. Nav items are passed in rather than hard-coded so a country
  * site can carry a different structure without forking the component.
  */
+/**
+ * A nav entry, up to three levels deep — the depth national committees
+ * actually use: "Leagues" opens onto its categories, and each category onto
+ * the leagues played under it.
+ */
 interface NavItem {
   label: string;
   href: string;
+  children?: NavItem[];
+}
+
+/** Chrome text, passed in so a non-English site can translate it. */
+interface Labels {
+  skipToContent?: string;
+  mainNav?: string;
+  home?: string;
 }
 
 interface Props {
@@ -16,35 +29,85 @@ interface Props {
   tagline?: string;
   nav: NavItem[];
   current?: string;
+  labels?: Labels;
 }
 
-const { siteName, shortName, tagline, nav, current } = Astro.props;
+const { siteName, shortName, tagline, nav, current, labels = {} } = Astro.props;
 const mark = shortName ?? siteName;
+const t = {
+  skipToContent: "Skip to content",
+  mainNav: "Main",
+  home: "home",
+  ...labels,
+};
 ---
 
 <header class="site-header">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{t.skipToContent}</a>
 
   <div class="wrap bar">
     <a class="wordmark" href="/">
       <span class="mark">{mark}</span>
       {tagline && <span class="tagline">{tagline}</span>}
-      <span class="visually-hidden">{siteName} — home</span>
+      <span class="visually-hidden">{siteName} — {t.home}</span>
     </a>
 
-    <nav aria-label="Main">
+    <nav aria-label={t.mainNav}>
       <ul class="nav">
         {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={current === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
+          nav.map((item) =>
+            item.children?.length ? (
+              /*
+               * A section with children is a disclosure, not a link: the Iran
+               * committee's "Leagues" opens onto four categories and their
+               * leagues. <details> gives keyboard support and an
+               * escape-to-close for free, which a div-and-JS menu would have
+               * to reimplement — and would get wrong without a pointer.
+               */
+              <li class="has-menu">
+                <details name="site-nav">
+                  <summary aria-current={current === item.href ? "page" : undefined}>
+                    {item.label}
+                    <span class="chev" aria-hidden="true" />
+                  </summary>
+
+                  <div class="panel">
+                    {item.children.map((group) =>
+                      group.children?.length ? (
+                        <div class="group">
+                          <a class="group-title" href={group.href}>
+                            {group.label}
+                          </a>
+                          <ul>
+                            {group.children.map((leaf) => (
+                              <li>
+                                <a href={leaf.href}>{leaf.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <div class="group">
+                          <a class="group-title" href={group.href}>
+                            {group.label}
+                          </a>
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </details>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={current === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>
@@ -52,6 +115,29 @@ const mark = shortName ?? siteName;
     <ThemeToggle />
   </div>
 </header>
+
+{/* `name` makes the panels mutually exclusive; these two habits it lacks. */}
+<script>
+  const panels = document.querySelectorAll<HTMLDetailsElement>(".site-header details[name]");
+
+  if (panels.length) {
+    document.addEventListener("click", (event) => {
+      for (const panel of panels) {
+        if (panel.open && !panel.contains(event.target as Node)) panel.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      for (const panel of panels) {
+        if (!panel.open) continue;
+        panel.open = false;
+        // Focus would otherwise be left inside a panel that is now hidden.
+        panel.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -65,7 +151,7 @@ const mark = shortName ?? siteName;
 
   .skip {
     position: absolute;
-    left: var(--space-m);
+    inset-inline-start: var(--space-m);
     top: -3rem;
     background: var(--surface);
     color: var(--ink);
@@ -85,6 +171,103 @@ const mark = shortName ?? siteName;
     gap: var(--space-m);
     min-height: 4rem;
     padding-block: var(--space-xs);
+  }
+
+  /* ---- Dropdown sections ------------------------------------------------ */
+
+  .has-menu {
+    position: relative;
+  }
+
+  .has-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  /* Safari still paints its own triangle without this. */
+  .has-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chev {
+    width: 0.42em;
+    height: 0.42em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+    /* The arrow points down in both directions, so it is rotated about its
+       own centre rather than mirrored with the writing direction. */
+    translate: 0 -0.12em;
+  }
+
+  .has-menu details[open] .chev {
+    transform: rotate(225deg);
+    translate: 0 0.08em;
+  }
+
+  .panel {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-2xs));
+    /* Anchored to the side the reader starts from, so the panel opens inward
+       in Persian just as it does in English. */
+    inset-inline-start: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-m);
+    min-width: max(14rem, 100%);
+    padding: var(--space-m);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-raised, 0 12px 32px rgb(0 0 0 / 0.18));
+  }
+
+  /* Four categories of leagues do not fit in one column. */
+  .panel:has(.group + .group + .group) {
+    width: max-content;
+    max-width: min(58rem, 92vw);
+  }
+
+  .group ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2xs) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .group-title {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding-block: var(--space-3xs);
+  }
+
+  .group-title:hover {
+    color: var(--brand-accent);
+  }
+
+  .panel a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    padding: 0.18rem 0;
+    font-size: 0.92rem;
+  }
+
+  .panel li a:hover {
+    color: var(--brand-accent);
   }
 
   .wordmark {

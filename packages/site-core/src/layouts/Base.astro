@@ -1,0 +1,122 @@
+---
+import "@fira/theme/tokens.css";
+
+import { brandVariables } from "@fira/theme/brand";
+import Header from "@fira/ui/Header.astro";
+import Footer from "@fira/ui/Footer.astro";
+import site from "virtual:fira/site";
+
+import { direction, strings } from "../i18n.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path of the nav section this page belongs to, for aria-current. */
+  section?: string;
+}
+
+const { title, description, section } = Astro.props;
+
+const t = strings(site.locale);
+const dir = direction(site.locale);
+
+/**
+ * The nav is configuration, not code: the global site lists categories, Iran
+ * lists its committee and registration. A site that specifies none gets a
+ * sensible default rather than an empty header.
+ */
+const nav = site.nav ?? [
+  { label: t.news, href: "/news" },
+  { label: t.events, href: "/events" },
+];
+
+const pageTitle = title ? `${title} — ${site.siteName}` : `${site.siteName} — ${site.tagline}`;
+const pageDescription = description ?? site.description;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const brand = brandVariables(site);
+
+/**
+ * Cloudflare Web Analytics, loaded only in a production build and only once a
+ * real token is configured. Without both guards the beacon fires from
+ * localhost on every page load and fails CORS, filling the console with noise
+ * and sending a third-party request during development.
+ */
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const useAnalytics = import.meta.env.PROD && Boolean(analyticsToken);
+---
+
+<html lang={site.locale} dir={dir} style={brand}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.siteName} ${t.news}`}
+      href="/rss.xml"
+    />
+
+    <meta property="og:site_name" content={site.siteName} />
+    <meta property="og:title" content={title ?? site.siteName} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Cookieless, and deferred so it never blocks first paint. */}
+    {
+      useAnalytics && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
+
+    {/* Resolve the theme before first paint so the page never flashes. */}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("fira-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch {
+          // Storage unavailable — fall back to the OS preference.
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <Header
+      siteName={site.siteName}
+      shortName={site.shortName}
+      tagline={site.tagline}
+      nav={nav}
+      current={section}
+      labels={{ skipToContent: t.skipToContent, mainNav: t.mainNav, home: t.home }}
+    />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer
+      siteName={site.siteName}
+      tagline={site.tagline}
+      social={site.social}
+      groups={site.footerGroups}
+      contact={site.contact}
+      copyright={site.copyright}
+      repoUrl={site.repoUrl}
+      labels={{ social: t.social, editOnGitHub: t.editOnGitHub }}
+    />
+  </body>
+</html>
