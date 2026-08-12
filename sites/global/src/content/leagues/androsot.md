@@ -1,16 +1,17 @@
 ---
 title: AndroSot
-date: 2021-09-08T00:51:13
-draft: false
+category: sports
 summary: Introduction The official version of the rules of the game for AndroSot Challenge is based on the concepts from the HuroCup games. The primary idea came from Professor Tzuu-Hseng Steve Li in 2011. Some comments from Professor Kuo-Yang Tu, the FIRA 2011 General Co-Chair, have
 cover: /uploads/2021-09-Untitled807.jpg
-leagues:
-  - sports
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4486
   url: https://firaworldcup.org/leagues/fira-sports/androsot/
 ---
+
 
 ## Introduction
 

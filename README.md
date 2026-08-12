@@ -10,8 +10,9 @@ country or event can stand up its own branded site from the same foundation.
 
 ## Status
 
-Phase 1 of 7 — **content migration** — is complete. The WordPress content has
-been exported to Markdown; the Astro site that renders it is not built yet.
+Phases 1–5 are built. The site renders the migrated content, HQ can edit it at
+`/admin`, and the Telegram and email intake Workers are written and tested but
+not yet deployed — both need credentials only you can create.
 
 | Phase | What | State |
 |-------|------|-------|
@@ -72,8 +73,8 @@ Both commit straight to `main`, and both resolve who the sender is themselves
 rather than believing what the message says.
 
 - [`workers/telegram-bot`](workers/telegram-bot/README.md) — HQ posts news and
-  events; a league admin posts results and teams for their own league, keyed on
-  `admin.telegram_id` in that league's file.
+  events; a category admin posts results and teams for the leagues inside their
+  category, keyed on `admin.telegram_id` in that category's file.
 - [`workers/email-intake`](workers/email-intake/README.md) — mail to an intake
   address becomes a news entry.
 
@@ -98,13 +99,25 @@ Content lives as Markdown with YAML frontmatter under
 |------------|-------|
 | `news/` | Announcements and articles |
 | `events/` | World cups, regional events, camps |
-| `leagues/` | Challenge, Air, Sports, Youth, Simulation |
+| `categories/` | The four FIRA categories: Challenge, Air, Sports, Youth |
+| `leagues/` | The competitions inside a category — HuroCup, Autonomous Cars… |
 | `results/` | Standings, tied to a league and an event |
 | `teams/` | Registered teams, tied to one or more leagues |
 | `pages/` | About, Organization, Research, Education, Info |
 
-Each league names an admin who is authorised to post that league's results and
-teams, and carries its rules as a PDF, inline Markdown, or a Google Docs link.
+### Categories and leagues
+
+A **category** is one of FIRA's four competition areas. A **league** is an
+individual competition inside one — Autonomous Cars is a league within
+Challenge, HuroCup one within Sports. URLs mirror that:
+`/categories/sports/hurocup`.
+
+Rules exist at both levels: a category may publish general rules, and a league
+its own rulebook, as a PDF, a Google Docs link, or Markdown written inline. A
+league without its own falls back to its category's, labelled as inherited.
+
+Each **category** names an admin, who is authorised to post results and teams
+for any league inside it.
 
 ## Running the migration
 
@@ -129,12 +142,15 @@ Video files are downloaded but deliberately **not** committed — see
 
 ### What the last run produced
 
-- 49 news entries, 19 pages, 428 media files (199 MB on disk)
+- 49 entries and 19 pages, from 428 media files (199 MB on disk). Sixteen of
+  those entries turned out to be league descriptions rather than news, and now
+  live in the `leagues` collection — leaving 33 genuine news items.
 - Divi and Divi Supreme page-builder markup stripped; headings held in module
   attributes were recovered rather than dropped
 - Media rehosted locally, including gallery images that WordPress never
   registered as attachments
-- Internal links rewritten to their new paths
+- Internal links rewritten to their new paths, and the old WordPress league
+  URLs kept alive as 301s (see `src/redirects.mjs`)
 
 Two things need a human:
 

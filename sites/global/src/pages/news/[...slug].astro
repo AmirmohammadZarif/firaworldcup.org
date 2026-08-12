@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
-import LeagueChip from "@fira/ui/LeagueChip.astro";
+import CategoryChip from "@fira/ui/CategoryChip.astro";
 import { getNews } from "../../lib/content";
 
 export const getStaticPaths = (async () => {
@@ -13,7 +13,7 @@ export const getStaticPaths = (async () => {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, date, summary, cover, coverAlt, leagues, topics, source } = entry.data;
+const { title, date, summary, cover, coverAlt, categories, topics, source } = entry.data;
 
 const displayDate = date.toLocaleDateString("en-GB", {
   day: "numeric",
@@ -32,8 +32,8 @@ const displayDate = date.toLocaleDateString("en-GB", {
       <div class="meta">
         <time class="label" datetime={date.toISOString().slice(0, 10)}>{displayDate}</time>
         {
-          leagues.map((league) => (
-            <LeagueChip league={league} href={`/leagues/${league}`} />
+          categories.map((id) => (
+            <CategoryChip category={id} href={`/categories/${id}`} />
           ))
         }
       </div>

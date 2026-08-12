@@ -1,7 +1,8 @@
 import { GitHubRepo } from "@fira/worker-shared/github";
 import {
-  LeagueAdmins,
+  CategoryAdmins,
   authorise,
+  leagueCategory,
   parseIdList,
 } from "@fira/worker-shared/authorisation";
 import {
@@ -15,8 +16,8 @@ import {
  * Telegram intake.
  *
  * A message from someone on the allowlist becomes a content file committed to
- * main, and the site rebuilds. HQ posts news and events; a league admin posts
- * results and teams for their own league.
+ * main, and the site rebuilds. HQ posts news and events; a category admin
+ * posts results and teams for the leagues inside their own category.
  *
  * Writing to the repository is a side effect nobody can take back by deleting
  * a chat message, so nothing here trusts the payload: the request must carry
@@ -37,7 +38,7 @@ const HELP = [
   "",
   "  /news       an announcement (default)",
   "  /event      an event",
-  "  /result     results — league admins, add your league: /result air",
+  "  /result     results — name the league: /result hurocup",
   "  /team       a team",
   "",
   "Attach a photo and it becomes the cover image.",
@@ -96,11 +97,26 @@ async function handleUpdate(update, env) {
     authorEmail: env.COMMIT_EMAIL || "bot@firaworldcup.org",
   });
 
-  const { collection, requestedLeague, rest } = parseCommand(text);
+  const { collection, league, rest } = parseCommand(text);
   const isHq = parseIdList(env.HQ_TELEGRAM_IDS).has(senderId);
-  const adminLeagues = await new LeagueAdmins(repo).leaguesFor(senderId);
+  const adminCategories = await new CategoryAdmins(repo).categoriesFor(senderId);
 
-  const verdict = authorise({ collection, isHq, adminLeagues, requestedLeague });
+  // Results and teams belong to a league, but permission lives on the
+  // category, so the named league has to be resolved before it can be checked.
+  let requestedCategory = null;
+  if (["results", "teams"].includes(collection)) {
+    if (!league) {
+      await reply(env, chatId, `Name the league, for example: ${text.split(/\s/)[0]} hurocup`);
+      return;
+    }
+    requestedCategory = await leagueCategory(repo, league);
+    if (!requestedCategory) {
+      await reply(env, chatId, `There is no league called “${league}”.`);
+      return;
+    }
+  }
+
+  const verdict = authorise({ collection, isHq, adminCategories, requestedCategory });
   if (!verdict.allowed) {
     await reply(env, chatId, verdict.reason);
     return;
@@ -117,7 +133,7 @@ async function handleUpdate(update, env) {
       env,
       repo,
       collection,
-      league: verdict.league,
+      league,
       title,
       body,
       message,
@@ -132,27 +148,31 @@ async function handleUpdate(update, env) {
   }
 }
 
-/** Pull a leading command and optional league off the message. */
+/** Pull a leading command and, for results and teams, the league it names. */
 export function parseCommand(text) {
   const match = /^(\/[a-z]+)(?:@\S+)?\s*/i.exec(text ?? "");
-  if (!match) return { collection: "news", requestedLeague: null, rest: (text ?? "").trim() };
+  if (!match) return { collection: "news", league: null, rest: (text ?? "").trim() };
 
   const collection = COMMANDS[match[1].toLowerCase()];
   let rest = text.slice(match[0].length).trim();
 
   if (!collection) {
-    return { collection: match[1].toLowerCase().slice(1), requestedLeague: null, rest };
+    return { collection: match[1].toLowerCase().slice(1), league: null, rest };
   }
 
-  // `/result air` — a league name on the command line, not part of the headline.
-  let requestedLeague = null;
-  const leagueMatch = /^(challenge|air|sports|youth|simulation)\b\s*/i.exec(rest);
-  if (leagueMatch) {
-    requestedLeague = leagueMatch[1].toLowerCase();
-    rest = rest.slice(leagueMatch[0].length).trim();
+  // `/result hurocup Final standings` — the first word is the league slug for
+  // the collections that need one. Only taken where a league is expected, so a
+  // news headline is never mistaken for one.
+  let league = null;
+  if (["results", "teams"].includes(collection)) {
+    const leagueMatch = /^([a-z0-9][a-z0-9-]*)\s*/.exec(rest);
+    if (leagueMatch) {
+      league = leagueMatch[1].toLowerCase();
+      rest = rest.slice(leagueMatch[0].length).trim();
+    }
   }
 
-  return { collection, requestedLeague, rest };
+  return { collection, league, rest };
 }
 
 async function publish({ env, repo, collection, league, title, body, message, author }) {
@@ -208,7 +228,6 @@ export function buildFrontmatter({ collection, league, title, body, now, cover, 
       draft: false,
       summary: summarise(body) || undefined,
       cover,
-      leagues: league ? [league] : [],
       source,
     };
   }

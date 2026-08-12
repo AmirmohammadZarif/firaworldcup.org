@@ -4,9 +4,13 @@ import EventHero from "@fira/ui/EventHero.astro";
 import EventCard from "@fira/ui/EventCard.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
-import { getNews, getLeagues, getEventGroups } from "../lib/content";
+import { getNews, getCategoriesWithLeagues, getEventGroups } from "../lib/content";
 
-const [news, leagues, events] = await Promise.all([getNews(), getLeagues(), getEventGroups()]);
+const [news, categories, events] = await Promise.all([
+  getNews(),
+  getCategoriesWithLeagues(),
+  getEventGroups(),
+]);
 
 const latest = news.slice(0, 4);
 const regional = events.regional.slice(0, 4);
@@ -31,14 +35,19 @@ const past = events.past.slice(0, 3);
 
   <div class="wrap stack">
     <section>
-      <SectionHead eyebrow="Competition" title="Leagues" href="/leagues" />
-      <ul class="leagues">
+      <SectionHead eyebrow="Competition" title="Categories" href="/categories" />
+      <ul class="categories">
         {
-          leagues.map((league) => (
-            <li style={`--hue: var(--league-${league.data.slug})`}>
-              <a href={`/leagues/${league.data.slug}`}>
-                <span class="league-name">{league.data.title}</span>
-                {league.data.summary && <span class="league-note">{league.data.summary}</span>}
+          categories.map(({ category, leagues }) => (
+            <li style={`--hue: var(--category-${category.data.slug})`}>
+              <a href={`/categories/${category.data.slug}`}>
+                <span class="category-name">{category.data.title}</span>
+                {category.data.summary && (
+                  <span class="category-note">{category.data.summary}</span>
+                )}
+                <span class="label category-count">
+                  {leagues.length === 1 ? "1 league" : `${leagues.length} leagues`}
+                </span>
               </a>
             </li>
           ))
@@ -58,7 +67,7 @@ const past = events.past.slice(0, 3);
               summary={entry.data.summary}
               cover={entry.data.cover}
               coverAlt={entry.data.coverAlt}
-              leagues={entry.data.leagues}
+              categories={entry.data.categories}
             />
           ))
         }
@@ -129,9 +138,10 @@ const past = events.past.slice(0, 3);
     gap: var(--space-m);
   }
 
-  /* League tiles are a row of colour-coded bars — the hue is the league's own
-     identity, carried through from the chips in the news list. */
-  .leagues {
+  /* Category tiles are a row of colour-coded bars — the hue is the category's
+     own identity, carried through from the chips in the news list and from
+     every league inside it. */
+  .categories {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
     gap: var(--space-xs);
@@ -140,7 +150,7 @@ const past = events.past.slice(0, 3);
     padding: 0;
   }
 
-  .leagues a {
+  .categories a {
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
@@ -156,12 +166,12 @@ const past = events.past.slice(0, 3);
       box-shadow 0.15s ease;
   }
 
-  .leagues a:hover {
+  .categories a:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-raise);
   }
 
-  .league-name {
+  .category-name {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: var(--step-1);
@@ -170,9 +180,14 @@ const past = events.past.slice(0, 3);
     line-height: 1;
   }
 
-  .league-note {
+  .category-note {
     font-size: var(--step--1);
     color: var(--ink-muted);
     line-height: 1.45;
+  }
+
+  .category-count {
+    margin-top: auto;
+    padding-top: var(--space-xs);
   }
 </style>

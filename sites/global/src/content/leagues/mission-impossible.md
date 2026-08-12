@@ -1,16 +1,17 @@
 ---
 title: Mission Impossible
-date: 2021-09-07T23:39:32
-draft: false
+category: youth
 summary: Introduction   The goal of this competition is to provide an event that requires students to use their imagination and creativity to solve various problems using commonly available items such as popsicles and rubber bands and simple tools such as scissors and hammers. The students are not
 cover: /uploads/2021-09-mission.jpg
-leagues:
-  - youth
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4440
   url: https://firaworldcup.org/leagues/fira-youth/mission-impossible/
 ---
+
 
 ## Introduction
 

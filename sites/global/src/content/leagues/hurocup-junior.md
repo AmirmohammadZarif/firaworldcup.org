@@ -1,16 +1,17 @@
 ---
 title: HuroCup Junior
-date: 2021-09-07T22:42:34
-draft: false
+category: youth
 summary: Introduction The HuroCup Junior competition emphasizes the development of flexible, robust, and versatile robots that can perform many different tasks in different domains. HuroCup encourages research into the many areas of humanoid robotics, especially walking and balancing complex motion planning, and human-robot interaction. In addition
 cover: /uploads/2021-09-HumanoidBiathlon809.png
-leagues:
-  - youth
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4414
   url: https://firaworldcup.org/leagues/fira-youth/hurocup-junior/
 ---
+
 
 ## Introduction
 

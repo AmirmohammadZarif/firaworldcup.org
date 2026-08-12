@@ -1,16 +1,17 @@
 ---
 title: Emergency Service Outdoor
-date: 2021-09-07T20:49:20
-draft: false
+category: air
 summary: Introduction The goal of FIRA Air – Outdoor Emergency Service competition is encouraging research teams to develop a robust and autonomous drone for commercial and industrial applications. While drones are widely used for aerial imaging, there are still lots of challenges to create an autonomous,
 cover: /uploads/2021-09-emergencyoutdoor.jpg
-leagues:
-  - air
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4372
   url: https://firaworldcup.org/leagues/fira-air/emergency-service-outdoor/
 ---
+
 
 ## Introduction
 

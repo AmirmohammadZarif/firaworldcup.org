@@ -1,12 +1,12 @@
 ---
-import LeagueChip from "./LeagueChip.astro";
+import CategoryChip from "./CategoryChip.astro";
 
 /**
  * One entry in a news listing.
  *
  * Laid out as a row on a board rather than a floating card: the date sits in a
- * fixed mono rail on the left, and the leading league's hue runs down the edge
- * so a long list stays scannable by league.
+ * fixed mono rail on the left, and the leading category's hue runs down the
+ * edge so a long list stays scannable by category.
  */
 interface Props {
   href: string;
@@ -15,12 +15,14 @@ interface Props {
   summary?: string;
   cover?: string;
   coverAlt?: string;
-  leagues?: string[];
+  categories?: string[];
 }
 
-const { href, title, date, summary, cover, coverAlt, leagues = [] } = Astro.props;
+const { href, title, date, summary, cover, coverAlt, categories = [] } = Astro.props;
 
-const stripe = leagues.length ? `var(--league-${leagues[0]})` : "var(--line-strong)";
+const stripe = categories.length
+  ? `var(--category-${categories[0]})`
+  : "var(--line-strong)";
 const iso = date.toISOString().slice(0, 10);
 const displayDate = date.toLocaleDateString("en-GB", {
   day: "2-digit",
@@ -48,10 +50,10 @@ const displayDate = date.toLocaleDateString("en-GB", {
     </h3>
     {summary && <p class="summary">{summary}</p>}
     {
-      leagues.length > 0 && (
+      categories.length > 0 && (
         <div class="chips">
-          {leagues.map((l) => (
-            <LeagueChip league={l} href={`/leagues/${l}`} />
+          {categories.map((id) => (
+            <CategoryChip category={id} href={`/categories/${id}`} />
           ))}
         </div>
       )

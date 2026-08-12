@@ -1,16 +1,17 @@
 ---
 title: Innovation and Business U19
-date: 2021-09-07T21:15:35
-draft: false
+category: challenge
 summary: Introduction Nowadays, many robotics researchers and inventors are developing a project with a particular purpose, beyond the objectives of the existing FIRA leagues. This new league is a place for demonstration of innovation and creativity in robotics, artificial intelligence, automation, and its related fields. Participants in
 cover: /uploads/2021-09-IMG_0321-scaled.jpg
-leagues:
-  - challenge
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4393
   url: https://firaworldcup.org/leagues/fira-challenges/innovation-and-business-u19/
 ---
+
 
 ## Introduction
 

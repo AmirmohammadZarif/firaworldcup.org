@@ -2,46 +2,42 @@
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import { marked } from "marked";
-import Base from "../../layouts/Base.astro";
+
+import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
-import { getLeagues, getNewsForLeague } from "../../lib/content";
+import { getCategories, getLeaguesIn, getNewsForCategory } from "../../../lib/content";
 
 export const getStaticPaths = (async () => {
-  const leagues = await getLeagues();
+  const categories = await getCategories();
   return Promise.all(
-    leagues.map(async (entry) => ({
-      params: { slug: entry.data.slug },
-      props: { entry, news: await getNewsForLeague(entry.data.slug) },
+    categories.map(async (entry) => ({
+      params: { category: entry.data.slug },
+      props: {
+        entry,
+        leagues: await getLeaguesIn(entry.data.slug),
+        news: await getNewsForCategory(entry.data.slug),
+      },
     })),
   );
 }) satisfies GetStaticPaths;
 
-const { entry, news } = Astro.props;
+const { entry, leagues, news } = Astro.props;
 const { Content } = await render(entry);
 const { title, slug, summary, admin, rules } = entry.data;
 
-/**
- * Rules render differently per type: a PDF is a download, a Google Doc is an
- * outbound link (the document stays on Drive so it can be updated without a
- * commit), and Markdown is written straight into the page.
- *
- * The schema is a discriminated union, so each branch is guaranteed to carry
- * its own field — there is no half-filled state to guard against.
- *
- * Inline rules are authored as Markdown, so they are parsed here; handing the
- * raw source to set:html would print the asterisks and hashes verbatim.
- */
+// Inline rules are authored as Markdown, so they are parsed here; handing the
+// raw source to set:html would print the asterisks and hashes verbatim.
 const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) : null;
 ---
 
-<Base title={title} section="/leagues" description={summary}>
-  <div class="wrap page" style={`--hue: var(--league-${slug})`}>
-    <nav class="crumb"><a href="/leagues">← All leagues</a></nav>
+<Base title={title} section="/categories" description={summary}>
+  <div class="wrap page" style={`--hue: var(--category-${slug})`}>
+    <nav class="crumb"><a href="/categories">← All categories</a></nav>
 
     <header class="head">
-      <p class="label">League</p>
+      <p class="label">Category</p>
       <h1>{title}</h1>
       {summary && <p class="lede">{summary}</p>}
     </header>
@@ -52,34 +48,56 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
           <Content />
         </Prose>
 
-        <section class="rules">
-          <h2>Rules</h2>
-          {rules.type === "pdf" && (
-            <a class="button" href={rules.file} download>
-              Download the rulebook (PDF)
-            </a>
-          )}
-          {rules.type === "google_doc" && (
-            <a class="button" href={rules.url} rel="noopener" target="_blank">
-              Open the rulebook in Google Docs
-            </a>
-          )}
-          {rulesText && (
-            <div class="rules-body">
-              <Prose set:html={rulesText} />
-            </div>
-          )}
-          {rules.type === "none" && (
-            <p class="empty">
-              The rulebook for this league has not been published yet. The
-              league admin can add it from the site editor.
-            </p>
-          )}
+        <section>
+          <h2>Leagues</h2>
+          {
+            leagues.length > 0 ? (
+              <ul class="leagues">
+                {leagues.map((league) => (
+                  <li>
+                    <a href={`/categories/${slug}/${league.id}`}>
+                      <span class="name">{league.data.title}</span>
+                      {league.data.summary && <span class="note">{league.data.summary}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="empty">No leagues have been added to this category yet.</p>
+            )
+          }
+        </section>
+
+        <section>
+          <h2>Category rules</h2>
+          {
+            rules.type === "pdf" && (
+              <a class="button" href={rules.file} download>
+                Download the rulebook (PDF)
+              </a>
+            )
+          }
+          {
+            rules.type === "google_doc" && (
+              <a class="button" href={rules.url} rel="noopener" target="_blank">
+                Open the rulebook in Google Docs
+              </a>
+            )
+          }
+          {rulesText && <Prose set:html={rulesText} />}
+          {
+            rules.type === "none" && (
+              <p class="empty">
+                No rules cover the whole category. Each league publishes its
+                own — see the league pages above.
+              </p>
+            )
+          }
         </section>
       </div>
 
       <aside class="side">
-        <h2 class="label">League admin</h2>
+        <h2 class="label">Category admin</h2>
         {
           admin.name || admin.email ? (
             <div class="admin">
@@ -110,7 +128,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
                 summary={item.data.summary}
                 cover={item.data.cover}
                 coverAlt={item.data.coverAlt}
-                leagues={item.data.leagues}
+                categories={item.data.categories}
               />
             ))}
           </div>
@@ -174,11 +192,58 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     min-width: 0;
   }
 
-  .rules h2,
-  .news h2 {
+  h2 {
     font-size: var(--step-2);
     text-transform: uppercase;
     margin-bottom: var(--space-s);
+  }
+
+  .leagues {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .leagues a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    height: 100%;
+    padding: var(--space-m);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: var(--stripe) solid var(--hue);
+    border-radius: var(--radius-sm);
+    transition:
+      border-left-width 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .leagues a:hover {
+    border-left-width: 8px;
+    box-shadow: var(--shadow-raise);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    line-height: 1.15;
+  }
+
+  .note {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .button {
@@ -196,10 +261,6 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
 
   .button:hover {
     filter: brightness(1.08);
-  }
-
-  .rules-body {
-    margin-top: var(--space-m);
   }
 
   .empty {

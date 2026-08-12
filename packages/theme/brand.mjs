@@ -25,10 +25,10 @@ export function brandVariables(config) {
     .join(";");
 }
 
-/** Ordered league identifiers, matching the --league-* tokens. */
-export const LEAGUE_ORDER = ["challenge", "air", "sports", "youth", "simulation"];
+/** Ordered category identifiers, matching the --category-* tokens. */
+export const CATEGORY_ORDER = ["challenge", "air", "sports", "youth"];
 
-/** The CSS variable holding a league's hue. */
-export function leagueColor(id) {
-  return LEAGUE_ORDER.includes(id) ? `var(--league-${id})` : "var(--ink-muted)";
+/** The CSS variable holding a category's hue. Leagues inherit their category's. */
+export function categoryColor(id) {
+  return CATEGORY_ORDER.includes(id) ? `var(--category-${id})` : "var(--ink-muted)";
 }

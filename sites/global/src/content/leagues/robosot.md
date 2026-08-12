@@ -1,16 +1,17 @@
 ---
 title: RoboSot
-date: 2021-09-08T00:14:17
-draft: false
+category: sports
 summary: Introduction Research on mobile robot platforms is receiving an increasing share of attention, especially in the area of household domestic appliances. The problems and challenges facing the development of these platforms are many, varied and often significantly different from the problems faced in both
 cover: /uploads/2021-09-robosot.png
-leagues:
-  - sports
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4461
   url: https://firaworldcup.org/leagues/fira-sports/robosot/
 ---
+
 
 ## Introduction
 

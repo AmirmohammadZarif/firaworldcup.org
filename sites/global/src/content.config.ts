@@ -23,7 +23,29 @@ const provenance = z
   })
   .optional();
 
-const LEAGUE_IDS = ["challenge", "air", "sports", "youth", "simulation"] as const;
+/**
+ * The four FIRA categories. Each holds several leagues — "Autonomous Cars" is
+ * a league within Challenge, "HuroCup" one within Sports — so a category is
+ * structural and its id is what the site's colours and URLs key off.
+ */
+const CATEGORY_IDS = ["challenge", "air", "sports", "youth"] as const;
+
+/**
+ * A rulebook, in whichever form it is already kept.
+ *
+ * A discriminated union rather than one object holding every field, so an
+ * entry cannot claim to have a PDF while carrying only a link. It maps
+ * one-to-one onto the CMS's variable-type widget, where the editor picks the
+ * type and is shown only that type's input.
+ */
+const rules = z
+  .discriminatedUnion("type", [
+    z.object({ type: z.literal("pdf"), file: z.string().min(1) }),
+    z.object({ type: z.literal("google_doc"), url: z.string().url() }),
+    z.object({ type: z.literal("markdown"), content: z.string().min(1) }),
+    z.object({ type: z.literal("none") }),
+  ])
+  .default({ type: "none" });
 
 const news = defineCollection({
   loader: markdown("news"),
@@ -34,24 +56,29 @@ const news = defineCollection({
     summary: z.string().optional(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
-    /** A post can belong to more than one league — simulation events sit in two. */
-    leagues: z.array(z.enum(LEAGUE_IDS)).default([]),
+    /** A post can be filed under more than one category. */
+    categories: z.array(z.enum(CATEGORY_IDS)).default([]),
+    /** …and can also point at the specific leagues it concerns. */
+    leagues: z.array(reference("leagues")).default([]),
     topics: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     source: provenance,
   }),
 });
 
-const leagues = defineCollection({
-  loader: markdown("leagues"),
+const categories = defineCollection({
+  loader: markdown("categories"),
   schema: z.object({
     title: z.string(),
-    slug: z.enum(LEAGUE_IDS),
+    slug: z.enum(CATEGORY_IDS),
     order: z.number().default(99),
     summary: z.string().optional(),
     icon: z.string().optional(),
     draft: z.boolean().default(false),
-    /** Named owner; the Telegram id authorises them to post results and teams. */
+    /**
+     * Who runs the category. The Telegram id authorises this person to post
+     * results and teams for any league inside it.
+     */
     admin: z
       .object({
         name: z.string().default(""),
@@ -59,22 +86,29 @@ const leagues = defineCollection({
         telegram_id: z.union([z.number(), z.null()]).default(null),
       })
       .default({}),
+    /** Rules covering the category as a whole, where it has any. */
+    rules,
+  }),
+});
+
+const leagues = defineCollection({
+  loader: markdown("leagues"),
+  schema: z.object({
+    title: z.string(),
+    /** The category this league is played under. */
+    category: reference("categories"),
+    order: z.number().default(99),
+    summary: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    draft: z.boolean().default(false),
     /**
-     * Rules come in whichever form the league already keeps them in.
-     *
-     * A discriminated union rather than one object with every field, so a
-     * league cannot be saved claiming to have a PDF while carrying only a
-     * link. It also matches the CMS's variable-type widget one-to-one: the
-     * editor picks the type and is shown only that type's field.
+     * This league's own rulebook. Where a league has none, its page falls back
+     * to the category's — general rules and per-game rules both exist, and a
+     * league inherits until someone publishes its own.
      */
-    rules: z
-      .discriminatedUnion("type", [
-        z.object({ type: z.literal("pdf"), file: z.string().min(1) }),
-        z.object({ type: z.literal("google_doc"), url: z.string().url() }),
-        z.object({ type: z.literal("markdown"), content: z.string().min(1) }),
-        z.object({ type: z.literal("none") }),
-      ])
-      .default({ type: "none" }),
+    rules,
+    source: provenance,
   }),
 });
 
@@ -100,7 +134,7 @@ const results = defineCollection({
   loader: markdown("results"),
   schema: z.object({
     title: z.string(),
-    league: z.enum(LEAGUE_IDS),
+    league: reference("leagues"),
     /**
      * Optional because the intake paths cannot supply it: a result phoned in
      * over Telegram names a league and a date, not an event entry. Required
@@ -134,7 +168,7 @@ const teams = defineCollection({
     country: z.string().optional(),
     organisation: z.string().optional(),
     logo: z.string().optional(),
-    leagues: z.array(z.enum(LEAGUE_IDS)).default([]),
+    leagues: z.array(reference("leagues")).default([]),
     members: z.array(z.string()).default([]),
     website: z.string().optional(),
     draft: z.boolean().default(false),
@@ -156,4 +190,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { news, leagues, events, results, teams, pages };
+export const collections = { news, categories, leagues, events, results, teams, pages };

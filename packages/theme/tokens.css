@@ -36,15 +36,15 @@
   --ink-muted: #55627f;
   --ink-faint: #8390ab;
 
-  /* ---- League identity ---------------------------------------------------
-   * Each league owns a hue. This is information, not decoration: the same hue
-   * marks a league everywhere it appears — chips, stripes, standings.
+  /* ---- Category identity -------------------------------------------------
+   * Each of the four FIRA categories owns a hue, and its leagues inherit it.
+   * This is information, not decoration: the same hue marks a category
+   * everywhere it appears — chips, stripes, league headings, standings.
    */
-  --league-challenge: #d1502a;
-  --league-air: #0a9fa8;
-  --league-sports: #0e4de3;
-  --league-youth: #7248c9;
-  --league-simulation: #2b8a58;
+  --category-challenge: #d1502a;
+  --category-air: #0a9fa8;
+  --category-sports: #0e4de3;
+  --category-youth: #7248c9;
 
   /* ---- Status ------------------------------------------------------------ */
   --status-live: #c92a2a;
@@ -123,11 +123,10 @@
     --brand-on-surface: var(--site-on-primary-dark, #e8edf8);
     --brand-accent: var(--site-accent-dark, #7ea2ff);
 
-    --league-challenge: #f0805c;
-    --league-air: #3ecad2;
-    --league-sports: #6b95ff;
-    --league-youth: #a583ef;
-    --league-simulation: #56bd85;
+    --category-challenge: #f0805c;
+    --category-air: #3ecad2;
+    --category-sports: #6b95ff;
+    --category-youth: #a583ef;
 
     --status-live: #ff6b6b;
     --status-upcoming: #4dc4a5;
@@ -153,11 +152,10 @@
   --brand-on-surface: var(--site-on-primary-dark, #e8edf8);
   --brand-accent: var(--site-accent-dark, #7ea2ff);
 
-  --league-challenge: #f0805c;
-  --league-air: #3ecad2;
-  --league-sports: #6b95ff;
-  --league-youth: #a583ef;
-  --league-simulation: #56bd85;
+  --category-challenge: #f0805c;
+  --category-air: #3ecad2;
+  --category-sports: #6b95ff;
+  --category-youth: #a583ef;
 
   --status-live: #ff6b6b;
   --status-upcoming: #4dc4a5;
@@ -261,7 +259,7 @@ table,
   color: var(--ink-muted);
 }
 
-/* A league chip. The hue is set by the caller from --league-*. */
+/* A league chip. The hue is set by the caller from --category-*. */
 .chip {
   display: inline-flex;
   align-items: center;

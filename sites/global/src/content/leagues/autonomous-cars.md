@@ -1,17 +1,17 @@
 ---
 title: Autonomous Cars
-date: 2021-09-07T04:27:57
-draft: false
+category: challenge
 summary: Introduction Autonomous cars are one of the most interesting topics in the world. And developing them can be challenging in both hardware and software. The goal of FIRA Autonomous Cars Race Challenge is to encourage researchers designing and implementing an autonomous car and finally build this
 cover: /uploads/2021-09-123818-1.jpg
-coverAlt: AutonomousCars
-leagues:
-  - challenge
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4253
   url: https://firaworldcup.org/leagues/fira-challenges/autonomous-cars/
 ---
+
 
 ## Introduction
 

@@ -1,16 +1,17 @@
 ---
 title: DRC-Explorer
-date: 2021-09-07T23:22:01
-draft: false
+category: youth
 summary: Introduction An earthquake has happened and people have been trapped in a building. There are some wounded among these people who need immediate help. Also, there are some that have not been physically harmed and they just need food to be alive. Their location and
 cover: /uploads/2021-09-IMG_0427813-scaled.jpeg
-leagues:
-  - youth
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4425
   url: https://firaworldcup.org/leagues/fira-youth/drc-explorer/
 ---
+
 
 ## Introduction
 

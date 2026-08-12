@@ -1,0 +1,43 @@
+---
+/**
+ * A category marker — Challenge, Air, Sports or Youth. The hue is the
+ * category's own and is used everywhere it appears, including on the leagues
+ * inside it, so it reads as identification rather than decoration.
+ */
+interface Props {
+  category: string;
+  href?: string;
+  label?: string;
+}
+
+const { category, href, label } = Astro.props;
+
+const NAMES: Record<string, string> = {
+  challenge: "Challenge",
+  air: "Air",
+  sports: "Sports",
+  youth: "Youth",
+};
+
+const text = label ?? NAMES[category] ?? category;
+const Tag = href ? "a" : "span";
+---
+
+<Tag
+  class="chip category-chip"
+  style={`--chip-color: var(--category-${category}, var(--ink-muted))`}
+  href={href}
+>
+  {text}
+</Tag>
+
+<style>
+  .category-chip {
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  a.category-chip:hover {
+    background: color-mix(in srgb, var(--chip-color) 12%, transparent);
+  }
+</style>

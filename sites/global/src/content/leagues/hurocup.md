@@ -1,16 +1,17 @@
 ---
 title: HuroCup
-date: 2021-09-07T23:59:01
-draft: false
+category: sports
 summary: Introduction   The HuroCup competition emphasizes the development of flexible, robust, and versatile robots that can perform many different tasks in different domains. HuroCup encourages research into the many areas of humanoid robotics, especially walking and balancing, complex motion planning, and human robot interaction. In addition
 cover: /uploads/2021-09-20141120135029_712106.jpg
-leagues:
-  - sports
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4452
   url: https://firaworldcup.org/leagues/fira-sports/hurocup/
 ---
+
 
 ## Introduction
 

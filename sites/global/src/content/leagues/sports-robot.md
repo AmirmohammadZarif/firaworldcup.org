@@ -1,16 +1,17 @@
 ---
 title: Sports Robots
-date: 2021-09-07T22:39:26
-draft: false
+category: youth
 summary: Introduction The main purpose of wheeled sports robot league is to develop academic contest in an attractive environment for students in which robots have to do various sports items like weightlifting, track, and field, kicking the ball, archery and pushing obstacles. Robots will reach the specific
 cover: /uploads/2021-09-sports.jpg
-leagues:
-  - youth
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4405
   url: https://firaworldcup.org/leagues/fira-youth/sports-robot/
 ---
+
 
 ## Introduction
 

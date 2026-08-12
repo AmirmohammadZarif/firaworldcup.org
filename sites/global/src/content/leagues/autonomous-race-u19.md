@@ -1,16 +1,17 @@
 ---
 title: Autonomous Race U19
-date: 2021-09-07T20:14:44
-draft: false
+category: air
 summary: Introduction The goal of FIRA Air – Autonomous Race competition is encouraging research teams to design an agile and autonomous navigation system for the drones which can compete against human pilots in a 3D race track. Right now, a manually controlled drone with a
 cover: /uploads/2021-09-dji-tello-featured-1-670x3354498-1.jpg
-leagues:
-  - air
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 4355
   url: https://firaworldcup.org/leagues/fira-air/autonomous-race-u19/
 ---
+
 
 ## Introduction
 

@@ -56,19 +56,28 @@ collections:
         widget: string
         required: false
         hint: Describes the image for screen readers. Leave empty if decorative.
-      - label: Leagues
-        name: leagues
+      - label: Categories
+        name: categories
         widget: select
         multiple: true
         required: false
-        hint: An entry can belong to more than one league.
+        hint: An entry can be filed under more than one category.
         # Defined once here and referenced by every other collection below.
-        options: &league_options
+        options: &category_options
           - { label: Challenge, value: challenge }
           - { label: Air, value: air }
           - { label: Sports, value: sports }
           - { label: Youth, value: youth }
-          - { label: Simulation, value: simulation }
+      - label: Leagues
+        name: leagues
+        widget: relation
+        collection: leagues
+        multiple: true
+        required: false
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+        hint: The specific leagues this entry is about, if any.
       - { label: Topics, name: topics, widget: list, required: false }
       - { label: Tags, name: tags, widget: list, required: false }
       - &draft_field
@@ -137,26 +146,27 @@ collections:
       - *source_field
       - { label: Body, name: body, widget: markdown, required: false }
 
-  # ---- Leagues -----------------------------------------------------------
-  # A file collection, not a folder: the five leagues are structural, and the
-  # site's schema only knows these ids. Adding a sixth is a code change, so the
-  # editor deliberately cannot create one.
-  - name: leagues
-    label: Leagues
+  # ---- Categories --------------------------------------------------------
+  # A file collection, not a folder: the four categories are structural and the
+  # site's schema only knows these ids. Adding a fifth is a code change, so the
+  # editor deliberately cannot create one. Leagues, which sit inside them, are
+  # a normal folder collection below.
+  - name: categories
+    label: Categories
     files:
       - name: challenge
         label: FIRA Challenge
-        file: sites/global/src/content/leagues/challenge.md
-        fields: &league_fields
+        file: sites/global/src/content/categories/challenge.md
+        fields: &category_fields
           - { label: Title, name: title, widget: string }
           - label: Identifier
             name: slug
             widget: select
-            options: *league_options
+            options: *category_options
             hint: Must not be changed — the site's URLs and colours key off it.
           - { label: Order, name: order, widget: number, value_type: int, default: 99 }
           - { label: Summary, name: summary, widget: text, required: false }
-          - label: League admin
+          - label: Category admin
             name: admin
             widget: object
             fields:
@@ -167,13 +177,15 @@ collections:
                 widget: number
                 value_type: int
                 required: false
-                hint: Lets this person post results and teams for this league via the bot.
+                hint: Lets this person post results and teams for any league in this category, via the bot.
           # A variable-type field: the editor picks one shape and is shown only
           # that shape's input, which is why the schema is a discriminated union.
-          - label: Rules
+          # These are rules for the category as a whole; a league without its
+          # own rulebook falls back to this one.
+          - label: Category rules
             name: rules
             widget: object
-            types:
+            types: &rules_types
               - { name: none, label: Not published yet }
               - name: pdf
                 label: PDF rulebook
@@ -201,20 +213,53 @@ collections:
           - { label: Body, name: body, widget: markdown, required: false }
       - name: air
         label: FIRA Air
-        file: sites/global/src/content/leagues/air.md
-        fields: *league_fields
+        file: sites/global/src/content/categories/air.md
+        fields: *category_fields
       - name: sports
         label: FIRA Sports
-        file: sites/global/src/content/leagues/sports.md
-        fields: *league_fields
+        file: sites/global/src/content/categories/sports.md
+        fields: *category_fields
       - name: youth
         label: FIRA Youth
-        file: sites/global/src/content/leagues/youth.md
-        fields: *league_fields
-      - name: simulation
-        label: FIRA Simulation
-        file: sites/global/src/content/leagues/simulation.md
-        fields: *league_fields
+        file: sites/global/src/content/categories/youth.md
+        fields: *category_fields
+
+  # ---- Leagues -----------------------------------------------------------
+  # The individual competitions inside a category — Autonomous Cars within
+  # Challenge, HuroCup within Sports. A folder collection, because new leagues
+  # genuinely do get added.
+  - name: leagues
+    label: Leagues
+    label_singular: League
+    folder: sites/global/src/content/leagues
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [title, category]
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options: *category_options
+        hint: Which FIRA category this league is played under.
+      - { label: Order, name: order, widget: number, value_type: int, default: 99 }
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - label: Cover description
+        name: coverAlt
+        widget: string
+        required: false
+        hint: Describes the image for screen readers. Leave empty if decorative.
+      # This league's own rulebook. Leaving it as "Not published yet" makes the
+      # league page fall back to its category's rules.
+      - label: Rules
+        name: rules
+        widget: object
+        types: *rules_types
+      - *draft_field
+      - *source_field
+      - { label: Body, name: body, widget: markdown, required: false }
 
   # ---- Results -----------------------------------------------------------
   - name: results
@@ -227,7 +272,13 @@ collections:
     summary: "{{title}}"
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: League, name: league, widget: select, options: *league_options }
+      - label: League
+        name: league
+        widget: relation
+        collection: leagues
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
       - label: Event
         name: event
         widget: relation
@@ -272,10 +323,13 @@ collections:
       - { label: Logo, name: logo, widget: image, required: false }
       - label: Leagues
         name: leagues
-        widget: select
+        widget: relation
+        collection: leagues
         multiple: true
         required: false
-        options: *league_options
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
       - { label: Members, name: members, widget: list, required: false }
       - label: Website
         name: website

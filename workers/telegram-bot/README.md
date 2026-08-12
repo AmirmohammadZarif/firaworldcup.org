@@ -9,15 +9,17 @@ committed to `main`. The site then rebuilds on its own.
 |---|---|---|
 | *(no command)* or `/news` | `news/` | HQ |
 | `/event` | `events/` | HQ |
-| `/result <league>` | `results/` | HQ, or that league's admin |
-| `/team <league>` | `teams/` | HQ, or that league's admin |
+| `/result <league>` | `results/` | HQ, or the admin of that league's category |
+| `/team <league>` | `teams/` | HQ, or the admin of that league's category |
+
+Results and teams belong to a league, so the message names one:
+`/result hurocup Final standings`. The Worker looks the league up to find its
+category, and checks the sender against that category's admin — which is what
+stops a Sports admin filing results against an Air league. An unknown league
+name is reported rather than guessed at.
 
 The first line becomes the headline and the rest becomes the body. An attached
 photo becomes the cover image. `/help` prints this in the chat.
-
-An admin of exactly one league can leave the league out — there is nothing to
-disambiguate. An admin of several must name it, or the entry could land under
-the wrong league.
 
 Events, results and teams are saved as **drafts**, because a chat message
 cannot carry a date range, an event reference, or a squad list. They stay off
@@ -30,9 +32,9 @@ claims:
 
 - **HQ** — the `HQ_TELEGRAM_IDS` secret, a comma-separated list of Telegram
   user ids.
-- **League admins** — `admin.telegram_id` in that league's own file under
-  `sites/global/src/content/leagues/`. Handing a league to someone new is an
-  edit in the CMS, not a redeploy.
+- **Category admins** — `admin.telegram_id` in that category's own file under
+  `sites/global/src/content/categories/`. Handing a category to someone new is
+  an edit in the CMS, not a redeploy.
 
 To find a user id, have the person message [@userinfobot](https://t.me/userinfobot).
 
@@ -102,5 +104,6 @@ npm test -w @fira/worker-shared
 ```
 
 The authorisation rules are covered in `@fira/worker-shared`, including the
-cases that matter: an admin cannot post for another league, and cannot post
-news at all.
+cases that matter: a Sports admin cannot post results for an Air league, an
+admin cannot post news at all, and a league name cannot be crafted to read a
+file outside the content directory.

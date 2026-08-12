@@ -1,17 +1,17 @@
 ---
 title: Autonomous Cars Simulation (U19/Pro)
-date: 2023-11-13T23:36:15
-draft: false
+category: challenge
 summary: Introduction Autonomous cars are one of the most interesting topics in the world. And developing them can be challenging in both hardware and software. The goal of FIRA Autonomous Cars Race Challenge is to encourage researchers designing and implementing an autonomous car and finally build this
 cover: /uploads/2023-11-maxresdefault.jpg
-leagues:
-  - challenge
-  - simulation
+draft: false
+rules:
+  type: none
 source:
   origin: wordpress
   id: 5991
   url: https://firaworldcup.org/leagues/fira-challenges/autonomous-cars-simulation-u19-pro/
 ---
+
 
 ## Introduction
 
