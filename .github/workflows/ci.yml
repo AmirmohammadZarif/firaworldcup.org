@@ -33,7 +33,9 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Astro 7 requires >=22.12. Pinned to the major rather than "lts/*"
+          # so a new LTS cannot change what CI runs without a commit saying so.
+          node-version: "22"
           cache: npm
 
       # `ci`, not `install`: the point is to build what the lockfile pins.

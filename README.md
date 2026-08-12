@@ -132,7 +132,9 @@ its own build. Create them in the Cloudflare dashboard with:
 | Custom domain | `firaworldcup.org` | `iran.firaworldcup.org` |
 
 Leave the root directory as the repository root — the build is a workspace
-command and needs the whole monorepo.
+command and needs the whole monorepo. Astro 7 requires **Node 22.12 or
+newer**; `.nvmrc` pins it, which Cloudflare's build image reads, and CI pins
+the same major.
 
 Cloudflare Pages is not incidental here. The 25 old WordPress league URLs are
 served as real **301s** from a generated `_redirects` file, which Pages
