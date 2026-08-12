@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "iran.firaworldcup.org — the Iran national committee site",
+  "description": "iran.firaworldcup.org \u2014 the Iran national committee site",
   "scripts": {
+    "sync-cms": "node scripts/sync-cms.mjs",
+    "predev": "npm run sync-cms",
     "dev": "astro dev",
+    "prebuild": "npm run sync-cms && npm run check-cms",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check-cms": "node scripts/check-cms-config.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -16,5 +20,10 @@
     "@fira/theme": "*",
     "@fira/ui": "*",
     "astro": "^7.2.0"
+  },
+  "devDependencies": {
+    "@sveltia/cms": "^0.186.0",
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.0"
   }
 }

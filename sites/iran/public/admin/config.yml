@@ -1,0 +1,422 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.186.0/schema/sveltia-cms.json
+#
+# Sveltia CMS — the editor the Iran committee uses at /admin.
+#
+# Field labels are Persian because the people using this are; the field *names*
+# stay English, because they are the frontmatter keys the schemas in
+# src/content.config.ts validate against.
+#
+# Every field here mirrors a Zod schema in src/content.config.ts. If the two
+# drift, the CMS will happily save an entry that then fails the build, so treat
+# a change in one as a change in both.
+#
+# Paths are relative to the repository root, not to this site.
+#
+# Validate after editing:
+#   node sites/iran/scripts/check-cms-config.mjs
+#
+
+backend:
+  name: github
+  repo: AmirmohammadZarif/firaworldcup.org
+  branch: main
+  # The same OAuth worker the global site uses — one deployment serves both.
+  # See workers/cms-auth/README.md; this must be set before login works.
+  base_url: https://REPLACE-ME.workers.dev
+
+media_folder: sites/iran/public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+
+# Note: the editor's own interface language follows the browser, not this file
+# — Sveltia has no top-level `locale` key, and adding one fails validation.
+# What is Persian here are the field labels, which is what editors actually
+# read.
+
+collections:
+  # ---- اخبار --------------------------------------------------------------
+  - name: news
+    label: اخبار
+    label_singular: خبر
+    folder: sites/iran/src/content/news
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - { label: عنوان, name: title, widget: string }
+      - label: تاریخ
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: چکیده
+        name: summary
+        widget: text
+        required: false
+        hint: یکی دو جمله؛ در فهرست اخبار نمایش داده می‌شود.
+      - { label: تصویر شاخص, name: cover, widget: image, required: false }
+      - label: توضیح تصویر
+        name: coverAlt
+        widget: string
+        required: false
+        hint: برای صفحه‌خوان‌ها. اگر تصویر تزئینی است خالی بگذارید.
+      - label: لیگ‌های مرتبط
+        name: leagues
+        widget: relation
+        collection: leagues
+        multiple: true
+        required: false
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+      - &draft_field
+        label: پیش‌نویس
+        name: draft
+        widget: boolean
+        default: false
+        hint: پیش‌نویس‌ها منتشر نمی‌شوند.
+      - &source_field
+        label: منبع
+        name: source
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - label: از کجا آمده
+            name: origin
+            widget: select
+            options: [wordpress, cms, telegram, email]
+            default: cms
+          - { label: شناسه, name: id, widget: string, required: false }
+          - { label: نشانی, name: url, widget: string, required: false }
+          - { label: نویسنده, name: author, widget: string, required: false }
+      - { label: متن, name: body, widget: markdown }
+
+  # ---- رویدادها -----------------------------------------------------------
+  - name: events
+    label: رویدادها
+    label_singular: رویداد
+    folder: sites/iran/src/content/events
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [startDate, title]
+    summary: "{{title}}"
+    fields:
+      - { label: عنوان, name: title, widget: string }
+      - label: نوع
+        name: kind
+        widget: select
+        default: regional
+        options:
+          - { label: منطقه‌ای, value: regional }
+          - { label: جهانی, value: world }
+          - { label: کارگاه, value: camp }
+          - { label: همایش, value: summit }
+      - label: تاریخ شروع
+        name: startDate
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: به میلادی وارد کنید؛ روی سایت به تاریخ شمسی نمایش داده می‌شود.
+      - label: تاریخ پایان
+        name: endDate
+        widget: datetime
+        required: false
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: برای رویداد یک‌روزه خالی بگذارید.
+      - { label: شهر, name: city, widget: string, required: false }
+      - { label: کشور, name: country, widget: string, required: false }
+      - label: وب‌سایت رویداد
+        name: website
+        widget: string
+        required: false
+        pattern: ["^https?://", "باید با http:// یا https:// شروع شود"]
+      - label: پیوند ثبت‌نام
+        name: registerUrl
+        widget: string
+        required: false
+        pattern: ["^https?://", "باید با http:// یا https:// شروع شود"]
+        hint: سامانه‌ای که تیم‌ها در آن ثبت‌نام می‌کنند.
+
+      # دو تصویر با دو کار متفاوت.
+      - label: پوستر
+        name: poster
+        widget: image
+        required: false
+        hint: پوستر خود رویداد، عمودی. عکس شهر نیست.
+      - { label: توضیح پوستر, name: posterAlt, widget: string, required: false }
+      - label: عکس شهر میزبان
+        name: heroImage
+        widget: image
+        required: false
+        hint: پس‌زمینه تمام‌عرض بالای صفحه اصلی.
+      - { label: توضیح عکس, name: heroImageAlt, widget: string, required: false }
+
+      - { label: چکیده, name: summary, widget: text, required: false }
+      - *draft_field
+      - *source_field
+      - { label: توضیحات, name: body, widget: markdown, required: false }
+
+  # ---- دسته‌ها -------------------------------------------------------------
+  # فایل‌محور، نه پوشه‌محور: چهار دسته ساختاری‌اند و کد سایت فقط همین چهار
+  # شناسه را می‌شناسد. افزودن دسته پنجم تغییر کد است، پس ویراستار عمداً
+  # نمی‌تواند دسته بسازد. لیگ‌ها که داخل این دسته‌ها هستند پوشه‌محورند.
+  - name: categories
+    label: دسته‌ها
+    editor: { preview: false }
+    files:
+      - name: challenge
+        label: ربات‌های چالشی فیرا
+        file: sites/iran/src/content/categories/challenge.md
+        fields: &category_fields
+          - { label: عنوان, name: title, widget: string }
+          - label: شناسه
+            name: slug
+            widget: select
+            options: [challenge, air, sports, youth]
+            hint: تغییر ندهید — نشانی و رنگ‌های سایت به آن وابسته است.
+          - { label: ترتیب, name: order, widget: number, value_type: int, default: 99 }
+          - { label: توضیح کوتاه, name: summary, widget: text, required: false }
+          - label: سرپرست دسته
+            name: admin
+            widget: object
+            collapsed: true
+            fields:
+              - { label: نام, name: name, widget: string, required: false }
+              - { label: رایانامه, name: email, widget: string, required: false }
+              - label: شناسه تلگرام
+                name: telegram_id
+                widget: number
+                value_type: int
+                required: false
+                hint: به این شخص اجازه می‌دهد نتایج و تیم‌های لیگ‌های این دسته را از طریق ربات ثبت کند.
+          - label: قوانین دسته
+            name: rules
+            widget: object
+            types: &rules_types
+              - { name: none, label: هنوز منتشر نشده }
+              - name: pdf
+                label: فایل PDF
+                fields:
+                  - label: فایل
+                    name: file
+                    widget: file
+                    media_folder: /sites/iran/public/rules
+                    public_folder: /rules
+              - name: google_doc
+                label: گوگل داکس
+                fields:
+                  - label: نشانی
+                    name: url
+                    widget: string
+                    pattern: ["^https?://", "باید با http:// یا https:// شروع شود"]
+              - name: markdown
+                label: متن در همین‌جا
+                fields:
+                  - { label: متن قوانین, name: content, widget: markdown }
+          - *draft_field
+          - { label: درباره دسته, name: body, widget: markdown, required: false }
+      - name: air
+        label: ربات‌های پرنده فیرا
+        file: sites/iran/src/content/categories/air.md
+        fields: *category_fields
+      - name: youth
+        label: ربات‌های دانش‌آموزی فیرا
+        file: sites/iran/src/content/categories/youth.md
+        fields: *category_fields
+      - name: sports
+        label: ربات‌های ورزشی فیرا
+        file: sites/iran/src/content/categories/sports.md
+        fields: *category_fields
+
+  # ---- لیگ‌ها --------------------------------------------------------------
+  # پوشه‌محور، چون کمیته ایران واقعاً لیگ اضافه و کم می‌کند — خانه هوشمند و
+  # کارخانه هوشمند در فهرست جهانی نیستند.
+  - name: leagues
+    label: لیگ‌ها
+    label_singular: لیگ
+    folder: sites/iran/src/content/leagues
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [title, category]
+    summary: "{{title}}"
+    fields:
+      - { label: عنوان, name: title, widget: string }
+      - label: دسته
+        name: category
+        widget: select
+        options:
+          - { label: ربات‌های چالشی فیرا, value: challenge }
+          - { label: ربات‌های پرنده فیرا, value: air }
+          - { label: ربات‌های ورزشی فیرا, value: sports }
+          - { label: ربات‌های دانش‌آموزی فیرا, value: youth }
+      - { label: ترتیب, name: order, widget: number, value_type: int, default: 99 }
+      - { label: توضیح کوتاه, name: summary, widget: text, required: false }
+      - { label: تصویر, name: cover, widget: image, required: false }
+      - { label: توضیح تصویر, name: coverAlt, widget: string, required: false }
+      - label: قوانین این لیگ
+        name: rules
+        widget: object
+        types: *rules_types
+      - *draft_field
+      - *source_field
+      - { label: توضیحات, name: body, widget: markdown, required: false }
+
+  # ---- تیم‌ها --------------------------------------------------------------
+  - name: teams
+    label: تیم‌ها
+    label_singular: تیم
+    folder: sites/iran/src/content/teams
+    create: true
+    slug: "{{slug}}"
+    summary: "{{name}}"
+    fields:
+      - { label: نام تیم, name: name, widget: string }
+      - { label: کشور, name: country, widget: string, required: false }
+      - { label: سازمان, name: organisation, widget: string, required: false }
+      - { label: نشان, name: logo, widget: image, required: false }
+      - label: لیگ‌ها
+        name: leagues
+        widget: relation
+        collection: leagues
+        multiple: true
+        required: false
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+      - { label: اعضا, name: members, widget: list, required: false }
+      - { label: وب‌سایت, name: website, widget: string, required: false }
+      - *draft_field
+      - *source_field
+      - { label: توضیحات, name: body, widget: markdown, required: false }
+
+  # ---- صفحه‌ها -------------------------------------------------------------
+  - name: pages
+    label: صفحه‌ها
+    label_singular: صفحه
+    folder: sites/iran/src/content/pages
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: عنوان, name: title, widget: string }
+      - { label: صفحه والد, name: parent, widget: string, required: false }
+      - { label: ترتیب, name: order, widget: number, value_type: int, required: false }
+      - { label: تصویر, name: cover, widget: image, required: false }
+      - *draft_field
+      - *source_field
+      - { label: متن, name: body, widget: markdown }
+
+  # ---- تنظیمات سایت --------------------------------------------------------
+  # منو، رنگ‌ها و پیوندها به‌صورت فرم، نه JSON. ساختار منو تصمیمی سردبیری است
+  # — کدام لیگ‌ها دیده شوند و به چه ترتیب — و نباید جایی باشد که فقط برنامه‌نویس
+  # بتواند تغییرش دهد.
+  - name: settings
+    label: تنظیمات سایت
+    editor: { preview: false }
+    files:
+      - name: site
+        label: سایت و منو
+        file: sites/iran/theme.config.json
+        fields:
+          - { label: نام سایت, name: siteName, widget: string }
+          - { label: نام کوتاه, name: shortName, widget: string }
+          - { label: شعار, name: tagline, widget: string }
+          - { label: توضیح سایت, name: description, widget: text }
+          - { label: دامنه, name: domain, widget: string }
+          - { label: نشانی, name: url, widget: string }
+          - label: زبان
+            name: locale
+            widget: select
+            options:
+              - { label: فارسی, value: fa-IR }
+              - { label: English, value: en-GB }
+            hint: زبان صفحه و — برای فارسی — چیدمان راست‌به‌چپ و تقویم شمسی.
+          - { label: مخزن کد, name: repoUrl, widget: string, required: false }
+          - { label: دارنده حق نشر, name: copyright, widget: string, required: false }
+
+          # سه سطح، همان‌قدر که منوی فعلی کمیته استفاده می‌کند.
+          - label: منو
+            name: nav
+            widget: list
+            label_singular: گزینه منو
+            summary: "{{fields.label}}"
+            hint: منوی اصلی. برای تغییر ترتیب بکشید و رها کنید.
+            fields:
+              - { label: عنوان, name: label, widget: string }
+              - label: پیوند
+                name: href
+                widget: string
+                hint: مسیری مثل /news یا نشانی کامل https://
+              - label: زیرمنو
+                name: children
+                widget: list
+                required: false
+                label_singular: گزینه زیرمنو
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: عنوان, name: label, widget: string }
+                  - { label: پیوند, name: href, widget: string }
+                  - label: زیرمنوی دوم
+                    name: children
+                    widget: list
+                    required: false
+                    label_singular: گزینه
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: عنوان, name: label, widget: string }
+                      - { label: پیوند, name: href, widget: string }
+
+          - label: رنگ‌ها
+            name: colors
+            widget: object
+            collapsed: true
+            fields:
+              - { label: رنگ اصلی, name: primary, widget: color }
+              - { label: رنگ تأکید, name: accent, widget: color }
+              - { label: روی رنگ اصلی, name: onPrimary, widget: color }
+              - { label: رنگ اصلی (تیره), name: primaryDark, widget: color }
+              - { label: رنگ تأکید (تیره), name: accentDark, widget: color }
+              - { label: روی رنگ اصلی (تیره), name: onPrimaryDark, widget: color }
+
+          # این‌ها هم اعلام می‌شوند چون Sveltia فقط فیلدهای شناخته‌شده را
+          # می‌نویسد؛ هر کلید اعلام‌نشده با نخستین ذخیره ویراستار حذف می‌شود.
+          - label: اطلاعات تماس در پاورقی
+            name: contact
+            widget: list
+            required: false
+            collapsed: true
+            field: { label: سطر, name: line, widget: string }
+
+          - label: ستون‌های پیوند در پاورقی
+            name: footerGroups
+            widget: list
+            required: false
+            collapsed: true
+            label_singular: ستون
+            summary: "{{fields.title}}"
+            fields:
+              - { label: عنوان ستون, name: title, widget: string }
+              - label: پیوندها
+                name: items
+                widget: list
+                fields:
+                  - { label: عنوان, name: label, widget: string }
+                  - { label: پیوند, name: href, widget: string }
+
+          - label: شبکه‌های اجتماعی
+            name: social
+            widget: object
+            collapsed: true
+            required: false
+            fields:
+              - { label: تلگرام, name: telegram, widget: string, required: false }
+              - { label: اینستاگرام, name: instagram, widget: string, required: false }
+              - { label: آپارات, name: aparat, widget: string, required: false }
+              - { label: یوتیوب, name: youtube, widget: string, required: false }

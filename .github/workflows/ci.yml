@@ -1,0 +1,66 @@
+# Build check.
+#
+# Deployment is Cloudflare Pages, configured per site in the Cloudflare
+# dashboard rather than here — see the README. This workflow exists to catch
+# the things that only show up in a clean build: a content file that fails its
+# schema, a CMS config that has drifted from that schema, a shared package a
+# site forgot to declare.
+#
+# It replaced the stock Astro Pages workflow, which assumed a single site at
+# the repository root and could not build this monorepo at all.
+
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      # `ci`, not `install`: the point is to build what the lockfile pins.
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      # Each site builds separately, because each is its own Pages project.
+      # `prebuild` validates that site's CMS config against Sveltia's schema
+      # before Astro runs.
+      - name: Build the global site
+        run: npm run build -w @fira/site-global
+
+      - name: Build the Iran site
+        run: npm run build -w @fira/site-iran
+
+      # A redirect pointing at a page that no longer exists is worse than no
+      # redirect: it turns a working old URL into a 404 that looks deliberate.
+      - name: Check every redirect still resolves
+        run: |
+          missing=0
+          while read -r from to code; do
+            case "$from" in ''|'#'*) continue ;; esac
+            if [ ! -f "sites/global/dist${to}/index.html" ]; then
+              echo "::error::redirect target missing: $from -> $to"
+              missing=1
+            fi
+          done < sites/global/dist/_redirects
+          exit $missing

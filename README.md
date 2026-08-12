@@ -65,6 +65,16 @@ settings*, alongside the brand colours and social links. Note that Sveltia
 writes back only the fields the config declares, so a key the site reads must
 also appear in `config.yml` or it is dropped the first time an editor saves.
 
+Each site has its own editor and its own config. The Iran committee's is at
+[`sites/iran/public/admin/config.yml`](sites/iran/public/admin/config.yml),
+with Persian field labels — the field *names* stay English because they are the
+frontmatter keys the schemas validate. Both sites sign in through the same
+OAuth worker.
+
+In local development the editor is at `/admin/index.html`; the bare `/admin/`
+only resolves once deployed, because Astro's dev server does not serve
+directory indexes out of `public/`.
+
 Sign-in uses GitHub, which needs an OAuth worker deployed once. Until that is
 done the editor loads but cannot log in — see
 [`workers/cms-auth/README.md`](workers/cms-auth/README.md), which also covers
@@ -109,6 +119,30 @@ them at `/admin`.
 ```bash
 npm test          # authorisation and sender-verification rules
 ```
+
+## Deploying
+
+Each site is its own Cloudflare Pages project, so each gets its own domain and
+its own build. Create them in the Cloudflare dashboard with:
+
+| | Global | Iran |
+|---|---|---|
+| Build command | `npm run build -w @fira/site-global` | `npm run build -w @fira/site-iran` |
+| Output directory | `sites/global/dist` | `sites/iran/dist` |
+| Custom domain | `firaworldcup.org` | `iran.firaworldcup.org` |
+
+Leave the root directory as the repository root — the build is a workspace
+command and needs the whole monorepo.
+
+Cloudflare Pages is not incidental here. The 25 old WordPress league URLs are
+served as real **301s** from a generated `_redirects` file, which Pages
+evaluates ahead of static assets; GitHub Pages ignores that file and would
+leave them as meta-refresh pages that carry no search ranking. The intake
+Workers already run on Cloudflare, so it is also one account rather than two.
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) does not deploy. It runs
+the tests, builds both sites, and fails if any redirect points at a page that
+no longer exists.
 
 ## Content
 
