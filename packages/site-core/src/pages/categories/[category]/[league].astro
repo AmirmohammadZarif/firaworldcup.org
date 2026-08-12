@@ -7,7 +7,10 @@ import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
-import { getLeagues, getNewsForLeague } from "../../../lib/content";
+import site from "virtual:fira/site";
+
+import { getLeagues, getNewsForLeague } from "../../../content.ts";
+import { strings } from "../../../i18n.ts";
 
 export const getStaticPaths = (async () => {
   const leagues = await getLeagues();
@@ -21,6 +24,8 @@ export const getStaticPaths = (async () => {
     }),
   );
 }) satisfies GetStaticPaths;
+
+const t = strings(site.locale);
 
 const { entry, category, news } = Astro.props;
 const { Content } = await render(entry);
@@ -64,35 +69,30 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
       </Prose>
 
       <section>
-        <h2>Rules</h2>
+        <h2>{t.rules}</h2>
         {
           inherited && (
-            <p class="label inherited">
-              From the {categoryTitle} category — this league has no rulebook of its own yet.
-            </p>
+            <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>
           )
         }
         {
           effective.type === "pdf" && (
             <a class="button" href={effective.file} download>
-              Download the rulebook (PDF)
+              {t.downloadRulebook}
             </a>
           )
         }
         {
           effective.type === "google_doc" && (
             <a class="button" href={effective.url} rel="noopener" target="_blank">
-              Open the rulebook in Google Docs
+              {t.openInGoogleDocs}
             </a>
           )
         }
         {rulesText && <Prose set:html={rulesText} />}
         {
           effective.type === "none" && (
-            <p class="empty">
-              The rulebook for this league has not been published yet. The
-              category admin can add it from the site editor.
-            </p>
+            <p class="empty">{t.rulesNotPublished}</p>
           )
         }
       </section>
@@ -101,7 +101,7 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     {
       news.length > 0 && (
         <section class="news">
-          <SectionHead eyebrow={title} title="Related news" />
+          <SectionHead eyebrow={title} title={t.relatedNews} />
           <div class="list">
             {news.map((item) => (
               <NewsCard

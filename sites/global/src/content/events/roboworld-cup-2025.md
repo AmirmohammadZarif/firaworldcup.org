@@ -5,6 +5,7 @@ endDate: 2025-08-15
 kind: world
 city: Daegu
 country: South Korea
-poster: /uploads/2025-09-Featured-image-83-Tower-Daegu-South-Korea.jpg
+heroImage: /uploads/2025-09-Featured-image-83-Tower-Daegu-South-Korea.jpg
+heroImageAlt: 83 Tower, Daegu
 draft: false
 ---

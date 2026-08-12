@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import siteCore from "@fira/site-core";
 
 import site from "./theme.config.json" with { type: "json" };
 import { redirects, toRedirectsFile } from "./src/redirects.mjs";
@@ -24,7 +25,10 @@ const cloudflareRedirects = {
 
 export default defineConfig({
   site: site.url,
-  integrations: [sitemap(), cloudflareRedirects],
+  // siteCore injects the pages every FIRA site shares — news, events,
+  // standalone pages, the feed, the 404. This site adds only its own: the
+  // front page and the category and league routes.
+  integrations: [siteCore({ locale: site.locale }), sitemap(), cloudflareRedirects],
 
   // Kept in Astro too, so the same URLs resolve in dev and preview where the
   // Cloudflare rules do not apply.

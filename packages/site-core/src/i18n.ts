@@ -39,6 +39,25 @@ export type UIStrings = {
   filedUnder: string;
   originallyPublished: string;
   previousSite: string;
+  categories: string;
+  categoriesDescription: string;
+  categoriesLede: string;
+  competition: string;
+  league: string;
+  leagueCount: (n: number) => string;
+  rules: string;
+  inheritedRules: string;
+  noRules: string;
+  relatedNews: string;
+  categoryRules: string;
+  downloadRulebook: string;
+  openInGoogleDocs: string;
+  rulesNotPublished: string;
+  inheritedFrom: (category: string) => string;
+  leagues: string;
+  viewAll: string;
+  eventWebsite: string;
+  kinds: Record<string, string>;
 };
 
 const en: UIStrings = {
@@ -70,6 +89,34 @@ const en: UIStrings = {
   filedUnder: "Filed under",
   originallyPublished: "Originally published at",
   previousSite: "the previous site",
+  categories: "Categories",
+  categoriesDescription:
+    "The four FIRA competition categories — Challenge, Air, Sports and Youth — and the leagues played under each.",
+  categoriesLede:
+    "FIRA competes in four categories. Each holds several leagues, and each league has its own rules and results.",
+  competition: "Competition",
+  league: "League",
+  leagueCount: (n) => `${n} ${n === 1 ? "league" : "leagues"}`,
+  rules: "Rules",
+  inheritedRules: "General rules for this category. This league has not published its own yet.",
+  noRules: "Not published yet.",
+  relatedNews: "Related news",
+  categoryRules: "Category rules",
+  downloadRulebook: "Download the rulebook (PDF)",
+  openInGoogleDocs: "Open the rulebook in Google Docs",
+  rulesNotPublished:
+    "The rulebook for this league has not been published yet. The category admin can add it from the site editor.",
+  inheritedFrom: (category) =>
+    `From the ${category} category — this league has no rulebook of its own yet.`,
+  leagues: "Leagues",
+  viewAll: "View all",
+  eventWebsite: "Event website",
+  kinds: {
+    world: "World cup",
+    regional: "Regional",
+    camp: "Camp",
+    summit: "Summit",
+  },
 };
 
 const fa: UIStrings = {
@@ -103,6 +150,30 @@ const fa: UIStrings = {
   filedUnder: "موضوع‌ها",
   originallyPublished: "نخستین‌بار منتشر شده در",
   previousSite: "سایت پیشین",
+  categories: "لیگ‌ها",
+  categoriesDescription: "چهار دسته مسابقات فیرا — چالشی، پرنده، ورزشی و دانش‌آموزی — و لیگ‌های هر دسته.",
+  categoriesLede: "مسابقات در چهار دسته برگزار می‌شود. هر دسته چند لیگ دارد و هر لیگ قوانین و نتایج خود را.",
+  competition: "مسابقات",
+  league: "لیگ",
+  leagueCount: (n) => `${new Intl.NumberFormat("fa-IR").format(n)} لیگ`,
+  rules: "قوانین",
+  inheritedRules: "قوانین عمومی این دسته. این لیگ هنوز قوانین اختصاصی خود را منتشر نکرده است.",
+  noRules: "هنوز منتشر نشده است.",
+  relatedNews: "اخبار مرتبط",
+  categoryRules: "قوانین این دسته",
+  downloadRulebook: "دریافت دفترچه قوانین (PDF)",
+  openInGoogleDocs: "مشاهده دفترچه قوانین در گوگل داکس",
+  rulesNotPublished: "دفترچه قوانین این لیگ هنوز منتشر نشده است. سرپرست دسته می‌تواند آن را از بخش ویرایش سایت اضافه کند.",
+  inheritedFrom: (category) => `برگرفته از دسته ${category} — این لیگ هنوز قوانین اختصاصی ندارد.`,
+  leagues: "لیگ‌ها",
+  viewAll: "مشاهده همه",
+  eventWebsite: "وب‌سایت رویداد",
+  kinds: {
+    world: "جهانی",
+    regional: "منطقه‌ای",
+    camp: "کارگاه",
+    summit: "همایش",
+  },
 };
 
 const TABLES: Record<string, UIStrings> = { en, fa };

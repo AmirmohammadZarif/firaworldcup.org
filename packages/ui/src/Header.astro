@@ -192,15 +192,18 @@ const t = {
     display: none;
   }
 
+  /*
+   * Points down, and down is not a direction that mirrors. Built from
+   * physical borders on purpose: the logical ones swap sides under `dir=rtl`
+   * and the chevron ends up pointing into the text.
+   */
   .chev {
     width: 0.42em;
     height: 0.42em;
-    border-inline-end: 2px solid currentColor;
-    border-block-end: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
     transition: transform 0.15s ease;
-    /* The arrow points down in both directions, so it is rotated about its
-       own centre rather than mirrored with the writing direction. */
     translate: 0 -0.12em;
   }
 
@@ -228,10 +231,24 @@ const t = {
     box-shadow: var(--shadow-raised, 0 12px 32px rgb(0 0 0 / 0.18));
   }
 
-  /* Four categories of leagues do not fit in one column. */
+  /*
+   * The leagues panel carries four categories and their leagues, and is wider
+   * than the item it hangs from. Anchored to that item it ran off the edge of
+   * the page — off the left in Persian, where the menu starts from the right —
+   * so a panel this size spans the header instead and lines its contents up
+   * with the page gutter.
+   */
+  .has-menu:has(.group + .group + .group) {
+    position: static;
+  }
+
   .panel:has(.group + .group + .group) {
-    width: max-content;
-    max-width: min(58rem, 92vw);
+    inset-inline: 0;
+    width: auto;
+    max-width: none;
+    border-inline: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding-inline: max(var(--space-m), calc((100% - var(--content-width)) / 2 + var(--space-m)));
   }
 
   .group ul {
@@ -341,14 +358,28 @@ const t = {
       order: 3;
       width: 100%;
       margin-inline-start: 0;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      scrollbar-width: none;
+      /*
+       * Wraps rather than scrolls. A scrolling strip needs `overflow-x` on the
+       * list, and that establishes a clipping box which cuts the dropdown
+       * panels off at the header's edge — they are positioned relative to an
+       * item inside it. Wrapping costs a second row on narrow screens and
+       * keeps the submenus visible, which is the better trade.
+       */
+      flex-wrap: wrap;
+      row-gap: var(--space-2xs);
       padding-bottom: var(--space-2xs);
     }
 
-    .nav::-webkit-scrollbar {
-      display: none;
+    /* Anchored to the header rather than the item, so a panel opening from a
+       wrapped row cannot hang off the side of the viewport. */
+    .has-menu {
+      position: static;
+    }
+
+    .panel {
+      inset-inline: 0;
+      width: auto;
+      max-width: none;
     }
   }
 </style>

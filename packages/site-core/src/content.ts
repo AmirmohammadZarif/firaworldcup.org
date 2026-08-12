@@ -17,6 +17,57 @@ export async function getNews() {
   return entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** The four categories, in presentation order. */
+export async function getCategories() {
+  const entries = published(await getCollection("categories"));
+  return entries.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Every league, ordered within its category. */
+export async function getLeagues() {
+  const entries = published(await getCollection("leagues"));
+  return entries.sort(
+    (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+  );
+}
+
+/** The leagues played under one category. */
+export async function getLeaguesIn(category: string) {
+  const leagues = await getLeagues();
+  return leagues.filter((league) => league.data.category.id === category);
+}
+
+/**
+ * Each category with its leagues attached — what the categories index and the
+ * front page both need, without either re-deriving the grouping.
+ */
+export async function getCategoriesWithLeagues() {
+  const [categories, leagues] = await Promise.all([getCategories(), getLeagues()]);
+  return categories.map((category) => ({
+    category,
+    leagues: leagues.filter((league) => league.data.category.id === category.data.slug),
+  }));
+}
+
+/**
+ * News filed under a category.
+ *
+ * `categories` is a global-site field — a national committee's news is not
+ * filed by category — so it is read defensively rather than assumed present.
+ */
+export async function getNewsForCategory(category: string) {
+  const entries = await getNews();
+  return entries.filter((entry) => (entry.data.categories ?? []).includes(category as never));
+}
+
+/** News that names a specific league. */
+export async function getNewsForLeague(leagueId: string) {
+  const entries = await getNews();
+  return entries.filter((entry) =>
+    (entry.data.leagues ?? []).some((ref: { id: string }) => ref.id === leagueId),
+  );
+}
+
 export async function getPages() {
   return published(await getCollection("pages"));
 }
@@ -41,18 +92,31 @@ export async function getEventGroups() {
     .sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
 
   const past = events.filter((e) => hasFinished(e) && e.data.kind !== "regional");
+  const regional = events.filter((e) => e.data.kind === "regional");
+
+  /*
+   * What the hero shows.
+   *
+   * A world cup outranks a regional event, so the global site still leads with
+   * the cup. But a national committee only ever runs regional events — its own
+   * competition is the headline — and preferring world cups without falling
+   * back left those sites with no hero at all.
+   *
+   * Between one cup finishing and the next being announced there is nothing
+   * upcoming either, so the last resort is the most recent event of any kind.
+   */
+  const soonest = [...events]
+    .filter((e) => !hasFinished(e))
+    .sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
+
+  const featured = upcoming[0] ?? soonest[0] ?? past[0] ?? events[0];
 
   return {
-    /** The next headline event — what the front page leads with. */
-    next: upcoming[0],
-    /**
-     * What the hero shows. Between one cup finishing and the next being
-     * announced there is no upcoming event, and the front page still needs to
-     * open with something — so it falls back to the most recent one.
-     */
-    featured: upcoming[0] ?? past[0],
+    /** The next headline event, where there is one still to come. */
+    next: upcoming[0] ?? soonest[0],
+    featured,
     upcoming,
     past,
-    regional: events.filter((e) => e.data.kind === "regional"),
+    regional,
   };
 }

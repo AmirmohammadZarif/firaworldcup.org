@@ -1,9 +1,10 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "@fira/site-core/layouts/Base.astro";
 import EventHero from "@fira/ui/EventHero.astro";
 import EventCard from "@fira/ui/EventCard.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
+import site from "virtual:fira/site";
 import { getNews, getCategoriesWithLeagues, getEventGroups } from "../lib/content";
 
 const [news, categories, events] = await Promise.all([
@@ -28,7 +29,10 @@ const past = events.past.slice(0, 3);
         city={events.featured.data.city}
         country={events.featured.data.country}
         website={events.featured.data.website}
+        posterAlt={events.featured.data.posterAlt}
+        image={events.featured.data.heroImage}
         poster={events.featured.data.poster}
+        locale={site.locale}
       />
     )
   }

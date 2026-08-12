@@ -24,6 +24,17 @@
   /* Persian letterforms carry more vertical detail than Latin and need the
      extra room to stay readable. */
   --leading-body: 1.85;
+
+  /*
+   * No letter-spacing anywhere.
+   *
+   * Persian is cursive: the letters in a word are joined, and adding tracking
+   * pulls those joins apart into something that reads as broken rather than
+   * as emphasis. Overriding the token switches off every use of it at once —
+   * labels, eyebrows, nav, dates — instead of chasing them component by
+   * component and missing the next one someone adds.
+   */
+  --tracking-label: normal;
 }
 
 /*
@@ -31,7 +42,7 @@
  * script itself but does mangle any embedded Latin, and the letter-spacing
  * that goes with it breaks the cursive joins Persian depends on.
  */
-[lang^="fa"] :is(h1, h2, h3, h4, .label, .eyebrow) {
+[lang^="fa"] :is(h1, h2, h3, h4, h5, h6, .label, .eyebrow) {
   text-transform: none;
   letter-spacing: normal;
 }

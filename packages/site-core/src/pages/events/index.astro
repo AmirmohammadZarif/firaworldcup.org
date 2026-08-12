@@ -16,7 +16,13 @@ const sections = [
   { title: t.past, events: past },
 ].filter((section) => section.events.length > 0);
 
-const cardLabels = { live: t.liveNow, concluded: t.concluded, upcoming: t.upcomingStatus };
+const cardLabels = {
+  live: t.liveNow,
+  concluded: t.concluded,
+  upcoming: t.upcomingStatus,
+  eventWebsite: t.eventWebsite,
+  kinds: t.kinds,
+};
 ---
 
 <Base title={t.events} section="/events" description={t.eventsDescription}>

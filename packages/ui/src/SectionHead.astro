@@ -20,13 +20,26 @@ const { title, eyebrow, href, linkLabel = "View all" } = Astro.props;
   {
     href && (
       <a class="more" href={href}>
-        {linkLabel} →
+        {linkLabel}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     )
   }
 </div>
 
 <style>
+  /* The arrow means "onward", so it follows the reading direction. */
+  .arrow {
+    display: inline-block;
+    margin-inline-start: 0.3em;
+  }
+
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
+  }
+
   .head {
     display: flex;
     align-items: end;

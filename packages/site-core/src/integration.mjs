@@ -17,6 +17,12 @@ const ROUTES = [
   { pattern: "/news", entrypoint: "pages/news/index.astro" },
   { pattern: "/news/[...slug]", entrypoint: "pages/news/[...slug].astro" },
   { pattern: "/events", entrypoint: "pages/events/index.astro" },
+  { pattern: "/categories", entrypoint: "pages/categories/index.astro" },
+  { pattern: "/categories/[category]", entrypoint: "pages/categories/[category]/index.astro" },
+  {
+    pattern: "/categories/[category]/[league]",
+    entrypoint: "pages/categories/[category]/[league].astro",
+  },
   { pattern: "/rss.xml", entrypoint: "pages/rss.xml.ts" },
   { pattern: "/404", entrypoint: "pages/404.astro" },
   // Last: a catch-all would otherwise swallow the routes above.
@@ -50,6 +56,10 @@ export default function siteCore({ locale = "en", exclude = [] } = {}) {
               alias: {
                 "virtual:fira/site": fileURLToPath(new URL("theme.config.json", config.root)),
               },
+              // These packages ship .astro and .ts source rather than built
+              // output, so Vite has to process them instead of handing them to
+              // Node — which has no idea what a .astro file is.
+              noExternal: ["@fira/site-core", "@fira/ui", "@fira/theme"],
             },
           },
         });
@@ -71,11 +81,21 @@ export default function siteCore({ locale = "en", exclude = [] } = {}) {
           injectRoute({ pattern, entrypoint: `@fira/site-core/${entrypoint}` });
         }
 
-        // Fonts are per-site because the scripts differ: shipping a Persian
-        // face to an English site, or the reverse, is dead weight on every
-        // page load. `page-ssr` puts the import in front of every page's
-        // styles without each page having to remember it.
+        /*
+         * Stylesheets, in order — and the order is the point.
+         *
+         * The font file overrides design tokens (Persian wants a different
+         * family, looser leading and no letter-spacing), so it has to come
+         * after the tokens it is overriding. Leaving the tokens import in the
+         * layout put it second, and every one of those overrides silently
+         * lost to the defaults.
+         *
+         * The font file is per-site because the scripts differ: shipping a
+         * Persian face to an English site, or the reverse, is dead weight on
+         * every page load.
+         */
         const fonts = locale.startsWith("fa") ? "fonts-fa" : "fonts-latin";
+        injectScript("page-ssr", `import "@fira/theme/tokens.css";`);
         injectScript("page-ssr", `import "@fira/theme/${fonts}.css";`);
 
         if (overridden.length) {

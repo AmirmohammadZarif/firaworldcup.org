@@ -1,5 +1,5 @@
 ---
-import { formatDateRange } from "./dates.ts";
+import { formatDateRange, formatPlace } from "./dates.ts";
 
 /**
  * A past or regional event in a list. Status is carried by a coloured dot and
@@ -10,6 +10,9 @@ interface Labels {
   live?: string;
   concluded?: string;
   upcoming?: string;
+  eventWebsite?: string;
+  /** Display names for the event kinds, keyed by the raw value. */
+  kinds?: Record<string, string>;
 }
 
 interface Props {
@@ -36,10 +39,19 @@ const {
   labels = {},
 } = Astro.props;
 
-const t = { live: "Live now", concluded: "Concluded", upcoming: "Upcoming", ...labels };
+const t = {
+  live: "Live now",
+  concluded: "Concluded",
+  upcoming: "Upcoming",
+  eventWebsite: "Event website",
+  ...labels,
+};
+
+// The raw value is a schema id, not something to show a reader.
+const kindLabel = kind ? (labels.kinds?.[kind] ?? kind) : undefined;
 
 const dateLine = formatDateRange(startDate, endDate, locale);
-const place = [city, country].filter(Boolean).join(", ");
+const place = formatPlace([city, country], locale);
 const now = Date.now();
 const finished = (endDate ?? startDate).getTime() < now;
 const running = !finished && startDate.getTime() <= now;
@@ -58,7 +70,7 @@ const statusColor = running
       <span class="dot" aria-hidden="true"></span>
       {status}
     </span>
-    {kind && <span class="label kind">{kind}</span>}
+    {kindLabel && <span class="label kind">{kindLabel}</span>}
   </div>
 
   <p class="dates label tabular">{dateLine}</p>
@@ -68,13 +80,26 @@ const statusColor = running
   {
     website && (
       <a class="link" href={website} rel="noopener" target="_blank">
-        Event website →
+        {t.eventWebsite}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     )
   }
 </article>
 
 <style>
+  /* Onward, so it turns around with the writing direction. */
+  .arrow {
+    display: inline-block;
+    margin-inline-start: 0.3em;
+  }
+
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
+  }
+
   .event {
     display: flex;
     flex-direction: column;

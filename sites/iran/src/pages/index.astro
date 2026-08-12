@@ -1,0 +1,139 @@
+---
+import Base from "@fira/site-core/layouts/Base.astro";
+import EventHero from "@fira/ui/EventHero.astro";
+import NewsCard from "@fira/ui/NewsCard.astro";
+import SectionHead from "@fira/ui/SectionHead.astro";
+import site from "virtual:fira/site";
+
+import { getNews, getCategoriesWithLeagues, getEventGroups } from "@fira/site-core/content";
+import { strings } from "@fira/site-core/i18n";
+
+/**
+ * The Iran committee's front page.
+ *
+ * Deliberately not the global site's: a national committee runs one
+ * competition a year, so the page leads with that one event and its
+ * registration, then the leagues it is played in. The global federation leads
+ * with its categories instead, which is why the front page is the one route
+ * @fira/site-core does not provide.
+ */
+const t = strings(site.locale);
+
+const [news, groups, events] = await Promise.all([
+  getNews(),
+  getCategoriesWithLeagues(),
+  getEventGroups(),
+]);
+
+const featured = events.featured;
+const latest = news.slice(0, 3);
+---
+
+<Base title={undefined} section="/">
+  {
+    featured && (
+      <EventHero
+        eyebrow={events.next ? "رویداد پیش‌رو" : "آخرین رویداد"}
+        title={featured.data.title}
+        startDate={featured.data.startDate}
+        endDate={featured.data.endDate}
+        city={featured.data.city}
+        country={featured.data.country}
+        website={featured.data.registerUrl ?? featured.data.website}
+        poster={featured.data.poster}
+        posterAlt={featured.data.posterAlt}
+        image={featured.data.heroImage}
+        ctaLabel="ثبت‌نام در سامانه"
+        locale={site.locale}
+      />
+    )
+  }
+
+  <div class="wrap stack">
+    <section>
+      <SectionHead eyebrow={t.competition} title={t.categories} href="/categories" linkLabel={t.viewAll} />
+
+      <div class="cats">
+        {
+          groups.map(({ category, leagues }) => (
+            <article class="cat" style={`--hue: var(--category-${category.data.slug})`}>
+              <h3>
+                <a href={`/categories/${category.data.slug}`}>{category.data.title}</a>
+              </h3>
+              {category.data.summary && <p class="note">{category.data.summary}</p>}
+              <p class="label">{t.leagueCount(leagues.length)}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      latest.length > 0 && (
+        <section>
+          <SectionHead eyebrow={t.publishedOn} title={t.news} href="/news" linkLabel={t.viewAll} />
+          <div class="news">
+            {latest.map((entry) => (
+              <NewsCard
+                href={`/news/${entry.id}`}
+                title={entry.data.title}
+                date={entry.data.date}
+                summary={entry.data.summary}
+                cover={entry.data.cover}
+                coverAlt={entry.data.coverAlt}
+                locale={site.locale}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    padding-block: var(--space-2xl);
+  }
+
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .cat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    /* The category's hue as a spine, on the side the reader starts from. */
+    border-inline-start: var(--stripe, 4px) solid var(--hue);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised, var(--surface));
+  }
+
+  .cat h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cat h3 a:hover {
+    color: var(--brand-accent);
+  }
+
+  .note {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+</style>

@@ -5,6 +5,7 @@ endDate: 2024-08-09
 kind: world
 city: São Luís, Maranhão
 country: Brasil
-poster: /uploads/2023-08-sao-luis-scaled.jpeg
+heroImage: /uploads/2023-08-sao-luis-scaled.jpeg
+heroImageAlt: São Luís, Maranhão
 draft: false
 ---

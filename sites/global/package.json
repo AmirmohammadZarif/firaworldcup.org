@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "firaworldcup.org — the global FIRA site",
+  "description": "firaworldcup.org \u2014 the global FIRA site",
   "scripts": {
     "sync-cms": "node scripts/sync-cms.mjs",
     "predev": "npm run sync-cms",
@@ -16,10 +16,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource/barlow": "^5.3.0",
-    "@fontsource/barlow-condensed": "^5.3.0",
     "astro": "^7.2.0",
-    "marked": "^18.0.9"
+    "marked": "^18.0.9",
+    "@fira/site-core": "*",
+    "@fira/theme": "*",
+    "@fira/ui": "*"
   },
   "devDependencies": {
     "@sveltia/cms": "^0.186.0",

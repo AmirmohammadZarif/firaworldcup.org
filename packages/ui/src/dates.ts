@@ -57,3 +57,16 @@ export function formatDateRange(start: Date, end: Date | undefined, locale = "en
 export function isoDate(date: Date) {
   return date.toISOString().slice(0, 10);
 }
+
+/**
+ * Join place parts — "Markham, Ontario, Canada", "تهران،‏ ایران".
+ *
+ * Intl knows each locale's list separator; hardcoding a comma would print a
+ * Latin one in the middle of Persian text, where the comma is ، and sits the
+ * other way round.
+ */
+export function formatPlace(parts: (string | undefined)[], locale = "en") {
+  const present = parts.filter(Boolean) as string[];
+  if (present.length < 2) return present[0] ?? "";
+  return new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(present);
+}

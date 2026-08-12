@@ -1,23 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getCategoriesWithLeagues } from "../../lib/content";
+import site from "virtual:fira/site";
+
+import { getCategoriesWithLeagues } from "../../content.ts";
+import { strings } from "../../i18n.ts";
+
+const t = strings(site.locale);
 
 const groups = await getCategoriesWithLeagues();
 ---
 
-<Base
-  title="Categories"
-  section="/categories"
-  description="The four FIRA competition categories — Challenge, Air, Sports and Youth — and the leagues played under each."
->
+<Base title={t.categories} section="/categories" description={t.categoriesDescription}>
   <div class="wrap page">
     <header class="head">
-      <p class="label">Competition</p>
-      <h1>Categories</h1>
-      <p class="lede">
-        FIRA competes in four categories. Each holds several leagues, and each
-        league has its own rules and results.
-      </p>
+      <p class="label">{t.competition}</p>
+      <h1>{t.categories}</h1>
+      <p class="lede">{t.categoriesLede}</p>
     </header>
 
     <div class="groups">
@@ -30,7 +28,7 @@ const groups = await getCategoriesWithLeagues();
               </h2>
               {category.data.summary && <p class="note">{category.data.summary}</p>}
               <p class="label count">
-                {leagues.length === 1 ? "1 league" : `${leagues.length} leagues`}
+                {t.leagueCount(leagues.length)}
               </p>
             </div>
 

@@ -10,7 +10,8 @@ country or event can stand up its own branded site from the same foundation.
 
 ## Status
 
-Phases 1–5 are built. The site renders the migrated content, HQ can edit it at
+Phases 1–6 are built. The global site and the Iran national committee's site
+both render from the same shared package, HQ can edit content and the menu at
 `/admin`, and the Telegram and email intake Workers are written and tested but
 not yet deployed — both need credentials only you can create.
 
@@ -21,29 +22,48 @@ not yet deployed — both need credentials only you can create.
 | 3 | Build the global site | done |
 | 4 | Sveltia CMS + GitHub login for HQ editors | built; needs OAuth credentials |
 | 5 | Telegram bot and trusted-email intake | built; needs deploying |
-| 6 | First country site | not started |
+| 6 | First country site | done — [sites/iran](sites/iran) |
 | 7 | DNS cutover | not started |
 
 ## Layout
 
 ```
-packages/ui        Shared Astro components (news cards, event lists, hero…)
-packages/theme     Design tokens — colours, type, spacing — as CSS variables
-sites/global       firaworldcup.org
-sites/_template    Starting point for a new country or event site
-tools/wp-export    One-off WordPress → Markdown migration
-workers/           Cloudflare Workers: Telegram bot, trusted-email intake
+packages/ui         Shared Astro components (news cards, event lists, hero…)
+packages/theme      Design tokens — colours, type, spacing — as CSS variables
+packages/site-core  The pages every site shares, injected at build time
+sites/global        firaworldcup.org
+sites/iran          iran.firaworldcup.org — Persian, right-to-left
+sites/_template     Notes for starting a new country or event site
+tools/wp-export     One-off WordPress → Markdown migration
+workers/            Cloudflare Workers: Telegram bot, trusted-email intake
 ```
 
 Every site under `sites/` deploys as its own Cloudflare Pages project but
-shares the design system, so a new country site means filling in a config file
-rather than writing code.
+shares the design system *and its pages*, so a new country site means a config
+file and its content — not a copy of the code. `sites/iran` is four files plus
+Markdown; the news, events, league and category routes are all injected by
+`@fira/site-core`, and any of them can be overridden by creating a file at the
+same path.
+
+### Language
+
+A site's `locale` drives everything else: `dir="rtl"` for right-to-left
+scripts, the matching webfont (and only that webfont — the global site ships
+no Persian glyphs), translated interface strings, and the locale's own
+calendar. The Iran site shows ۲۶ تیر ۱۴۰۵ where the global one shows 17 July
+2026, from the same date in the same Markdown field.
 
 ## Editing the site
 
 HQ edits at **`/admin`** — a form-based editor over the same Markdown files, so
 nobody needs to touch Git or Markdown directly. Saving commits straight to
 `main`, and the site rebuilds.
+
+The **menu is content, not code**: its full three-level structure — sections,
+the categories inside them, the leagues inside those — is edited under *Site
+settings*, alongside the brand colours and social links. Note that Sveltia
+writes back only the fields the config declares, so a key the site reads must
+also appear in `config.yml` or it is dropped the first time an editor saves.
 
 Sign-in uses GitHub, which needs an OAuth worker deployed once. Until that is
 done the editor loads but cannot log in — see

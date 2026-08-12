@@ -120,6 +120,7 @@ export const eventBase = {
   posterAlt: z.string().optional(),
   /** Photograph of the host city, used full-bleed behind the front-page hero. */
   heroImage: z.string().optional(),
+  heroImageAlt: z.string().optional(),
   summary: z.string().optional(),
   /** Where teams sign up, when that is a system elsewhere. */
   registerUrl: z.string().url().optional(),
@@ -132,7 +133,13 @@ export const pageBase = {
   // The URL comes from the filename, not a separate slug field: two pages
   // could otherwise claim the same slug and collide when routes are built.
   parent: z.string().optional(),
-  order: z.number().optional(),
+  /**
+   * Nullish, not just optional: the WordPress exporter writes `order: null`
+   * for a page with no menu position, and `optional()` alone rejects an
+   * explicit null. This passed unnoticed while Astro was serving a cached
+   * content store — the first clean build is where it would have surfaced.
+   */
+  order: z.number().nullish(),
   cover: z.string().optional(),
   draft: z.boolean().default(false),
   source: provenance,

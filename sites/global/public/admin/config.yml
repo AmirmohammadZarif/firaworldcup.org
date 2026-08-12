@@ -140,6 +140,28 @@ collections:
         widget: string
         required: false
         pattern: ["^https?://", "Must start with http:// or https://"]
+      - label: Registration link
+        name: registerUrl
+        widget: string
+        required: false
+        pattern: ["^https?://", "Must start with http:// or https://"]
+        hint: Where teams sign up, when that is a separate system.
+
+      # Two different pictures doing two different jobs. The migration filed
+      # host-city photographs under "poster", which is why the front page ran
+      # for a while with a street scene where the poster art belonged.
+      - label: Poster
+        name: poster
+        widget: image
+        required: false
+        hint: The event's own poster artwork, portrait. Not a photo of the city.
+      - { label: Poster description, name: posterAlt, widget: string, required: false }
+      - label: Host city photograph
+        name: heroImage
+        widget: image
+        required: false
+        hint: Fills the width behind the front-page hero.
+      - { label: Photograph description, name: heroImageAlt, widget: string, required: false }
       - { label: Poster, name: poster, widget: image, required: false }
       - { label: Summary, name: summary, widget: text, required: false }
       - *draft_field

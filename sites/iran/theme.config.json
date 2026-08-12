@@ -1,0 +1,131 @@
+{
+  "siteName": "فیراکاپ آزاد ایران",
+  "shortName": "فیرا ایران",
+  "tagline": "از ربات‌ها لذت ببرید، از زندگی لذت ببرید",
+  "description": "مسابقات بین‌المللی رباتیک و هوش مصنوعی فیراکاپ آزاد ایران — کمیته ملی رباتیک ایران (فیرا).",
+  "domain": "iran.firaworldcup.org",
+  "url": "https://iran.firaworldcup.org",
+  "locale": "fa-IR",
+  "repoUrl": "https://github.com/AmirmohammadZarif/firaworldcup.org",
+  "copyright": "کمیته ملی رباتیک ایران (فیرا)",
+  "colors": {
+    "primary": "#141416",
+    "accent": "#c8890a",
+    "onPrimary": "#ffffff",
+    "primaryDark": "#0d0d0f",
+    "accentDark": "#f5c542",
+    "onPrimaryDark": "#f3efe4"
+  },
+  "nav": [
+    { "label": "صفحه اصلی", "href": "/" },
+    {
+      "label": "لیگ‌ها",
+      "href": "/categories",
+      "children": [
+        {
+          "label": "ربات‌های چالشی فیرا",
+          "href": "/categories/challenge",
+          "children": [
+            { "label": "لیگ خودروهای خودران", "href": "/categories/challenge/autonomous-cars" },
+            {
+              "label": "شبیه‌سازی خودروهای خودران",
+              "href": "/categories/challenge/autonomous-cars-simulation-pro"
+            },
+            {
+              "label": "شبیه‌سازی خودروهای خودران (دانش‌آموزی)",
+              "href": "/categories/challenge/autonomous-cars-simulation-youth"
+            },
+            {
+              "label": "لیگ نوآوری و کسب‌وکار",
+              "href": "/categories/challenge/innovation-and-business"
+            },
+            {
+              "label": "لیگ نوآوری و کسب‌وکار (دانش‌آموزی)",
+              "href": "/categories/challenge/innovation-and-business-youth"
+            },
+            { "label": "شبیه‌ساز خانه هوشمند", "href": "/categories/challenge/smart-home" }
+          ]
+        },
+        {
+          "label": "ربات‌های پرنده فیرا",
+          "href": "/categories/air",
+          "children": [
+            { "label": "سرعت ربات‌های پرنده", "href": "/categories/air/autonomous-race" },
+            {
+              "label": "شبیه‌ساز ربات‌های پرنده سرعتی",
+              "href": "/categories/air/autonomous-race-simulation"
+            },
+            {
+              "label": "سرعت ربات‌های پرنده (دانش‌آموزی)",
+              "href": "/categories/air/autonomous-race-u19"
+            },
+            {
+              "label": "مأموریت ربات‌های پرنده (داخل ساختمان)",
+              "href": "/categories/air/emergency-service-indoor"
+            }
+          ]
+        },
+        {
+          "label": "ربات‌های دانش‌آموزی فیرا",
+          "href": "/categories/youth",
+          "children": [
+            { "label": "ربات‌های ورزشی", "href": "/categories/youth/sport-robots" },
+            { "label": "امداد و مدیریت بحران", "href": "/categories/youth/drc-explorer" },
+            { "label": "مأموریت غیرممکن", "href": "/categories/youth/mission-impossible" },
+            { "label": "جنگنده هوشمند", "href": "/categories/youth/cliff-hanger" },
+            { "label": "کارخانه هوشمند (انباردار)", "href": "/categories/youth/smart-factory" }
+          ]
+        },
+        {
+          "label": "ربات‌های ورزشی فیرا",
+          "href": "/categories/sports",
+          "children": [
+            { "label": "المپیک ربات‌های انسان‌نما", "href": "/categories/sports/huro-cup" },
+            { "label": "ربات‌های چرخ‌دار سرعتی", "href": "/categories/sports/robo-sot" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "شرکت‌کنندگان",
+      "href": "/participants",
+      "children": [
+        { "label": "برنامه زمان‌بندی", "href": "/schedule" },
+        { "label": "راهنمای ثبت‌نام", "href": "/registration-guide" },
+        { "label": "قوانین لیگ‌ها", "href": "/categories" },
+        { "label": "اطلاعات شرکت‌کنندگان", "href": "/participants" },
+        { "label": "نمونه گزارش فنی", "href": "/technical-report" }
+      ]
+    },
+    {
+      "label": "کمیته برگزاری",
+      "href": "/about",
+      "children": [
+        { "label": "درباره ما", "href": "/about" },
+        { "label": "کمیته راهبردی", "href": "/steering-committee" },
+        { "label": "کمیته برگزاری", "href": "/organizing-committee" }
+      ]
+    },
+    { "label": "اخبار", "href": "/news" },
+    { "label": "تماس با ما", "href": "/contact" },
+    { "label": "ثبت‌نام", "href": "https://events.avisengine.com/" }
+  ],
+  "footerGroups": [
+    {
+      "title": "پیوندهای مهم",
+      "items": [
+        { "label": "فدراسیون جهانی رباتیک فیرا", "href": "https://firaworldcup.org" },
+        { "label": "سامانه ثبت‌نام آویس", "href": "https://events.avisengine.com/" },
+        { "label": "گالری تصاویر", "href": "http://irgallery23.firaworldcup.org/" }
+      ]
+    }
+  ],
+  "contact": [
+    "واحد ثبت‌نام و امور شرکت‌کنندگان: iranregister@firaworldcup.org",
+    "تلفن: ۰۲۱-۸۸۱۴۰۱۷۴ داخلی ۳"
+  ],
+  "social": {
+    "telegram": "https://t.me/firairan",
+    "instagram": "https://www.instagram.com/fira_iran/"
+  }
+}

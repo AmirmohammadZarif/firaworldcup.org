@@ -7,7 +7,10 @@ import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
-import { getCategories, getLeaguesIn, getNewsForCategory } from "../../../lib/content";
+import site from "virtual:fira/site";
+
+import { getCategories, getLeaguesIn, getNewsForCategory } from "../../../content.ts";
+import { strings } from "../../../i18n.ts";
 
 export const getStaticPaths = (async () => {
   const categories = await getCategories();
@@ -22,6 +25,8 @@ export const getStaticPaths = (async () => {
     })),
   );
 }) satisfies GetStaticPaths;
+
+const t = strings(site.locale);
 
 const { entry, leagues, news } = Astro.props;
 const { Content } = await render(entry);
@@ -49,7 +54,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
         </Prose>
 
         <section>
-          <h2>Leagues</h2>
+          <h2>{t.leagues}</h2>
           {
             leagues.length > 0 ? (
               <ul class="leagues">
@@ -69,7 +74,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
         </section>
 
         <section>
-          <h2>Category rules</h2>
+          <h2>{t.categoryRules}</h2>
           {
             rules.type === "pdf" && (
               <a class="button" href={rules.file} download>
@@ -118,7 +123,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     {
       news.length > 0 && (
         <section class="news">
-          <SectionHead eyebrow={title} title="Related news" />
+          <SectionHead eyebrow={title} title={t.relatedNews} />
           <div class="list">
             {news.map((item) => (
               <NewsCard
