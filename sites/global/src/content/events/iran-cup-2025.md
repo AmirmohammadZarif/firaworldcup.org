@@ -1,10 +1,13 @@
 ---
 title: Iran FIRA RoboWorld Cup 2025
-startDate: 2025-02-01
+startDate: 2025-04-15
 kind: regional
 city: Tehran
 country: Iran
-poster: /uploads/2024-09-ROBOTICS-POSTERS-2.png
-posterAlt: Iran FIRA RoboWorld Cup Open 2025 poster
+poster: /uploads/iran-open-2025-poster.jpg
+posterAlt: Iran FIRA Open Competition 2025 poster — Tehran, April 2025
+endDate: 2025-04-18
+heroImage: /uploads/iran-open-2025-tehran.webp
+heroImageAlt: Tehran, Iran
 draft: false
 ---
