@@ -42,6 +42,7 @@ const cardLabels = {
             <div class="grid">
               {section.events.map((event) => (
                 <EventCard
+                  href={`/events/${event.id}`}
                   title={event.data.title}
                   startDate={event.data.startDate}
                   endDate={event.data.endDate}
@@ -49,6 +50,8 @@ const cardLabels = {
                   country={event.data.country}
                   website={event.data.website}
                   kind={event.data.kind}
+                  poster={event.data.poster}
+                  posterAlt={event.data.posterAlt}
                   locale={site.locale}
                   labels={cardLabels}
                   flagBase={site.flagBase}

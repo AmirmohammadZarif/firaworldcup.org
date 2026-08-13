@@ -1,0 +1,231 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+
+import Base from "../../layouts/Base.astro";
+import EventHero from "@fira/ui/EventHero.astro";
+import Prose from "@fira/ui/Prose.astro";
+import { formatDate, isoDate } from "@fira/ui/dates";
+import site from "virtual:fira/site";
+
+import { getEvents, hasFinished } from "../../content.ts";
+import { strings } from "../../i18n.ts";
+
+/**
+ * One event.
+ *
+ * Reuses the front page's hero rather than inventing a second treatment: the
+ * poster, the host city and the fixture are the same three facts in the same
+ * relationship, and an event that reaches the front page should not look like
+ * a different event once you click it.
+ */
+export const getStaticPaths = (async () => {
+  const events = await getEvents();
+  return events.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const t = strings(site.locale);
+const e = entry.data;
+
+const finished = hasFinished(entry);
+const status = finished ? t.concluded : e.startDate.getTime() <= Date.now() ? t.liveNow : t.upcomingStatus;
+
+/*
+ * The facts worth a definition list rather than a sentence. Kind is not among
+ * them — it is already the eyebrow above the title, and repeating it three
+ * inches lower just makes the panel look padded.
+ */
+const facts = [
+  { term: t.status, value: status },
+  e.venue ? { term: t.venue, value: e.venue } : null,
+].filter(Boolean) as { term: string; value: string }[];
+
+const body = (entry.body ?? "").trim();
+
+/*
+ * Most of the older events are a fixture and nothing else — no summary, no
+ * write-up. Reserving a prose column for them left the facts panel stranded
+ * beside a tall empty box, so the layout collapses to one column instead.
+ */
+const hasProse = Boolean(e.summary || body);
+---
+
+<Base title={e.title} description={e.summary} section="/events">
+  <EventHero
+    eyebrow={t.kinds[e.kind] ?? t.events}
+    title={e.title}
+    startDate={e.startDate}
+    endDate={e.endDate}
+    city={e.city}
+    country={e.country}
+    website={e.registerUrl ?? e.website}
+    ctaLabel={e.registerUrl ? t.register : t.eventWebsite}
+    poster={e.poster}
+    posterAlt={e.posterAlt}
+    image={e.heroImage}
+    locale={site.locale}
+    flagBase={site.flagBase}
+  />
+
+  <div class="wrap page">
+    <nav class="crumb">
+      <a href="/events">{t.allEvents}</a>
+    </nav>
+
+    <div class:list={["cols", { "has-prose": hasProse }]}>
+      {hasProse && (
+      <div class="main">
+        {e.summary && <p class="lede">{e.summary}</p>}
+        {
+          body && (
+            <Prose>
+              <Content />
+            </Prose>
+          )
+        }
+      </div>
+      )}
+
+      <aside class="side">
+        <dl class="facts">
+          {
+            facts.map((fact) => (
+              <div>
+                <dt class="label">{fact.term}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+
+          <div>
+            <dt class="label">{t.dates}</dt>
+            <dd>
+              <time datetime={isoDate(e.startDate)}>{formatDate(e.startDate, site.locale)}</time>
+              {
+                e.endDate && (
+                  <>
+                    {" – "}
+                    <time datetime={isoDate(e.endDate)}>{formatDate(e.endDate, site.locale)}</time>
+                  </>
+                )
+              }
+            </dd>
+          </div>
+        </dl>
+
+        {/* Both links, where both exist: registering and reading are
+            different intentions, and the hero can only carry one. */}
+        <div class="links">
+          {
+            e.website && (
+              <a href={e.website} rel="noopener" target="_blank">
+                {t.eventWebsite}
+              </a>
+            )
+          }
+          {
+            e.registerUrl && !finished && (
+              <a href={e.registerUrl} rel="noopener" target="_blank">
+                {t.register}
+              </a>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-l) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .crumb a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+
+  .crumb a::before {
+    content: "←";
+    margin-inline-end: 0.4em;
+  }
+
+  :global([dir="rtl"]) .crumb a::before {
+    content: "→";
+  }
+
+  .crumb a:hover {
+    color: var(--brand-accent);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .cols.has-prose {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  }
+
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    line-height: 1.45;
+    max-width: var(--prose-width);
+    margin-bottom: var(--space-m);
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin: 0;
+    padding: var(--space-m);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-sm);
+  }
+
+  .facts div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin-top: var(--space-m);
+  }
+
+  .links a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+
+  @media (max-width: 52rem) {
+    .cols,
+    .cols.has-prose {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

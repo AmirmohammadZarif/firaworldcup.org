@@ -115,6 +115,8 @@ export const eventBase = {
   kind: z.enum(["world", "regional", "camp", "summit"]).default("world"),
   city: z.string().optional(),
   country: z.string().optional(),
+  /** The building, where it is known — "EXCO, Daegu". */
+  venue: z.string().optional(),
   website: z.string().optional(),
   poster: z.string().optional(),
   posterAlt: z.string().optional(),

@@ -197,8 +197,6 @@ const t = {
   }
 
   .has-menu summary {
-    display: flex;
-    align-items: center;
     gap: 0.35em;
     cursor: pointer;
     list-style: none;
@@ -297,7 +295,12 @@ const t = {
     text-decoration: none;
     display: block;
     padding: 0.18rem 0;
+    font-family: var(--font-body);
     font-size: 0.92rem;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: normal;
+    opacity: 1;
   }
 
   .panel li a:hover {
@@ -354,8 +357,15 @@ const t = {
     margin-inline-start: auto;
   }
 
-  .nav a {
-    display: block;
+  /*
+   * A top-level entry is either a link or a disclosure, and the two must be
+   * indistinguishable. Styling only the anchors left "Categories" and "About"
+   * set in the body face at 17px beside a mono, uppercase 11px "NEWS".
+   */
+  .nav > li > a,
+  .nav > li > details > summary {
+    display: flex;
+    align-items: center;
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -367,14 +377,16 @@ const t = {
     white-space: nowrap;
   }
 
-  .nav a:hover {
+  .nav > li > a:hover,
+  .nav > li > details > summary:hover {
     opacity: 1;
     background: color-mix(in srgb, var(--brand-on-surface) 12%, transparent);
   }
 
   /* The current section keeps an underline rather than a fill, so it reads as
      position rather than as another hoverable target. */
-  .nav a[aria-current="page"] {
+  .nav > li > a[aria-current="page"],
+  .nav > li > details > summary[aria-current="page"] {
     opacity: 1;
     box-shadow: inset 0 -2px 0 currentColor;
   }

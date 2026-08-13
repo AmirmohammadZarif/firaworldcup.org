@@ -17,6 +17,7 @@ const ROUTES = [
   { pattern: "/news", entrypoint: "pages/news/index.astro" },
   { pattern: "/news/[...slug]", entrypoint: "pages/news/[...slug].astro" },
   { pattern: "/events", entrypoint: "pages/events/index.astro" },
+  { pattern: "/events/[...slug]", entrypoint: "pages/events/[...slug].astro" },
   { pattern: "/categories", entrypoint: "pages/categories/index.astro" },
   { pattern: "/categories/[category]", entrypoint: "pages/categories/[category]/index.astro" },
   {

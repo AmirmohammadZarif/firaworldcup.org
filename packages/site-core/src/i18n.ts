@@ -63,6 +63,12 @@ export type UIStrings = {
   federation: string;
   /** Display names for the committee bodies, keyed by the group id. */
   groups: Record<string, string>;
+  allEvents: string;
+  register: string;
+  status: string;
+  kind: string;
+  venue: string;
+  dates: string;
 };
 
 const en: UIStrings = {
@@ -130,6 +136,12 @@ const en: UIStrings = {
     "general-chairs": "General chairs",
     advisory: "Advisory committee",
   },
+  allEvents: "All events",
+  register: "Register",
+  status: "Status",
+  kind: "Kind",
+  venue: "Venue",
+  dates: "Dates",
 };
 
 const fa: UIStrings = {
@@ -195,6 +207,12 @@ const fa: UIStrings = {
     "general-chairs": "رؤسای لیگ‌ها",
     advisory: "شورای مشورتی",
   },
+  allEvents: "همه رویدادها",
+  register: "ثبت‌نام",
+  status: "وضعیت",
+  kind: "نوع",
+  venue: "محل برگزاری",
+  dates: "تاریخ",
 };
 
 const TABLES: Record<string, UIStrings> = { en, fa };

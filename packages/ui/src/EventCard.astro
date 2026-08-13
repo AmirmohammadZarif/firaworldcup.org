@@ -24,6 +24,10 @@ interface Props {
   country?: string;
   website?: string;
   kind?: string;
+  poster?: string;
+  posterAlt?: string;
+  /** The event's own page. Without it the card is not clickable. */
+  href?: string;
   locale?: string;
   labels?: Labels;
   flagBase?: string;
@@ -37,6 +41,9 @@ const {
   country,
   website,
   kind,
+  poster,
+  posterAlt,
+  href,
   locale = "en",
   labels = {},
   flagBase,
@@ -67,36 +74,57 @@ const statusColor = running
     : "var(--status-upcoming)";
 ---
 
-<article class="event" style={`--status-color: ${statusColor}`}>
-  <div class="head">
-    <span class="status label">
-      <span class="dot" aria-hidden="true"></span>
-      {status}
-    </span>
-    {kindLabel && <span class="label kind">{kindLabel}</span>}
+<article
+  class:list={["event", { "with-poster": Boolean(poster) }]}
+  style={`--status-color: ${statusColor}`}
+>
+  {
+    poster && (
+      <img
+        class="poster"
+        src={poster}
+        alt={posterAlt ?? `${title} poster`}
+        width="300"
+        height="424"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+
+  <div class="body">
+    <div class="head">
+      <span class="status label">
+        <span class="dot" aria-hidden="true" />
+        {status}
+      </span>
+      {kindLabel && <span class="label kind">{kindLabel}</span>}
+    </div>
+
+    <p class="dates label tabular">{dateLine}</p>
+    <h3 class="title">
+      {href ? <a class="title-link" href={href}>{title}</a> : title}
+    </h3>
+    {
+      place && (
+        <p class="place">
+          <Flag country={country} base={flagBase} />
+          {place}
+        </p>
+      )
+    }
+
+    {
+      website && (
+        <a class="link" href={website} rel="noopener" target="_blank">
+          {t.eventWebsite}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      )
+    }
   </div>
-
-  <p class="dates label tabular">{dateLine}</p>
-  <h3 class="title">{title}</h3>
-  {
-    place && (
-      <p class="place">
-        <Flag country={country} base={flagBase} />
-        {place}
-      </p>
-    )
-  }
-
-  {
-    website && (
-      <a class="link" href={website} rel="noopener" target="_blank">
-        {t.eventWebsite}
-        <span class="arrow" aria-hidden="true">
-          →
-        </span>
-      </a>
-    )
-  }
 </article>
 
 <style>
@@ -111,15 +139,40 @@ const statusColor = running
   }
 
   .event {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
-    padding: var(--space-m);
     background: var(--surface);
     border: 1px solid var(--line);
     border-top: var(--stripe) solid var(--status-color);
     border-radius: var(--radius-sm);
     height: 100%;
+    overflow: hidden;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    /* Pushes the website link to the bottom so a row of cards of unequal
+       height still lines its links up. */
+    flex: 1;
+  }
+
+  /*
+   * Posters are portrait and inconsistent in aspect — 0.71 through 0.80 across
+   * the set — so the card fixes a 3:4 frame and crops the difference rather
+   * than letting every card take a different height. Cropped from the top:
+   * that is where every one of these posters puts its title.
+   */
+  .poster {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top center;
+    background: var(--surface-sunken);
+    display: block;
   }
 
   .head {
@@ -155,12 +208,37 @@ const statusColor = running
     margin-top: var(--space-2xs);
   }
 
+  .title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /*
+   * The whole card is the target, but only the title is the link. A second
+   * anchor around the poster would announce the same destination twice; this
+   * stretches the one that already exists.
+   */
+  .title-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .title-link:hover {
+    color: var(--brand-accent);
+  }
+
   .place {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
     color: var(--ink-muted);
     font-size: var(--step--1);
   }
 
   .link {
+    position: relative;
+    z-index: 1;
     margin-top: auto;
     padding-top: var(--space-s);
     font-family: var(--font-mono);
