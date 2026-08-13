@@ -406,7 +406,13 @@ collections:
           - { label: Description, name: description, widget: text }
           - { label: Domain, name: domain, widget: string }
           - { label: URL, name: url, widget: string }
-          - { label: Logo, name: logo, widget: image, required: false }
+          - label: Logo
+            name: logo
+            widget: image
+            required: false
+            media_folder: /sites/global/public/brand
+            public_folder: /brand
+            hint: Sits on the dark header, so upload the light version. Leave empty to show the short name as type.
           - label: Language
             name: locale
             widget: select

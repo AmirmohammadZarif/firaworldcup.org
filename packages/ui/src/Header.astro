@@ -27,12 +27,18 @@ interface Props {
   siteName: string;
   shortName?: string;
   tagline?: string;
+  /**
+   * The site's logo. Sits on the brand colour, so this wants the light
+   * variant. A site without one falls back to the wordmark set in type, which
+   * is how a new country site looks presentable before it has any artwork.
+   */
+  logo?: string;
   nav: NavItem[];
   current?: string;
   labels?: Labels;
 }
 
-const { siteName, shortName, tagline, nav, current, labels = {} } = Astro.props;
+const { siteName, shortName, tagline, logo, nav, current, labels = {} } = Astro.props;
 const mark = shortName ?? siteName;
 const t = {
   skipToContent: "Skip to content",
@@ -47,8 +53,19 @@ const t = {
 
   <div class="wrap bar">
     <a class="wordmark" href="/">
-      <span class="mark">{mark}</span>
-      {tagline && <span class="tagline">{tagline}</span>}
+      {
+        logo ? (
+          /*
+           * The logo already says the site's name, so the alt text would only
+           * repeat the link's own accessible name. Marked decorative, and the
+           * name is carried by the visually-hidden text below.
+           */
+          <img class="logo" src={logo} alt="" width="240" height="88" />
+        ) : (
+          <span class="mark">{mark}</span>
+        )
+      }
+      {tagline && !logo && <span class="tagline">{tagline}</span>}
       <span class="visually-hidden">{siteName} — {t.home}</span>
     </a>
 
@@ -293,6 +310,20 @@ const t = {
     text-decoration: none;
     line-height: 1;
     flex: none;
+  }
+
+  /* Height-constrained so a logo of any aspect ratio sits on the same
+     baseline as the nav, rather than the header growing to fit it. */
+  .logo {
+    height: 2.4rem;
+    width: auto;
+    max-width: min(15rem, 45vw);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  :global([dir="rtl"]) .logo {
+    object-position: right center;
   }
 
   .mark {

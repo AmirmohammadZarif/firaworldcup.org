@@ -2,10 +2,10 @@
   "siteName": "FIRA RoboWorld Cup",
   "shortName": "FIRA",
   "tagline": "Enjoy Robots. Enjoy Life.",
-  "description": "The Federation of International Robot-sport Association — world cups, leagues, results and research since 1996.",
+  "description": "The Federation of International Robot-sport Association \u2014 world cups, leagues, results and research since 1996.",
   "domain": "firaworldcup.org",
   "url": "https://firaworldcup.org",
-  "logo": "/brand/fira-logo.svg",
+  "logo": "/brand/fira-logo-white.png",
   "locale": "en-GB",
   "repoUrl": "https://github.com/AmirmohammadZarif/firaworldcup.org",
   "colors": {
@@ -17,7 +17,10 @@
     "onPrimaryDark": "#e8edf8"
   },
   "nav": [
-    { "label": "News", "href": "/news" },
+    {
+      "label": "News",
+      "href": "/news"
+    },
     {
       "label": "Categories",
       "href": "/categories",
@@ -26,7 +29,10 @@
           "label": "FIRA Challenge",
           "href": "/categories/challenge",
           "children": [
-            { "label": "Autonomous Cars", "href": "/categories/challenge/autonomous-cars" },
+            {
+              "label": "Autonomous Cars",
+              "href": "/categories/challenge/autonomous-cars"
+            },
             {
               "label": "Autonomous Cars Simulation",
               "href": "/categories/challenge/autonomous-cars-simulation-u19-pro"
@@ -45,8 +51,14 @@
           "label": "FIRA Air",
           "href": "/categories/air",
           "children": [
-            { "label": "Autonomous Race", "href": "/categories/air/autonomous-race" },
-            { "label": "Autonomous Race U19", "href": "/categories/air/autonomous-race-u19" },
+            {
+              "label": "Autonomous Race",
+              "href": "/categories/air/autonomous-race"
+            },
+            {
+              "label": "Autonomous Race U19",
+              "href": "/categories/air/autonomous-race-u19"
+            },
             {
               "label": "Emergency Service Indoor",
               "href": "/categories/air/emergency-service-indoor"
@@ -61,26 +73,56 @@
           "label": "FIRA Sports",
           "href": "/categories/sports",
           "children": [
-            { "label": "HuroCup", "href": "/categories/sports/hurocup" },
-            { "label": "RoboSot", "href": "/categories/sports/robosot" },
-            { "label": "AndroSot", "href": "/categories/sports/androsot" }
+            {
+              "label": "HuroCup",
+              "href": "/categories/sports/hurocup"
+            },
+            {
+              "label": "RoboSot",
+              "href": "/categories/sports/robosot"
+            },
+            {
+              "label": "AndroSot",
+              "href": "/categories/sports/androsot"
+            }
           ]
         },
         {
           "label": "FIRA Youth",
           "href": "/categories/youth",
           "children": [
-            { "label": "Sports Robot", "href": "/categories/youth/sports-robot" },
-            { "label": "DRC Explorer", "href": "/categories/youth/drc-explorer" },
-            { "label": "Mission Impossible", "href": "/categories/youth/mission-impossible" },
-            { "label": "Cliff Hanger", "href": "/categories/youth/cliff-hanger" },
-            { "label": "HuroCup Junior", "href": "/categories/youth/hurocup-junior" }
+            {
+              "label": "Sports Robot",
+              "href": "/categories/youth/sports-robot"
+            },
+            {
+              "label": "DRC Explorer",
+              "href": "/categories/youth/drc-explorer"
+            },
+            {
+              "label": "Mission Impossible",
+              "href": "/categories/youth/mission-impossible"
+            },
+            {
+              "label": "Cliff Hanger",
+              "href": "/categories/youth/cliff-hanger"
+            },
+            {
+              "label": "HuroCup Junior",
+              "href": "/categories/youth/hurocup-junior"
+            }
           ]
         }
       ]
     },
-    { "label": "Events", "href": "/events" },
-    { "label": "About", "href": "/about" }
+    {
+      "label": "Events",
+      "href": "/events"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    }
   ],
   "social": {
     "instagram": "https://www.instagram.com/fira_robotsports/",

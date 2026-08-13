@@ -5,8 +5,10 @@ endDate: 2023-07-21
 kind: world
 city: Wolfenbüttel
 country: Germany
-poster: /uploads/2022-12-FIRA-RoboWorldCup-2023-Germany.png
-posterAlt: FIRA RoboWorld Competition and Congress 2023 poster
+poster: /uploads/fira-2023-germany-poster.jpg
+posterAlt: FIRA RoboWorld Cup and Summit 2023 poster — Lindenhalle, Wolfenbüttel
+heroImage: /uploads/fira-2023-wolfenbuettel.jpg
+heroImageAlt: Wolfenbüttel, Germany
 draft: false
 ---
 

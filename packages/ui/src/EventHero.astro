@@ -173,14 +173,27 @@ const fill = poster;
    */
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .eyebrow.knockout {
-      background-image: var(--fill);
+      /*
+       * A wash of white over the poster, inside the letterforms only. Posters
+       * have large dark areas — the Canada one is dark red across its top —
+       * and those areas were landing on an equally dark photograph, leaving
+       * whole words unreadable. Lifting the floor keeps the artwork
+       * recognisable while guaranteeing the type separates from the backdrop.
+       */
+      background-image: linear-gradient(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.42)),
+        var(--fill);
       background-size: cover;
       background-position: center;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      /* Keeps the word legible where the fill goes dark or low-contrast. */
-      -webkit-text-stroke: 1px color-mix(in srgb, currentColor 45%, transparent);
+      /*
+       * An explicit colour, not currentColor: currentColor is `transparent`
+       * here — that is the whole mechanism of the knockout — so a stroke
+       * mixed from it resolves to transparent and this safeguard silently
+       * does nothing.
+       */
+      -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
     }
   }
 
@@ -208,7 +221,7 @@ const fill = poster;
   }
 
   .grid.with-poster {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
   }
 
   .poster img {
@@ -231,7 +244,7 @@ const fill = poster;
   }
 
   .title {
-    font-size: var(--step-5);
+    font-size: clamp(2rem, 5vw, 4.5rem);
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 0.95;
