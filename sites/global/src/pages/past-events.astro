@@ -1,5 +1,7 @@
 ---
 import Base from "@fira/site-core/layouts/Base.astro";
+import Flag from "@fira/ui/Flag.astro";
+import site from "virtual:fira/site";
 
 import history from "../data/past-events.json";
 
@@ -65,7 +67,12 @@ const countries = new Set(rows.map((r) => r.country).filter((c) => !/world|multi
               <tr>
                 <th scope="row">{row.title}</th>
                 <td class="tabular">{row.period}</td>
-                <td>{row.country}</td>
+                <td>
+                  <span class="host">
+                    <Flag country={row.country} base={site.flagBase} />
+                    {row.country}
+                  </span>
+                </td>
                 <td>{row.city || "—"}</td>
               </tr>
             ))
@@ -162,6 +169,12 @@ const countries = new Set(rows.map((r) => r.country).filter((c) => !/world|multi
   td {
     color: var(--ink-muted);
     white-space: nowrap;
+  }
+
+  .host {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
   }
 
   /* The one column that genuinely runs long — 2002 listed five host cities. */

@@ -499,6 +499,14 @@ collections:
               - { label: فارسی (Persian), value: fa }
             hint: Sets the page language and, for Persian, right-to-left layout and the Jalali calendar.
           - { label: Repository, name: repoUrl, widget: string, required: false }
+          - label: Flag image source
+            name: flagBase
+            widget: string
+            required: false
+            hint: >-
+              Where country flags are loaded from. Leave empty for the default
+              CDN (flagcdn.com). Point it at another host if that one is slow
+              or blocked for your visitors.
 
           # Three levels, which is what the national committees actually use:
           # a section, the categories inside it, and their leagues.

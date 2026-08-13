@@ -1,0 +1,78 @@
+---
+import { countryCode } from "./countries.ts";
+
+/**
+ * A country's flag.
+ *
+ * Served from flagcdn.com, which ships them at the size asked for — the Iranian
+ * flag is 451 bytes as a PNG — so a page full of them costs less than one
+ * photograph.
+ *
+ * Renders nothing when the country cannot be resolved. A missing flag is a
+ * small gap; the wrong country's flag beside someone's name is an insult, and
+ * the competition history has rows hosted "World-Wide" that have no flag by
+ * definition.
+ */
+interface Props {
+  country?: string | null;
+  /** Rendered height in pixels. The CDN is asked for double, for retina. */
+  size?: number;
+  /**
+   * Where flags come from. Overridable per site: a national committee whose
+   * audience cannot reach a given CDN can point this at its own copy without
+   * touching any of the pages that render flags.
+   */
+  base?: string;
+  class?: string;
+}
+
+const { country, size = 14, base = "https://flagcdn.com", class: className } = Astro.props;
+
+const code = countryCode(country);
+
+// Flags are 4:3.
+const width = Math.round((size * 4) / 3);
+
+/*
+ * The CDN serves a fixed ladder of widths, not arbitrary ones — asking for
+ * "w38" returns a 404, which is how the first version of this rendered 27
+ * broken images. Snap up to the next size it actually has.
+ */
+const CDN_WIDTHS = [20, 40, 80, 160, 320, 640, 1280, 2560];
+const retina = width * 2;
+const served = CDN_WIDTHS.find((w) => w >= retina) ?? CDN_WIDTHS.at(-1)!;
+---
+
+{
+  code && (
+    <img
+      class:list={["flag", className]}
+      src={`${base}/w${served}/${code}.png`}
+      /*
+       * Decorative: the country name is always written next to it in the
+       * markup that uses this, so an alt text here would have a screen reader
+       * announce the country twice.
+       */
+      alt=""
+      aria-hidden="true"
+      width={width}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      style={`--flag-height: ${size}px`}
+    />
+  )
+}
+
+<style>
+  .flag {
+    height: var(--flag-height);
+    width: auto;
+    /* Flags are mostly flat colour and several are largely white; a hairline
+       keeps them from bleeding into a light background. */
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    vertical-align: -0.1em;
+    flex: none;
+  }
+</style>

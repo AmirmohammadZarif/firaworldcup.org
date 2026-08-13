@@ -1,4 +1,5 @@
 ---
+import Flag from "./Flag.astro";
 import { formatDateRange, formatPlace, isoDate } from "./dates.ts";
 
 /**
@@ -24,6 +25,7 @@ interface Props {
   eyebrow?: string;
   ctaLabel?: string;
   locale?: string;
+  flagBase?: string;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   eyebrow = "Upcoming event",
   ctaLabel = "Event website",
   locale = "en",
+  flagBase,
 } = Astro.props;
 
 const dateLine = formatDateRange(startDate, endDate, locale);
@@ -87,7 +90,14 @@ const fill = poster;
       <div class="fixture">
         <time class="dates" datetime={isoDate(startDate)}>{dateLine}</time>
         <h1 class="title">{title}</h1>
-        {place && <p class="place">{place}</p>}
+        {
+          place && (
+            <p class="place">
+              <Flag country={country} base={flagBase} size={18} />
+              {place}
+            </p>
+          )
+        }
       </div>
 
       {
@@ -252,6 +262,9 @@ const fill = poster;
   }
 
   .place {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
     font-size: var(--step-1);
     opacity: 0.82;
   }

@@ -339,6 +339,14 @@ collections:
               - { label: English, value: en-GB }
             hint: زبان صفحه و — برای فارسی — چیدمان راست‌به‌چپ و تقویم شمسی.
           - { label: مخزن کد, name: repoUrl, widget: string, required: false }
+          - label: منبع تصاویر پرچم
+            name: flagBase
+            widget: string
+            required: false
+            hint: >-
+              پرچم‌ها از این نشانی بارگذاری می‌شوند. برای استفاده از پیش‌فرض
+              (flagcdn.com) خالی بگذارید؛ اگر این سرویس برای مخاطبان شما کند یا
+              مسدود است، نشانی دیگری وارد کنید.
           - { label: دارنده حق نشر, name: copyright, widget: string, required: false }
 
           # سه سطح، همان‌قدر که منوی فعلی کمیته استفاده می‌کند.

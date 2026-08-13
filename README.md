@@ -120,6 +120,23 @@ them at `/admin`.
 npm test          # authorisation and sender-verification rules
 ```
 
+## Country flags
+
+Flags come from [flagcdn.com](https://flagcdn.com) — 451 bytes for a flag at
+the size the site uses, so a page full of them costs less than one photograph.
+Country is free text in the content, so
+[`packages/ui/src/countries.ts`](packages/ui/src/countries.ts) maps what people
+actually write: both "Brazil" and "Brasil" appear, both "Korea" and "South
+Korea", and the Iran site writes "ایران". An unrecognised name renders **no**
+flag rather than a guessed one — the wrong country beside someone's name is
+worse than none — and "World-Wide" and "Multi-nation" are listed as
+deliberately flagless.
+
+The source is per-site (`flagBase` in the site settings). That matters for a
+national committee whose audience may not reach a given CDN reliably: the
+whole set the sites use is about 20 files and a few kilobytes, so self-hosting
+is a config change, not a project.
+
 ## Deploying
 
 Each site is its own Cloudflare Pages project, so each gets its own domain and

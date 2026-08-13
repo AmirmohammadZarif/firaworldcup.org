@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Flag from "@fira/ui/Flag.astro";
 import site from "virtual:fira/site";
 
 import { getPeopleGroups } from "../content.ts";
@@ -80,7 +81,12 @@ const initials = (name: string) =>
 
                 <p class="name">{person.data.name}</p>
                 <p class="role label">{person.data.role}</p>
-                {person.data.country && <p class="country">{person.data.country}</p>}
+                {person.data.country && (
+                  <p class="country">
+                    <Flag country={person.data.country} base={site.flagBase} />
+                    {person.data.country}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -163,6 +169,9 @@ const initials = (name: string) =>
   }
 
   .country {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
     color: var(--ink-muted);
     font-size: 0.9rem;
   }
