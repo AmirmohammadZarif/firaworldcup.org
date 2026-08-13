@@ -1,0 +1,169 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "virtual:fira/site";
+
+import { getPeopleGroups } from "../content.ts";
+import { strings } from "../i18n.ts";
+
+/**
+ * Who runs the federation.
+ *
+ * The people were carried over from a page that had flattened them into a wall
+ * of headings — every name, role and country its own H1, and the portraits
+ * downloaded but attached to nobody. They are a grid of faces and titles,
+ * which is what a committee page is.
+ */
+const t = strings(site.locale);
+const groups = await getPeopleGroups();
+
+/** Fixed order for the bodies we know; anything else follows, alphabetically. */
+const KNOWN = ["headquarters", "general-chairs", "advisory"];
+const ordered = [...groups.keys()].sort((a, b) => {
+  const ai = KNOWN.indexOf(a);
+  const bi = KNOWN.indexOf(b);
+  return (ai === -1 ? KNOWN.length : ai) - (bi === -1 ? KNOWN.length : bi) || a.localeCompare(b);
+});
+
+const groupTitle = (key: string) =>
+  t.groups[key] ?? key.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+/** Initials, for the people who have no portrait on file. */
+const initials = (name: string) =>
+  name
+    .replace(/^(Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.)\s+/, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("");
+---
+
+<Base title={t.organization} section="/organization" description={t.organizationDescription}>
+  <div class="wrap page">
+    <header class="head">
+      <p class="label">{t.federation}</p>
+      <h1>{t.organization}</h1>
+    </header>
+
+    {
+      ordered.map((key) => (
+        <section class="group">
+          <h2>{groupTitle(key)}</h2>
+
+          <ul class="people">
+            {groups.get(key)!.map((person) => (
+              <li
+                class="person"
+                style={
+                  person.data.category
+                    ? `--hue: var(--category-${person.data.category})`
+                    : undefined
+                }
+              >
+                {person.data.photo ? (
+                  <img
+                    class="portrait"
+                    src={person.data.photo}
+                    alt={person.data.photoAlt ?? person.data.name}
+                    width="200"
+                    height="200"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  /* Not every committee member has a photograph on file, and a
+                     blank square reads as a broken image rather than an
+                     absence. Their initials hold the space instead. */
+                  <span class="portrait placeholder" aria-hidden="true">
+                    {initials(person.data.name)}
+                  </span>
+                )}
+
+                <p class="name">{person.data.name}</p>
+                <p class="role label">{person.data.role}</p>
+                {person.data.country && <p class="country">{person.data.country}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+  }
+
+  .group h2 {
+    font-size: var(--step-2);
+    text-transform: uppercase;
+    padding-bottom: var(--space-s);
+    margin-bottom: var(--space-m);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .people {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-l) var(--space-m);
+  }
+
+  .person {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+
+  .portrait {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    margin-bottom: var(--space-2xs);
+    /* A chair's category, as the same hue the rest of the site uses for it. */
+    border-block-end: 3px solid var(--hue, transparent);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-3);
+    color: var(--ink-muted);
+  }
+
+  .name {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .role {
+    color: var(--ink-muted);
+  }
+
+  .country {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+</style>

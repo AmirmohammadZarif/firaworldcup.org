@@ -159,7 +159,8 @@ Content lives as Markdown with YAML frontmatter under
 | `leagues/` | The competitions inside a category — HuroCup, Autonomous Cars… |
 | `results/` | Standings, tied to a league and an event |
 | `teams/` | Registered teams, tied to one or more leagues |
-| `pages/` | About, Organization, Research, Education, Info |
+| `pages/` | About, Research, Education, Info |
+| `people/` | Committee members — one file per appointment |
 
 ### Categories and leagues
 
@@ -208,11 +209,26 @@ Video files are downloaded but deliberately **not** committed — see
 - Internal links rewritten to their new paths, and the old WordPress league
   URLs kept alive as 301s (see `src/redirects.mjs`)
 
-Two things need a human:
+### What the page builder destroyed
+
+Divi stored structured content inside module attributes. Stripping that markup
+recovered the words but lost the structure, so two pages arrived as walls of
+`# Heading` lines — one heading per table cell, one per person's name. Both
+have since been rebuilt as data:
+
+- **Committee members** are now the `people` collection, rendered at
+  `/organization`. The portraits had been downloaded but attached to nobody;
+  they were re-paired by reading each image's own caption off the live page.
+- **The competition history** — all 31 events back to MiroSot '96 — is now
+  `src/data/past-events.json`, rendered as a table at `/past-events`. They are
+  deliberately not event entries: most carry a title, a span of days and a
+  city, with no poster or report to hang a page on.
+
+Still outstanding:
 
 - `pages/upcoming-event` and `pages/videos` were pure page-builder layouts with
   no text of their own, so they came out empty and must be rebuilt.
-- 18 links point at `/upload/images/…` paths that already return 404 on the
+- 16 links point at `/upload/images/…` paths that already return 404 on the
   live WordPress site. They are left as-is and listed in the migration report.
 
 ## Media

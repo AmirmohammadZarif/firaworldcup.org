@@ -53,6 +53,11 @@ jobs:
       - name: Build the Iran site
         run: npm run build -w @fira/site-iran
 
+      # The menu is edited in the CMS, so a dead link is something an editor
+      # can introduce without touching code.
+      - name: Check every menu link resolves
+        run: node scripts/check-nav.mjs
+
       # A redirect pointing at a page that no longer exists is worse than no
       # redirect: it turns a working old URL into a 404 that looks deliberate.
       - name: Check every redirect still resolves

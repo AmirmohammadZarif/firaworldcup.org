@@ -7,6 +7,7 @@ import {
   markdown,
   newsBase,
   pageBase,
+  personBase,
   provenance,
   teamBase,
 } from "@fira/site-core/schemas";
@@ -94,4 +95,9 @@ const pages = defineCollection({
   schema: z.object(pageBase),
 });
 
-export const collections = { news, categories, leagues, events, results, teams, pages };
+const people = defineCollection({
+  loader: markdown("people"),
+  schema: z.object(personBase),
+});
+
+export const collections = { news, categories, leagues, events, results, teams, pages, people };

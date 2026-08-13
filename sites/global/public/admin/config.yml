@@ -384,6 +384,84 @@ collections:
       - *source_field
       - { label: Body, name: body, widget: markdown }
 
+  # ---- People --------------------------------------------------------------
+  # One file per appointment, not per person: Prof. Jacky Baltes sits on the
+  # board and also chairs a category, and keying by person would silently drop
+  # one of the two.
+  - name: people
+    label: People
+    label_singular: Person
+    folder: sites/global/src/content/people
+    create: true
+    slug: "{{fields.group}}-{{name}}"
+    sortable_fields: [group, order, name]
+    summary: "{{name}} — {{role}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - label: Role
+        name: role
+        widget: string
+        hint: Their title on this body — President, General Chair, and so on.
+      - label: Body
+        name: group
+        widget: select
+        default: headquarters
+        options:
+          - { label: Headquarters, value: headquarters }
+          - { label: General chairs, value: general-chairs }
+          - { label: Advisory committee, value: advisory }
+      - label: Category
+        name: category
+        widget: select
+        required: false
+        options: *category_options
+        hint: For a general chair only — which category they chair.
+      - label: Order
+        name: order
+        widget: number
+        value_type: int
+        default: 99
+        hint: Committees are ranked, not alphabetical. Lower comes first.
+      - { label: Country, name: country, widget: string, required: false }
+      - { label: Organisation, name: organisation, widget: string, required: false }
+      - label: Portrait
+        name: photo
+        widget: image
+        required: false
+        hint: Square. Without one, their initials are shown instead.
+      - { label: Portrait description, name: photoAlt, widget: string, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - *draft_field
+      - *source_field
+      - { label: Biography, name: body, widget: markdown, required: false }
+
+  # ---- Past events ---------------------------------------------------------
+  # One list rather than thirty-one files: these rows carry a title, a span of
+  # days and a city, and nothing to hang a page on.
+  - name: history
+    label: Past events
+    editor: { preview: false }
+    files:
+      - name: past_events
+        label: Competition history
+        file: sites/global/src/data/past-events.json
+        fields:
+          - label: Competitions
+            name: events
+            widget: list
+            label_singular: Competition
+            summary: "{{fields.year}} — {{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Year, name: year, widget: number, value_type: int }
+              - label: Period
+                name: period
+                widget: string
+                hint: As printed, e.g. "17 – 21 July".
+              - { label: Host nation, name: country, widget: string }
+              - { label: Venue cities, name: city, widget: string, required: false }
+
   # ---- Site settings -----------------------------------------------------
   # The menu, the brand colours and the social links, edited as a form rather
   # than as JSON. The menu especially: its shape is editorial — which leagues

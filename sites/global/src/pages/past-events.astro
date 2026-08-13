@@ -1,0 +1,172 @@
+---
+import Base from "@fira/site-core/layouts/Base.astro";
+
+import history from "../data/past-events.json";
+
+/**
+ * Every competition since MiroSot '96.
+ *
+ * A table, not thirty-one event entries. Most of these rows are a title, a
+ * span of days and a city — there is no poster, no website and no report to
+ * hang a page on, and filling the events collection with them would bury the
+ * handful of events that do have something to show.
+ *
+ * The rows were recovered from the migrated page, where the whole table had
+ * been flattened into a wall of `# Heading` lines, one per cell.
+ */
+const rows = [...history.events].sort((a, b) => b.year - a.year);
+
+const countries = new Set(rows.map((r) => r.country).filter((c) => !/world|multi/i.test(c)));
+---
+
+<Base
+  title="Past events"
+  section="/past-events"
+  description="Every FIRA competition since the first MiroSot in 1996."
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="label">Since 1996</p>
+      <h1>Past events</h1>
+    </header>
+
+    <dl class="stats">
+      <div>
+        <dt class="label">Competitions</dt>
+        <dd class="tabular">{rows.length}</dd>
+      </div>
+      <div>
+        <dt class="label">Host nations</dt>
+        <dd class="tabular">{countries.size}</dd>
+      </div>
+      <div>
+        <dt class="label">First edition</dt>
+        <dd class="tabular">1996</dd>
+      </div>
+    </dl>
+
+    {/* Wide content scrolls in its own box rather than the page. */}
+    <div class="scroller">
+      <table>
+        <caption class="visually-hidden">
+          FIRA competitions from 1996 to {rows[0].year}, newest first
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Period</th>
+            <th scope="col">Host nation</th>
+            <th scope="col">Venue cities</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{row.title}</th>
+                <td class="tabular">{row.period}</td>
+                <td>{row.country}</td>
+                <td>{row.city || "—"}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+    margin: 0;
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-3xs);
+  }
+
+  .stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+
+  .scroller {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  caption {
+    text-align: start;
+  }
+
+  th,
+  td {
+    text-align: start;
+    padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  thead th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom-color: var(--line-strong);
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-weight: 700;
+    min-width: 16rem;
+  }
+
+  tbody tr:hover {
+    background: var(--surface-sunken);
+  }
+
+  td {
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  /* The one column that genuinely runs long — 2002 listed five host cities. */
+  td:last-child {
+    white-space: normal;
+    min-width: 12rem;
+  }
+</style>

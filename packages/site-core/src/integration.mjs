@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -23,6 +23,8 @@ const ROUTES = [
     pattern: "/categories/[category]/[league]",
     entrypoint: "pages/categories/[category]/[league].astro",
   },
+  // Only for sites that have a people collection to render — see below.
+  { pattern: "/organization", entrypoint: "pages/organization.astro", needs: "people" },
   { pattern: "/rss.xml", entrypoint: "pages/rss.xml.ts" },
   { pattern: "/404", entrypoint: "pages/404.astro" },
   // Last: a catch-all would otherwise swallow the routes above.
@@ -66,8 +68,18 @@ export default function siteCore({ locale = "en", exclude = [] } = {}) {
 
         const overridden = [];
 
-        for (const { pattern, entrypoint } of ROUTES) {
+        for (const { pattern, entrypoint, needs } of ROUTES) {
           if (exclude.includes(pattern)) continue;
+
+          // Some pages only make sense with content behind them. An empty
+          // Organization page on a site with no committee listed is worse
+          // than no page: it is a dead link in the nav and in the sitemap.
+          if (needs) {
+            const dir = fileURLToPath(new URL(`src/content/${needs}`, config.root));
+            if (!existsSync(dir) || readdirSync(dir).filter((f) => f.endsWith(".md")).length === 0) {
+              continue;
+            }
+          }
 
           // A site can replace any shared page by creating the same file
           // itself. Checking here rather than letting both routes exist means

@@ -68,6 +68,28 @@ export async function getNewsForLeague(leagueId: string) {
   );
 }
 
+/**
+ * Committee members, grouped by the body they sit on.
+ *
+ * Returns groups rather than a flat list because that is the only shape the
+ * page wants, and deriving it in the route means every site that renders
+ * people re-derives it the same way.
+ */
+export async function getPeopleGroups() {
+  const entries = published(await getCollection("people"));
+  const sorted = entries.sort(
+    (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+  );
+
+  const groups = new Map<string, typeof sorted>();
+  for (const person of sorted) {
+    const key = person.data.group;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(person);
+  }
+  return groups;
+}
+
 export async function getPages() {
   return published(await getCollection("pages"));
 }

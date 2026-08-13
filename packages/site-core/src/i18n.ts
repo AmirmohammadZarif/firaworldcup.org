@@ -58,6 +58,11 @@ export type UIStrings = {
   viewAll: string;
   eventWebsite: string;
   kinds: Record<string, string>;
+  organization: string;
+  organizationDescription: string;
+  federation: string;
+  /** Display names for the committee bodies, keyed by the group id. */
+  groups: Record<string, string>;
 };
 
 const en: UIStrings = {
@@ -117,6 +122,14 @@ const en: UIStrings = {
     camp: "Camp",
     summit: "Summit",
   },
+  organization: "Organization",
+  organizationDescription: "The people who run the federation — headquarters, the general chairs and the advisory committee.",
+  federation: "Federation",
+  groups: {
+    headquarters: "Headquarters",
+    "general-chairs": "General chairs",
+    advisory: "Advisory committee",
+  },
 };
 
 const fa: UIStrings = {
@@ -173,6 +186,14 @@ const fa: UIStrings = {
     regional: "منطقه‌ای",
     camp: "کارگاه",
     summit: "همایش",
+  },
+  organization: "ساختار سازمانی",
+  organizationDescription: "افرادی که کمیته را اداره می‌کنند.",
+  federation: "فدراسیون",
+  groups: {
+    headquarters: "هیئت‌رئیسه",
+    "general-chairs": "رؤسای لیگ‌ها",
+    advisory: "شورای مشورتی",
   },
 };
 

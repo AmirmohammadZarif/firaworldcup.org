@@ -1,0 +1,221 @@
+{
+  "events": [
+    {
+      "title": "FIRA RoboWorld Cup and Summit 2025",
+      "period": "TBD",
+      "country": "South Korea",
+      "city": "Daegu",
+      "year": 2025
+    },
+    {
+      "title": "FIRA RoboWorld Cup and Summit 2024",
+      "period": "5 – 9 August",
+      "country": "Brazil",
+      "city": "São Luís",
+      "year": 2024
+    },
+    {
+      "title": "FIRA RoboWorld Cup and Summit 2023",
+      "period": "17 – 21 July",
+      "country": "Germany",
+      "city": "Wolfenbüttel",
+      "year": 2023
+    },
+    {
+      "title": "FIRA SimulCup 2022",
+      "period": "1 – 7 Dec",
+      "country": "Multi-nation",
+      "city": "",
+      "year": 2022
+    },
+    {
+      "title": "FIRA SimulCup 2021",
+      "period": "1 – 7 Dec",
+      "country": "World-Wide",
+      "city": "– Online",
+      "year": 2021
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Summit 2021 SDE",
+      "period": "9 – 13 Aug",
+      "country": "World-Wide",
+      "city": "– Online",
+      "year": 2021
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Summit 2020",
+      "period": "8 – 14 Aug",
+      "country": "World-wide",
+      "city": "Online",
+      "year": 2020
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Summit 2019",
+      "period": "11 – 16 Aug",
+      "country": "South Korea",
+      "city": "Changwon",
+      "year": 2019
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Summit 2018",
+      "period": "6 – 12 Aug",
+      "country": "Taiwan",
+      "city": "Taichung",
+      "year": 2018
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2017",
+      "period": "23 – 27 Aug",
+      "country": "Taiwan",
+      "city": "Kaohsiung",
+      "year": 2017
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2016",
+      "period": "14 – 18 Dec",
+      "country": "China",
+      "city": "Beijing",
+      "year": 2016
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2015",
+      "period": "4 – 9 Aug",
+      "country": "South Korea",
+      "city": "Daejeon",
+      "year": 2015
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2014",
+      "period": "5 – 9 Nov",
+      "country": "China",
+      "city": "Beijing",
+      "year": 2014
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2013",
+      "period": "24 – 29 Aug",
+      "country": "Malaysia",
+      "city": "Shah Alam",
+      "year": 2013
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2012",
+      "period": "20 – 25 Aug",
+      "country": "United Kingdom",
+      "city": "Bristol",
+      "year": 2012
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2011",
+      "period": "26 – 30 Aug",
+      "country": "Taiwan",
+      "city": "Kaohsiung",
+      "year": 2011
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2010",
+      "period": "15 – 19 Sep",
+      "country": "India",
+      "city": "Bangalore",
+      "year": 2010
+    },
+    {
+      "title": "FIRA RoboWorld Cup & Congress 2009",
+      "period": "18 – 20 Aug",
+      "country": "South Korea",
+      "city": "Incheon",
+      "year": 2009
+    },
+    {
+      "title": "2008 FIRA Cup",
+      "period": "22 – 25 Aug",
+      "country": "China",
+      "city": "Qingdao",
+      "year": 2008
+    },
+    {
+      "title": "2007 FIRA Cup",
+      "period": "14 – 17 Jun",
+      "country": "United States",
+      "city": "San Francisco",
+      "year": 2007
+    },
+    {
+      "title": "2006 FIRA Cup",
+      "period": "30 Jun – 3 Jul",
+      "country": "Germany",
+      "city": "Dortmund",
+      "year": 2006
+    },
+    {
+      "title": "2005 FIRA Cup",
+      "period": "11 – 16 Dec",
+      "country": "Singapore",
+      "city": "Singapore",
+      "year": 2005
+    },
+    {
+      "title": "2004 FIRA Cup",
+      "period": "27 – 31 Oct",
+      "country": "South Korea",
+      "city": "Busan",
+      "year": 2004
+    },
+    {
+      "title": "2003 FIRA Cup",
+      "period": "27 Sep – 3 Oct",
+      "country": "Austria",
+      "city": "Vienna",
+      "year": 2003
+    },
+    {
+      "title": "2002 FIRA Cup",
+      "period": "23 – 29 May",
+      "country": "South Korea",
+      "city": "Busan, Daejeon, Gwangju, Suwon, Seoul",
+      "year": 2002
+    },
+    {
+      "title": "2001 FIRA Cup",
+      "period": "1 – 5 Aug",
+      "country": "China",
+      "city": "Beijing",
+      "year": 2001
+    },
+    {
+      "title": "2000 FIRA Cup",
+      "period": "18 – 24 Sep",
+      "country": "Australia",
+      "city": "Rock Hampton, Gladstone, Queensland",
+      "year": 2000
+    },
+    {
+      "title": "1999 FIRA Cup",
+      "period": "4 – 8 Aug",
+      "country": "Brazil",
+      "city": "Campinas",
+      "year": 1999
+    },
+    {
+      "title": "1998 FIRA Cup",
+      "period": "29 Jun – 3 Jul",
+      "country": "France",
+      "city": "Paris",
+      "year": 1998
+    },
+    {
+      "title": "MiroSot ’97",
+      "period": "1 – 5 Aug",
+      "country": "South Korea",
+      "city": "Daejeon",
+      "year": 1997
+    },
+    {
+      "title": "MiroSot ’96",
+      "period": "9 – 12 Nov",
+      "country": "South Korea",
+      "city": "Daejeon",
+      "year": 1996
+    }
+  ]
+}

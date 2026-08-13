@@ -145,6 +145,39 @@ export const pageBase = {
   source: provenance,
 };
 
+/**
+ * A person on a committee.
+ *
+ * The migration flattened these into a wall of `# Heading` lines — name, role
+ * and country each became an H1, and the portraits were downloaded but lost
+ * their association with anyone. People are data: a role and a face that
+ * appear in a grid and change when an election does, not prose.
+ */
+export const personBase = {
+  name: z.string(),
+  role: z.string(),
+  country: z.string().optional(),
+  organisation: z.string().optional(),
+  photo: z.string().optional(),
+  photoAlt: z.string().optional(),
+  /**
+   * Which body this person sits on — headquarters, the advisory committee, a
+   * national committee. Free text so a country site can name its own.
+   */
+  group: z.string().default("headquarters"),
+  /**
+   * For a general chair, the category they chair. Lets the organisation page
+   * group and colour them the way the rest of the site treats categories.
+   */
+  category: z.enum(CATEGORY_IDS).optional(),
+  /** Committees are ranked, not alphabetical: a president is not a "P". */
+  order: z.number().default(99),
+  email: z.string().optional(),
+  website: z.string().optional(),
+  draft: z.boolean().default(false),
+  source: provenance,
+};
+
 export const teamBase = {
   name: z.string(),
   country: z.string().optional(),
