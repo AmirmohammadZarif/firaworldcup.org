@@ -57,10 +57,17 @@ const news = await getNews();
     text-transform: uppercase;
   }
 
+  /*
+   * A grid, because the cards are now vertical and mostly portrait. Aligned
+   * to the start of each row so a card is only as tall as its own picture
+   * needs — stretching them to match the tallest in the row would put the
+   * cropping back, just in a different place.
+   */
   .list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
   }
 
   .empty {

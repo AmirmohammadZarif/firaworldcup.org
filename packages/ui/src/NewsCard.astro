@@ -5,9 +5,9 @@ import { formatShortDate, isoDate } from "./dates.ts";
 /**
  * One entry in a news listing.
  *
- * Laid out as a row on a board rather than a floating card: the date sits in a
- * fixed mono rail on the left, and the leading category's hue runs down the
- * edge so a long list stays scannable by category.
+ * A vertical card: the cover on top at its own proportions, then the date,
+ * title and summary. The leading category's hue runs along the top edge so a
+ * grid of these stays scannable by category.
  */
 interface Props {
   href: string;
@@ -30,24 +30,26 @@ const iso = isoDate(date);
 const displayDate = formatShortDate(date, locale);
 ---
 
-<article class="card" style={`--stripe-color: ${stripe}`}>
-  <div class="rail">
-    <time class="label" datetime={iso}>{displayDate}</time>
-  </div>
-
+<article class:list={["card", { "no-cover": !cover }]} style={`--stripe-color: ${stripe}`}>
   {
     cover && (
-      <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
-        <img src={cover} alt={coverAlt ?? ""} loading="lazy" decoding="async" width="220" height="140" />
-      </a>
+      <div class="thumb">
+        <img src={cover} alt={coverAlt ?? ""} loading="lazy" decoding="async" />
+      </div>
     )
   }
 
   <div class="body">
+    <time class="label date" datetime={iso}>
+      {displayDate}
+    </time>
+
     <h3 class="title">
       <a href={href}>{title}</a>
     </h3>
+
     {summary && <p class="summary">{summary}</p>}
+
     {
       categories.length > 0 && (
         <div class="chips">
@@ -61,48 +63,62 @@ const displayDate = formatShortDate(date, locale);
 </article>
 
 <style>
+  /*
+   * A vertical card whose picture keeps its own proportions.
+   *
+   * Twenty-two of the twenty-nine covers are portrait, nearly all of them
+   * call-for-paper posters at a ratio around 0.71, and the previous row
+   * layout cropped every one of them into a 220×140 letterbox — a band across
+   * the middle of a poster, which is the part carrying the least information.
+   * Nothing is cropped now: the image sets its own height and the card grows
+   * to fit, so a poster reads as a poster and the six landscape photographs
+   * still read as photographs.
+   */
   .card {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 14rem) minmax(0, 1fr);
-    gap: var(--space-m);
-    align-items: start;
-    padding: var(--space-m) var(--space-m) var(--space-m) var(--space-s);
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-inline-start: var(--stripe) solid var(--stripe-color);
+    border-block-start: var(--stripe) solid var(--stripe-color);
     border-radius: var(--radius-sm);
+    overflow: hidden;
+    height: 100%;
     transition:
-      border-inline-start-width 0.15s ease,
+      border-block-start-width 0.15s ease,
       box-shadow 0.15s ease;
   }
 
   .card:hover {
-    border-inline-start-width: 8px;
+    border-block-start-width: 8px;
     box-shadow: var(--shadow-raise);
-  }
-
-  .rail {
-    padding-top: 0.35rem;
   }
 
   .thumb {
     display: block;
-    overflow: hidden;
-    border-radius: var(--radius-sm);
     background: var(--surface-sunken);
   }
 
+  /*
+   * No aspect-ratio and no crop: `height: auto` lets each image state its own
+   * proportions, which is the whole point. Posters come out tall, photographs
+   * wide, and the card follows.
+   */
   .thumb img {
+    display: block;
     width: 100%;
-    aspect-ratio: 11 / 7;
-    object-fit: cover;
+    height: auto;
   }
 
   .body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
-    min-width: 0;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    flex: 1;
+  }
+
+  .date {
+    color: var(--ink-muted);
   }
 
   .title {
@@ -137,36 +153,14 @@ const displayDate = formatShortDate(date, locale);
     margin-top: var(--space-2xs);
   }
 
-  /* Below the two-column breakpoint the rail folds above the title. */
-  @media (max-width: 56rem) {
-    .card {
-      grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
-      grid-template-areas:
-        "thumb body"
-        "thumb rail";
-    }
-
-    .rail {
-      grid-area: rail;
-      padding-top: 0;
-    }
-
-    .thumb {
-      grid-area: thumb;
-    }
-
-    .body {
-      grid-area: body;
-    }
-  }
-
+  /*
+   * Two lines of summary on a wide card, four when the column is narrow and
+   * the title has room to breathe.
+   */
   @media (max-width: 34rem) {
-    .card {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        "rail"
-        "thumb"
-        "body";
+    .summary {
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
     }
   }
 </style>
