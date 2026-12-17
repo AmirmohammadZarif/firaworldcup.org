@@ -1,0 +1,31 @@
+---
+/** A standalone page as the editor sees it while typing; see NewsIsland. */
+import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import { tinaField } from "@tinacms/astro/tina-field";
+import PageArticle from "@fira/site-core/components/PageArticle.astro";
+
+import type { TinaPage } from "./data";
+
+interface Props {
+  data?: TinaPage;
+}
+
+const { data } = Astro.props;
+---
+
+{
+  data && (
+    <PageArticle
+      title={data.title}
+      cover={data.cover ?? undefined}
+      source={{ origin: data.source?.origin ?? undefined, url: data.source?.url ?? undefined }}
+      fields={{
+        title: tinaField(data, "title"),
+        cover: tinaField(data, "cover"),
+        body: tinaField(data, "body"),
+      }}
+    >
+      <TinaMarkdown content={data.body} />
+    </PageArticle>
+  )
+}
