@@ -20,9 +20,9 @@ backend:
   name: github
   repo: AmirmohammadZarif/firaworldcup.org
   branch: main
-  # The same OAuth worker the global site uses — one deployment serves both.
-  # See workers/cms-auth/README.md; this must be set before login works.
-  base_url: https://REPLACE-ME.workers.dev
+  # Signs in through the global site's function (api/cms-auth), like the
+  # global editor; see workers/cms-auth/README.md for the one-time setup.
+  base_url: https://www.firaworldcup.org/api/cms-auth
 
 media_folder: sites/iran/public/uploads
 public_folder: /uploads
