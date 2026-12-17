@@ -25,17 +25,23 @@ import { fileURLToPath } from "node:url";
 import { redirects } from "../src/redirects.mjs";
 
 const FILE = fileURLToPath(new URL("../../../vercel.json", import.meta.url));
-const HOST = { type: "host", value: "(www\\.)?firaworldcup\\.org" };
+// Only on this site's own hosts, in case another FIRA site is ever built
+// from this repository on Vercel. Plain host names, one rule each: a regular
+// expression here ("(www\\.)?firaworldcup\\.org") made every deployment
+// fail from the commit that introduced it.
+const HOSTS = ["www.firaworldcup.org", "firaworldcup.org"];
 
 // WordPress permalinks ended in a slash and were indexed that way; the
 // redirect map is written without one. Match both.
 const rules = Object.entries(redirects).flatMap(([from, to]) =>
-  [from, `${from}/`].map((source) => ({
-    source,
-    has: [HOST],
-    destination: to,
-    statusCode: 301,
-  })),
+  HOSTS.flatMap((host) =>
+    [from, `${from}/`].map((source) => ({
+      source,
+      has: [{ type: "host", value: host }],
+      destination: to,
+      statusCode: 301,
+    })),
+  ),
 );
 
 const json = `${JSON.stringify(

@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories",
@@ -17,7 +17,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories",
@@ -28,7 +50,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories",
@@ -39,7 +61,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories",
@@ -50,7 +94,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -61,7 +105,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-simulation",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-simulation/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -72,7 +138,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -83,7 +149,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-simulation",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-simulation/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -94,7 +182,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
@@ -105,7 +193,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-simulation/autonomous-cars-simulation-u19-pro",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-simulation/autonomous-cars-simulation-u19-pro/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
@@ -116,7 +226,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -127,7 +237,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/simurosot",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/simurosot/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -138,7 +270,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -149,7 +281,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -160,7 +314,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -171,7 +325,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -182,7 +358,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -193,7 +369,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research/fira-world-summit-2021",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research/fira-world-summit-2021/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -204,7 +402,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -215,7 +413,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research/fira-world-summit-2022",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/research/fira-world-summit-2022/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -226,7 +446,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -237,7 +457,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news",
@@ -248,7 +490,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/fira-education",
@@ -259,7 +501,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-education",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/education",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-education",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/education/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/fira-education",
@@ -270,7 +534,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/fira-frontier",
@@ -281,7 +545,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-frontier",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/education/frontier",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-frontier",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/education/frontier/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/fira-frontier",
@@ -292,7 +578,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -303,7 +589,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/organization",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/organization/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -314,7 +622,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -325,7 +633,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/headquarters",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/headquarters/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -336,7 +666,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -347,7 +677,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/executive-committees",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/executive-committees/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -358,7 +710,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -369,7 +721,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/fira-advisory-committee",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/organization",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/fira-advisory-committee/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/organization",
@@ -380,7 +754,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/events",
@@ -391,7 +765,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/upcoming-event",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/upcoming-event/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/events",
@@ -402,7 +798,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/events",
@@ -413,7 +809,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/iran-fira-roboworld-cup-2023",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/iran-fira-roboworld-cup-2023/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/events",
@@ -424,7 +842,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper-2",
@@ -435,7 +853,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/call-for-paper-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/call-for-paper-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper-2",
@@ -446,7 +886,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper-3",
@@ -457,7 +897,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/call-for-paper-3",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/call-for-paper-3/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper-3",
@@ -468,7 +930,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper",
@@ -479,7 +941,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/call-for-paper",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/call-for-paper",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/call-for-paper/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/call-for-paper",
@@ -490,7 +974,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/dr-chi-tai-cheng-memorial-scholarship",
@@ -501,7 +985,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/dr-chi-tai-cheng-memorial-scholarship",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/dr-chi-tai-cheng-memorial-scholarship",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/dr-chi-tai-cheng-memorial-scholarship",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/dr-chi-tai-cheng-memorial-scholarship/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/dr-chi-tai-cheng-memorial-scholarship",
@@ -512,7 +1018,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-2017",
@@ -523,7 +1029,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira_frontier_camp_2017",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira_frontier_camp_2017/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-2017",
@@ -534,7 +1062,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2018",
@@ -545,7 +1073,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2018",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2018/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2018",
@@ -556,7 +1106,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2019",
@@ -567,7 +1117,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2019",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2019/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2019",
@@ -578,7 +1150,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2023",
@@ -589,7 +1161,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2023",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2023",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-frontier-camp-ffc-2023",
+      "statusCode": 301
+    },
+    {
+      "source": "/education/frontier/fira-frontier-camp-ffc-2023/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-frontier-camp-ffc-2023",
@@ -600,7 +1194,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-regional-chapters",
@@ -611,7 +1205,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-regional-chapters",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/fira-regional-chapters",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-regional-chapters",
+      "statusCode": 301
+    },
+    {
+      "source": "/organization/fira-regional-chapters/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-regional-chapters",
@@ -622,7 +1238,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-summit-student-best-paper-award",
@@ -633,7 +1249,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-summit-student-best-paper-award",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/fira-summit-student-best-paper-award",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-summit-student-best-paper-award",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/fira-summit-student-best-paper-award/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-summit-student-best-paper-award",
@@ -644,7 +1282,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/fira-world-summit-2023",
@@ -655,7 +1293,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-world-summit-2023",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/fira-world-summit-2023",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/fira-world-summit-2023",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/fira-world-summit-2023/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/fira-world-summit-2023",
@@ -666,7 +1326,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/important-date",
@@ -677,7 +1337,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-date",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/important-date",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-date",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/important-date/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/important-date",
@@ -688,7 +1370,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/important-dates-2",
@@ -699,7 +1381,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-dates-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/important-dates-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-dates-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/important-dates-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/important-dates-2",
@@ -710,7 +1414,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/important-dates",
@@ -721,7 +1425,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-dates",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/important-dates",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/important-dates",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/important-dates/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/important-dates",
@@ -732,7 +1458,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs-2",
@@ -743,7 +1469,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/program-chairs-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/program-chairs-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs-2",
@@ -754,7 +1502,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs-3",
@@ -765,7 +1513,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/program-chairs-3",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/program-chairs-3/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs-3",
@@ -776,7 +1546,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs",
@@ -787,7 +1557,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/program-chairs",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/program-chairs",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/program-chairs/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/program-chairs",
@@ -798,7 +1590,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/submission-2",
@@ -809,7 +1601,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/submission-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2022/submission-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/submission-2",
@@ -820,7 +1634,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/submission-3",
@@ -831,7 +1645,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/submission-3",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/submission-3/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/submission-3",
@@ -842,7 +1678,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/news/submission",
@@ -853,7 +1689,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/submission",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/news/submission",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/fira-world-summit-2021/submission/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/news/submission",
@@ -864,7 +1722,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/fira-2022-announcement",
@@ -875,7 +1733,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-2022-announcement",
+      "statusCode": 301
+    },
+    {
+      "source": "/fira_2022_announcement",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-2022-announcement",
+      "statusCode": 301
+    },
+    {
+      "source": "/fira_2022_announcement/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/fira-2022-announcement",
@@ -886,7 +1766,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/fira-roboworld-cup-2019",
@@ -897,7 +1777,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-roboworld-cup-2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/photos/fira-roboworld-cup-2019",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/fira-roboworld-cup-2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/photos/fira-roboworld-cup-2019/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/fira-roboworld-cup-2019",
@@ -908,7 +1810,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -919,7 +1821,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -930,7 +1854,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -941,7 +1865,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-challenges",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-challenges/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge",
@@ -952,7 +1898,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air",
@@ -963,7 +1909,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air",
@@ -974,7 +1942,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air",
@@ -985,7 +1953,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-air",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-air/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air",
@@ -996,7 +1986,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -1007,7 +1997,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -1018,7 +2030,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -1029,7 +2041,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-sports",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-sports/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports",
@@ -1040,7 +2074,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth",
@@ -1051,7 +2085,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth",
@@ -1062,7 +2118,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth",
@@ -1073,7 +2129,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-youth",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/leagues/fira-youth/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth",
@@ -1084,7 +2162,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars",
@@ -1095,7 +2173,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/autonomous-cars",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/autonomous-cars/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars",
@@ -1106,7 +2206,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
@@ -1117,7 +2217,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/autonomous-cars-simulation-u19-pro",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/autonomous-cars-simulation-u19-pro/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/autonomous-cars-simulation-u19-pro",
@@ -1128,7 +2250,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/innovation-and-business",
@@ -1139,7 +2261,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/innovation-and-business",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/innovation-and-business",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/innovation-and-business",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/innovation-and-business/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/innovation-and-business",
@@ -1150,7 +2294,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/innovation-and-business-u19",
@@ -1161,7 +2305,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/innovation-and-business-u19",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/innovation-and-business-u19",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/challenge/innovation-and-business-u19",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-challenges/innovation-and-business-u19/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/challenge/innovation-and-business-u19",
@@ -1172,7 +2338,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air/autonomous-race",
@@ -1183,7 +2349,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/autonomous-race",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/autonomous-race",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/autonomous-race",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/autonomous-race/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air/autonomous-race",
@@ -1194,7 +2382,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air/autonomous-race-u19",
@@ -1205,7 +2393,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/autonomous-race-u19",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/autonomous-race-u19",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/autonomous-race-u19",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/autonomous-race-u19/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air/autonomous-race-u19",
@@ -1216,7 +2426,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air/emergency-service-indoor",
@@ -1227,7 +2437,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/emergency-service-indoor",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/emergency-service-indoor",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/emergency-service-indoor",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/emergency-service-indoor/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air/emergency-service-indoor",
@@ -1238,7 +2470,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/air/emergency-service-outdoor",
@@ -1249,7 +2481,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/emergency-service-outdoor",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/emergency-service-outdoor",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/air/emergency-service-outdoor",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-air/emergency-service-outdoor/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/air/emergency-service-outdoor",
@@ -1260,7 +2514,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/androsot",
@@ -1271,7 +2525,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/androsot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/androsot",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/androsot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/androsot/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/androsot",
@@ -1282,7 +2558,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/hurocup",
@@ -1293,7 +2569,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/hurocup",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/hurocup",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/hurocup",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/hurocup/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/hurocup",
@@ -1304,7 +2602,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/robosot",
@@ -1315,7 +2613,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/robosot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/robosot",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/sports/robosot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-sports/robosot/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/sports/robosot",
@@ -1326,7 +2646,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/cliff-hanger",
@@ -1337,7 +2657,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/cliff-hanger",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/cliff-hanger",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/cliff-hanger",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/cliff-hanger/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/cliff-hanger",
@@ -1348,7 +2690,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/drc-explorer",
@@ -1359,7 +2701,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/drc-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/drc-explorer",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/drc-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/drc-explorer/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/drc-explorer",
@@ -1370,7 +2734,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/hurocup-junior",
@@ -1381,7 +2745,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/hurocup-junior",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/hurocup-junior",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/hurocup-junior",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/hurocup-junior/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/hurocup-junior",
@@ -1392,7 +2778,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/mission-impossible",
@@ -1403,7 +2789,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/mission-impossible",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/mission-impossible",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/mission-impossible",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/mission-impossible/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/mission-impossible",
@@ -1414,7 +2822,7 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/sports-robot",
@@ -1425,7 +2833,29 @@
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?firaworldcup\\.org"
+          "value": "www.firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/sports-robot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/sports-robot",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
+        }
+      ],
+      "destination": "/categories/youth/sports-robot",
+      "statusCode": 301
+    },
+    {
+      "source": "/leagues/fira-youth/sports-robot/",
+      "has": [
+        {
+          "type": "host",
+          "value": "firaworldcup.org"
         }
       ],
       "destination": "/categories/youth/sports-robot",
