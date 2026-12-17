@@ -162,7 +162,6 @@ collections:
         required: false
         hint: Fills the width behind the front-page hero.
       - { label: Photograph description, name: heroImageAlt, widget: string, required: false }
-      - { label: Poster, name: poster, widget: image, required: false }
       - { label: Summary, name: summary, widget: text, required: false }
       - *draft_field
       - *source_field
