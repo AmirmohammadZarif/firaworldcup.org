@@ -3,6 +3,7 @@ import Base from "@fira/site-core/layouts/Base.astro";
 import EventHero from "@fira/ui/EventHero.astro";
 import EventTile from "@fira/ui/EventTile.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
+import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 import { getNews, getCategoriesWithLeagues, getEventGroups } from "../lib/content";
@@ -103,6 +104,7 @@ const tile = (event: (typeof events.past)[number], tone: number) => ({
           categories.map(({ category, leagues }) => (
             <li style={`--hue: var(--category-${category.data.slug})`}>
               <a href={`/categories/${category.data.slug}`}>
+                <Pictogram name={category.data.slug} size="3.25rem" class="category-picto" />
                 <span class="category-name">{category.data.title}</span>
                 {category.data.summary && (
                   <span class="category-note">{category.data.summary}</span>
@@ -186,16 +188,34 @@ const tile = (event: (typeof events.past)[number], tone: number) => ({
     /* Darkened so small white text on the lighter hues still clears 4.5:1. */
     background: color-mix(in srgb, var(--hue) 82%, #000);
     border-radius: var(--radius-lg);
-    transition: filter 0.15s ease;
+    position: relative;
+    isolation: isolate;
   }
 
-  .categories a:hover {
-    filter: brightness(1.08);
+  /* Hover lifts the tile with a white wash that fades in. Opacity is the
+     one property here the compositor animates without repainting. */
+  .categories a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: #fff;
+    opacity: 0;
+    transition: opacity var(--duration-feedback) var(--ease);
+  }
+
+  .categories a:hover::before {
+    opacity: 0.08;
+  }
+
+  .categories a :global(.category-picto) {
+    margin-bottom: var(--space-xs);
   }
 
   .category-name {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     font-size: var(--step-3);
     line-height: 0.95;
     text-transform: uppercase;

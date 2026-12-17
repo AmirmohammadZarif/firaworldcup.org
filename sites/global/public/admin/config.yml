@@ -409,12 +409,22 @@ collections:
           - { label: Headquarters, value: headquarters }
           - { label: General chairs, value: general-chairs }
           - { label: Advisory committee, value: advisory }
+          - { label: League committees, value: league-committees }
       - label: Category
         name: category
         widget: select
         required: false
         options: *category_options
-        hint: For a general chair only — which category they chair.
+        hint: For a general chair or league committee member — which category.
+      - label: League
+        name: league
+        widget: relation
+        collection: leagues
+        required: false
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+        hint: For a league committee member only — the league they serve. Role is Chair, Co-chair or Technical committee.
       - label: Order
         name: order
         widget: number

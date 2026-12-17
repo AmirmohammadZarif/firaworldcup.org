@@ -8,11 +8,13 @@
     "sync-cms": "node scripts/sync-cms.mjs",
     "predev": "npm run sync-cms",
     "dev": "astro dev",
-    "prebuild": "npm run sync-cms && npm run check-cms",
+    "prebuild": "npm run sync-cms && npm run check-cms && npm run check-redirects",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check-cms": "node scripts/check-cms-config.mjs"
+    "check-cms": "node scripts/check-cms-config.mjs",
+    "redirects": "node scripts/vercel-redirects.mjs",
+    "check-redirects": "node scripts/vercel-redirects.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

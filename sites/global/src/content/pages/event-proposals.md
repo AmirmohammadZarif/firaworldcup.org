@@ -14,7 +14,7 @@ source:
 
 #### Proposals for FIRA RoboWorld Cup Regional and Local Events
 
-## **Terms and Conditions for Submitting a Proposal
+## Terms and Conditions for Submitting a Proposal
 **
 
 The organizer(s) of the FIRA RobotWorld Cup must abide by the following conditions and terms as set down by the FIRA Executive Committee. The terms and conditions may change as and when warranted and the same shall be left to the discretion of the FIRA Executive committee.

@@ -39,7 +39,7 @@ const { title, href, linkLabel = "View all" } = Astro.props;
 
   .title {
     font-size: var(--step-3);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0.95;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -57,7 +57,7 @@ const { title, href, linkLabel = "View all" } = Astro.props;
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    transition: background-color var(--duration-feedback) var(--ease);
   }
 
   .more:hover {
@@ -65,7 +65,7 @@ const { title, href, linkLabel = "View all" } = Astro.props;
   }
 
   .arrow {
-    transition: translate 0.15s ease;
+    transition: translate var(--duration-feedback) var(--ease);
   }
 
   .more:hover .arrow {

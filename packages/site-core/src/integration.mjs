@@ -1,6 +1,10 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import { satteri } from "@astrojs/markdown-satteri";
+
+import headingLevels from "./heading-levels.mjs";
+
 /**
  * The routes every FIRA site gets for free.
  *
@@ -54,6 +58,8 @@ export default function siteCore({ locale = "en", exclude = [] } = {}) {
         // theme.config.json by relative path. An alias lets them import it by
         // a stable name, and each site resolves it to its own file.
         updateConfig({
+          // Entry bodies sit under their page's own <h1>; see the plugin.
+          markdown: { processor: satteri({ mdastPlugins: [headingLevels] }) },
           vite: {
             resolve: {
               alias: {

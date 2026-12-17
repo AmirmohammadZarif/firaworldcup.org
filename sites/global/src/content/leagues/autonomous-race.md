@@ -5,7 +5,8 @@ summary: "Autonomous drones race a 3D track, aiming to close the gap with skille
 cover: /uploads/2021-09-Untitled14474.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1I4xPosm6DCPoKOxiRWQ7eS4n2qRZ0DthgdOmjgUMZao/edit?usp=sharing
 source:
   origin: wordpress
   id: 4342
@@ -20,5 +21,3 @@ The goal of FIRA Air – Autonomous Race competition is encouraging research tea
 As the first year of FIRA Air – Autonomous Race, in 2018, We designed a relatively simple track with a guiding line on the ground to help the autonomous navigation. Also, an autonomous coefficient would be implemented in the score calculation (benefits autonomous drones). These advantages will be reduced each year until autonomous navigation systems reach a human level performance.
 
 ![](https://firaworldcup.org/upload/images/Untitled.jpg)![](https://firaworldcup.org/upload/images/1\(4\).jpg)
-
-## Rules

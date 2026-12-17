@@ -1,0 +1,162 @@
+---
+/**
+ * FIRA's own pictograms: one per category and one per league, drawn as line
+ * icons on a 48-unit grid in the current text colour, so the same drawing
+ * works on a colour tile, on white and in dark mode.
+ *
+ * `name` is a league or category slug. A country site's league that has no
+ * drawing of its own falls back to the league it is a variant of
+ * ("…-youth", "…-u19", "…-pro"), then to its category, so every league shows
+ * something sensible without a code change.
+ *
+ * Decorative: the name always sits next to it in text, so it is hidden from
+ * assistive technology.
+ */
+interface Props {
+  name: string;
+  /** The category to fall back to when `name` has no drawing. */
+  category?: string;
+  size?: string;
+  class?: string;
+}
+
+const { name, category, size = "3rem", class: className } = Astro.props;
+
+/** A small star, added to the drawings of the under-19 variants. */
+const STAR =
+  '<path d="M40 31.5l1.9 3.8 4.1.6-3 2.9.7 4.1-3.7-1.9-3.7 1.9.7-4.1-3-2.9 4.1-.6z" fill="currentColor" stroke-width="1.5"/>';
+
+/** A side-on drone centred on x, with its props at height y. */
+const drone = (x: number, y: number, w = 9) =>
+  `<path d="M${x - w - 5} ${y}h${w} M${x + 5 - 0} ${y}h${w}"/>` +
+  `<path d="M${x - 5 - w / 2} ${y}v4 M${x + 5 + w / 2} ${y}v4 M${x - 5 - w / 2} ${y + 4}h${10 + w}"/>` +
+  `<rect x="${x - 4}" y="${y + 2}" width="8" height="6" rx="1.5"/>`;
+
+const DRAWINGS: Record<string, string> = {
+  /* ---- Categories ------------------------------------------------------ */
+
+  // A flag planted on a summit.
+  challenge:
+    '<path d="M4 42 18 20l7 9 5-6 14 19z"/><path d="M18 20V6l10 3.5L18 13"/>',
+
+  // A quadcopter from above.
+  air:
+    '<path d="M15 15l18 18M33 15 15 33"/><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/><circle cx="12" cy="36" r="6"/><circle cx="36" cy="36" r="6"/><rect x="19" y="19" width="10" height="10" rx="3" fill="currentColor"/>',
+
+  // A football — the shape the FIRA mark is built on.
+  sports:
+    '<circle cx="24" cy="24" r="18"/><path d="M24 15.5l7.6 5.5-2.9 9h-9.4l-2.9-9z" fill="currentColor"/><path d="M24 15.5V6.5M31.6 21l8.3-3M28.7 30l5 7.3M19.3 30l-5 7.3M16.4 21l-8.3-3"/>',
+
+  // A friendly robot face.
+  youth:
+    '<rect x="9" y="14" width="30" height="24" rx="6"/><circle cx="18" cy="25" r="2.5" fill="currentColor"/><circle cx="30" cy="25" r="2.5" fill="currentColor"/><path d="M19 31.5q5 3 10 0M24 14V9M9 22H6v8h3M39 22h3v8h-3"/><circle cx="24" cy="6.5" r="2.5"/>',
+
+  /* ---- FIRA Challenge -------------------------------------------------- */
+
+  // A car with its sensors sweeping ahead.
+  "autonomous-cars":
+    '<path d="M9 33H5v-7l5-9h17l7 9h7a2 2 0 0 1 2 2v5h-4M17 33h14"/><circle cx="13" cy="33" r="4"/><circle cx="35" cy="33" r="4"/><path d="M12 25h21"/><path d="M19.5 11a6 6 0 0 1 8 0M16.5 7.5a10.5 10.5 0 0 1 14 0"/>',
+
+  // The same car, on a screen.
+  "autonomous-cars-simulation-u19-pro":
+    '<rect x="5" y="7" width="38" height="26" rx="3"/><path d="M24 33v7M17 41h14"/><path d="M14 27h-2.5v-3.5l3-5h10l4 5h4.5v3.5h-2M19 27h7"/><circle cx="16.5" cy="27" r="2.3"/><circle cx="28.5" cy="27" r="2.3"/>',
+
+  // A light bulb with a rising line inside.
+  "innovation-and-business":
+    '<path d="M24 5a12 12 0 0 0-7.5 21.4c1.6 1.3 2.5 3 2.5 5.1h10c0-2.1.9-3.8 2.5-5.1A12 12 0 0 0 24 5z"/><path d="M19 37h10M21 42h6M18.5 21l3.5-3.5 3 3 4.5-5"/>',
+  "innovation-and-business-u19":
+    '<path d="M22 5a12 12 0 0 0-7.5 21.4c1.6 1.3 2.5 3 2.5 5.1h10c0-2.1.9-3.8 2.5-5.1A12 12 0 0 0 22 5z"/><path d="M17 37h10M19 42h6M16.5 21l3.5-3.5 3 3 4.5-5"/>' +
+    STAR,
+
+  /* ---- FIRA Air -------------------------------------------------------- */
+
+  // A drone at speed.
+  "autonomous-race":
+    drone(29, 14) + '<path d="M3 20h9M5 25h8M8 30h6"/><path d="M8 42h36" stroke-dasharray="4 4"/>',
+  "autonomous-race-u19":
+    drone(27, 14) + '<path d="M3 20h9M5 25h8M8 30h6"/>' + STAR,
+
+  // A drone inside a building.
+  "emergency-service-indoor":
+    '<path d="M5 22 24 7l19 15v20H5z"/>' + drone(24, 26, 7),
+
+  // A drone carrying a first-aid box over hills.
+  "emergency-service-outdoor":
+    drone(24, 6) +
+    '<path d="M24 14v5"/><rect x="18.5" y="19" width="11" height="9" rx="1.5"/><path d="M24 21v5M21.5 23.5h5"/><path d="M3 43l10-10 6 5 7-8 19 13"/>',
+
+  /* ---- FIRA Sports ----------------------------------------------------- */
+
+  // A humanoid robot kicking a ball.
+  hurocup:
+    '<rect x="17" y="3" width="10" height="8" rx="2"/><rect x="16" y="13" width="12" height="12" rx="2"/><path d="M16 15l-6 7M28 15l6-5M19 25l-3 9-4 7M25 25l6 7 6-1"/><circle cx="41" cy="39" r="4"/>',
+
+  // Small cube robots and the ball.
+  androsot:
+    '<rect x="5" y="21" width="15" height="15" rx="2"/><path d="M5 30h15M9 36v3M16 36v3"/><rect x="27" y="7" width="10" height="10" rx="2"/><path d="M27 13h10"/><circle cx="35" cy="32" r="5"/><path d="M3 43h42"/>',
+
+  // A wheeled robot lining up a shot.
+  robosot:
+    '<rect x="7" y="12" width="18" height="21" rx="3"/><path d="M16 12V9"/><circle cx="16" cy="6.5" r="2.5"/><path d="M11 20h10M25 29h4"/><circle cx="12" cy="37" r="4"/><circle cx="21" cy="37" r="4"/><circle cx="37" cy="36" r="5"/>',
+
+  /* ---- FIRA Youth ------------------------------------------------------ */
+
+  // A robot climbing a rock face.
+  "cliff-hanger":
+    '<path d="M5 44V4h12l-3 10 5 6-3 9 5 15"/><rect x="25" y="17" width="11" height="10" rx="2"/><path d="M25 19l-4-5M25 25l-3 4M36 27l2 5M30 17v-4"/><circle cx="30" cy="11" r="2"/>',
+
+  // A rover with a camera mast on rough ground.
+  "drc-explorer":
+    '<rect x="7" y="21" width="27" height="9" rx="2"/><path d="M28 21v-8"/><rect x="24" y="7" width="9" height="6" rx="1.5"/><circle cx="11.5" cy="34" r="4"/><circle cx="20.5" cy="34" r="4"/><circle cx="29.5" cy="34" r="4"/><path d="M2 43c6-3 10-3 16 0s10 3 16 0 8-3 12 0"/>',
+
+  // A small humanoid, arms up.
+  "hurocup-junior":
+    '<rect x="15" y="8" width="10" height="8" rx="2"/><rect x="14" y="18" width="12" height="11" rx="2"/><path d="M14 20l-6-8M26 20l6-8M17 29v10M23 29v10M14 39h4M22 39h4"/>' +
+    STAR,
+
+  // A robot arm about to pick up a box.
+  "mission-impossible":
+    '<path d="M4 43h16"/><rect x="8" y="36" width="8" height="7" rx="1.5"/><path d="M12 36V23l13-10 9 6"/><circle cx="12" cy="23" r="2.5" fill="currentColor"/><circle cx="25" cy="13" r="2.5" fill="currentColor"/><path d="M34 19l-3 5M34 19l5 3"/><rect x="30" y="30" width="13" height="13" rx="1.5"/>',
+
+  // A robot pushing a ball towards a goal.
+  "sports-robot":
+    '<path d="M30 15h14v26M34 15v26M39 15v26M30 41h14"/><rect x="4" y="22" width="14" height="12" rx="2"/><path d="M11 22v-4"/><circle cx="11" cy="16" r="2"/><circle cx="8" cy="37" r="3"/><circle cx="15" cy="37" r="3"/><circle cx="24" cy="36" r="3.5"/>',
+};
+
+/** Leagues that are a variant of another drawing. */
+const ALIASES: Record<string, string> = {
+  "autonomous-cars-simulation-pro": "autonomous-cars-simulation-u19-pro",
+  "autonomous-cars-simulation-youth": "autonomous-cars-simulation-u19-pro",
+  "innovation-and-business-youth": "innovation-and-business-u19",
+};
+
+const base = name.replace(/-(u19|u14|youth|pro|junior)$/, "");
+const key = [name, ALIASES[name], base, category].find((k) => k && DRAWINGS[k]);
+const drawing = key ? DRAWINGS[key] : undefined;
+---
+
+{
+  drawing && (
+    <svg
+      class:list={["pictogram", className]}
+      viewBox="0 0 48 48"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      set:html={drawing}
+    />
+  )
+}
+
+<style>
+  .pictogram {
+    flex: none;
+    display: block;
+  }
+</style>

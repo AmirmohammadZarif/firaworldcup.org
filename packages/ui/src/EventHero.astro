@@ -183,7 +183,7 @@ const place = formatPlace([city, country], locale);
 
   .title {
     font-size: clamp(2.6rem, 1.4rem + 5vw, 5.6rem);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0.92;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -216,11 +216,11 @@ const place = formatPlace([city, country], locale);
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     padding: 0.8em 1.5em;
     border-radius: var(--radius-pill);
-    transition: background-color 0.15s ease;
+    transition: background-color var(--duration-feedback) var(--ease);
   }
 
   .primary {

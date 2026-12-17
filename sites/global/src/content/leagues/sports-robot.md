@@ -5,7 +5,8 @@ summary: "Wheeled robots follow a line between stations for weightlifting, arche
 cover: /uploads/2021-09-sports.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit
 source:
   origin: wordpress
   id: 4405
@@ -18,5 +19,3 @@ source:
 The main purpose of wheeled sports robot league is to develop academic contest in an attractive environment for students in which robots have to do various sports items like weightlifting, track, and field, kicking the ball, archery and pushing obstacles. Robots will reach the specific items by following a black line through the competition. there are different colors on the field showing the exact item.
 
 ![](https://firaworldcup.org/upload/images/photo_2018-04-22_17-03-17.jpg)![](https://firaworldcup.org/upload/images/photo_2018-04-22_17-03-13.jpg)
-
-## Rules

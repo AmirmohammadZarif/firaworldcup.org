@@ -6,10 +6,11 @@ import { marked } from "marked";
 import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
+import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 
-import { getLeagues, getNewsForLeague } from "../../../content.ts";
+import { getLeagueCommittee, getLeagues, getNewsForLeague } from "../../../content.ts";
 import { strings } from "../../../i18n.ts";
 
 export const getStaticPaths = (async () => {
@@ -19,7 +20,12 @@ export const getStaticPaths = (async () => {
       const category = await getEntry(entry.data.category);
       return {
         params: { category: entry.data.category.id, league: entry.id },
-        props: { entry, category, news: await getNewsForLeague(entry.id) },
+        props: {
+          entry,
+          category,
+          news: await getNewsForLeague(entry.id),
+          committee: await getLeagueCommittee(entry.id),
+        },
       };
     }),
   );
@@ -27,7 +33,7 @@ export const getStaticPaths = (async () => {
 
 const t = strings(site.locale);
 
-const { entry, category, news } = Astro.props;
+const { entry, category, news, committee } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, cover, coverAlt, rules } = entry.data;
 
@@ -56,9 +62,14 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     </nav>
 
     <header class="head">
-      <p class="label">League</p>
-      <h1>{title}</h1>
-      {summary && <p class="lede">{summary}</p>}
+      <span class="badge">
+        <Pictogram name={entry.id} category={categoryId} size="4.5rem" />
+      </span>
+      <div>
+        <p class="label">League</p>
+        <h1>{title}</h1>
+        {summary && <p class="lede">{summary}</p>}
+      </div>
     </header>
 
     {cover && <img class="cover" src={cover} alt={coverAlt ?? ""} width="1200" height="520" />}
@@ -93,6 +104,25 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
         {
           effective.type === "none" && (
             <p class="empty">{t.rulesNotPublished}</p>
+          )
+        }
+
+        {
+          committee.length > 0 && (
+            <>
+              <h2 class="committee-head">{t.committee}</h2>
+              <ul class="committee">
+                {committee.map((person) => (
+                  <li>
+                    <span class="person">{person.data.name}</span>
+                    <span class="seat">
+                      {person.data.role}
+                      {person.data.country && <> · {person.data.country}</>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
           )
         }
       </section>
@@ -142,13 +172,74 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     text-decoration: none;
   }
 
+  .committee-head {
+    margin-top: var(--space-l);
+  }
+
+  .committee {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .committee li {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .committee .person {
+    font-weight: 600;
+  }
+
+  .committee .seat {
+    font-size: 0.864rem;
+    color: var(--ink-muted);
+  }
+
   .crumb a:hover {
     color: var(--brand-accent);
   }
 
   .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
     padding-bottom: var(--space-m);
     border-bottom: 1px solid var(--line);
+  }
+
+  /* The league's pictogram in a disc of its category's hue. */
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--hue) 14%, var(--surface));
+    color: var(--hue);
+  }
+
+  @media (max-width: 40rem) {
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-s);
+    }
+
+    .badge {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+
+    .badge :global(svg) {
+      width: 3rem;
+      height: 3rem;
+    }
   }
 
   .head :global(.label) {

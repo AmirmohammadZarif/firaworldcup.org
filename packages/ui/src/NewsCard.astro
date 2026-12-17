@@ -20,6 +20,11 @@ interface Props {
   categories?: string[];
   locale?: string;
   lead?: boolean;
+  /**
+   * The title's heading level. 3 under a section heading, as on the front
+   * page; 2 where the cards sit straight under the page's <h1>.
+   */
+  level?: 2 | 3;
 }
 
 const {
@@ -32,7 +37,10 @@ const {
   categories = [],
   locale = "en",
   lead = false,
+  level = 3,
 } = Astro.props;
+
+const Heading = `h${level}` as "h2" | "h3";
 ---
 
 <article class:list={["card", { lead }]}>
@@ -57,9 +65,9 @@ const {
       )
     }
 
-    <h3 class="title">
+    <Heading class="title">
       <a href={href}>{title}</a>
-    </h3>
+    </Heading>
 
     {summary && <p class="summary">{summary}</p>}
 
@@ -76,7 +84,7 @@ const {
     background: var(--surface-sunken);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: box-shadow 0.15s ease;
+    transition: box-shadow var(--duration-feedback) var(--ease);
   }
 
   .card:hover {
@@ -94,11 +102,6 @@ const {
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: scale 0.3s ease;
-  }
-
-  .card:hover .thumb img {
-    scale: 1.03;
   }
 
   .placeholder {
@@ -106,7 +109,7 @@ const {
     place-items: center;
     height: 100%;
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 600;
     font-size: var(--step-3);
     color: var(--line-strong);
   }
@@ -136,7 +139,7 @@ const {
     font-family: var(--font-body);
     font-size: var(--step-1);
     line-height: var(--leading-snug);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0;
   }
 
@@ -197,7 +200,7 @@ const {
     .lead .title {
       font-family: var(--font-display);
       font-size: var(--step-3);
-      font-weight: 800;
+      font-weight: 600;
       line-height: 1;
     }
 

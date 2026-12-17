@@ -20,5 +20,3 @@ Nowadays, many robotics researchers and inventors are developing a project with 
 Business model and commercialization potential of the ideas are the base objectives of this league. All entering teams should have a think of a business model for their projects. They are encouraged to have a plan for selling the production of their projects in a professional environment with professional visitors. This rule is assumed for both Professional and Youth participants. Through this project, students can learn to look into problems around us and find the solution with their robotics skills both hardware and software and apply to see what will happen if they really try to sell it in the real market. This will provide students how startup companies start their work.
 
 ![](https://firaworldcup.org/upload/images/BUSINESS-188-width-600px.jpg)
-
-## Rules

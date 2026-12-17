@@ -5,7 +5,8 @@ summary: "Drones localise, explore and navigate a cluttered indoor space without
 cover: /uploads/2021-09-emergencyservice.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1gacUn0bwbEUpGLTWW0aSvrTOMHL1vZxMERJuWrwBnOw/edit?usp=sharing
 source:
   origin: wordpress
   id: 4363
@@ -22,5 +23,3 @@ Nowadays, drones are used for carrying packages in well-defined conditions and r
 Another practical application of drones is regular inspection of equipment which is installed in inaccessible locations and is hard to reach. Currently, a professionally trained operator is needed to control the drone to take pictures of the equipment from different angles. The same procedure can be done automatically which will result in simultaneous usage of several drones, higher speed, and more accuracy.
 
 ![](https://firaworldcup.org/upload/images/drone-powerlines.jpg)![](https://firaworldcup.org/upload/images/ambulancedrone.png)
-
-## Rules

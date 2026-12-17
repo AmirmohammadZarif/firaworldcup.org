@@ -58,6 +58,12 @@
    */
   --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
   --font-body: "Barlow", system-ui, sans-serif;
+
+  /* One easing curve for every transition, and two durations: feedback
+     (hover, press) and entrances (menus, panels). */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-feedback: 150ms;
+  --duration-enter: 200ms;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
 
   --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
@@ -197,14 +203,23 @@ h4 {
   line-height: var(--leading-tight);
   text-wrap: balance;
   margin: 0;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  /* No tracking: tightening suits big display type only, and these
+     headings run from page titles down to small card titles. */
+  letter-spacing: 0;
 }
 
 p,
 ul,
 ol {
   margin: 0;
+}
+
+/* Avoid one-word last lines in running text; headings balance instead. */
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 img,

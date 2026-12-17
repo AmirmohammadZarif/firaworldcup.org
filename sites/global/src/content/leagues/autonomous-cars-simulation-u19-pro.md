@@ -5,7 +5,8 @@ summary: "The Autonomous Cars race, run in simulation, with an under-19 and a pr
 cover: /uploads/2023-11-maxresdefault.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1A3JSKAcG6D0XKvf3yOCApZ8LegOrYmK5SdV3zCk4-c4/
 source:
   origin: wordpress
   id: 5991
@@ -33,8 +34,6 @@ The Car will start from the starting line and must pass the checkpoints to the e
 ## **Simulation**
 
 The competition uses a simulation software called “AVIS Engine” which relies on ROS and Gazebo, the teams do not get involved with the simulation problems. Rather the only challenge is to implement an algorithm for the simulated car to drive on the road.
-
-## Rules
 
 ## Media
 

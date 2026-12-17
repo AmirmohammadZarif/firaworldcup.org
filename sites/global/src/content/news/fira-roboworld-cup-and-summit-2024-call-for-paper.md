@@ -43,7 +43,7 @@ Notification to qualified teams
 
 Deadline for early-bird registration
 
-**15****th** **July, 2024**
+**15 July 2024**
 
 Deadline for regular registration
 

@@ -172,6 +172,11 @@ export const personBase = {
    * group and colour them the way the rest of the site treats categories.
    */
   category: z.enum(CATEGORY_IDS).optional(),
+  /**
+   * For a league committee member, the id of the league they serve. Their
+   * league's page lists them, and the organisation page groups them by it.
+   */
+  league: z.string().optional(),
   /** Committees are ranked, not alphabetical: a president is not a "P". */
   order: z.number().default(99),
   email: z.string().optional(),

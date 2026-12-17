@@ -5,7 +5,10 @@ summary: "Fully autonomous mid-sized robots take on household and service tasks.
 cover: /uploads/2021-09-robosot.png
 draft: false
 rules:
-  type: none
+  type: markdown
+  content: |
+    - [RoboSot Soccer Rules](https://docs.google.com/document/d/1K3ZtzZA3sMLHQz50W0yKfIUq0D1MwOkN468MOMfCsmc/edit?usp=sharing)
+    - [RoboSot Race Rules](https://docs.google.com/document/d/1nd0QkQGWXruSPA14zCFLzNYrIMUnVEE2ehaXmaLsIzQ/edit?usp=sharing)
 source:
   origin: wordpress
   id: 4461
@@ -20,8 +23,6 @@ Research on mobile robot platforms is receiving an increasing share of attention
 Compared to the smaller sized leagues, these robots are fully autonomous and this brings many challenges in the areas of hardware design, communication, co-operation, intelligence, and sense. While in comparison to the humanoid leagues, they have the flexibility to employ non-human like sensing and motion systems. This creates a much faster platform and this alone brings challenges in sensing, locating, and planning to the fore. It is our goal that the RoboSot competition will be a dynamic competition that continually shifts its goalposts from year to year to meet the problems and challenges that arise in this field. We also hope that competing teams will also find the challenges along this path both interesting and rewarding.
 
 ![](https://firaworldcup.org/upload/images/IMG_9880.JPG)![](https://firaworldcup.org/upload/images/DSC_1832.JPG)
-
-## Rules
 
 #### **RoboSot Soccer Competition**
 

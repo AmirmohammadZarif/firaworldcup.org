@@ -5,7 +5,10 @@ summary: "Humanoid robots play attack-and-defence tasks: dribbling, obstacle avo
 cover: /uploads/2021-09-Untitled807.jpg
 draft: false
 rules:
-  type: none
+  type: markdown
+  content: |
+    - [AndroSot General Laws of the Game](https://docs.google.com/document/d/13ncQB2eGt9uinUs3W-UVI1hNzIcJwgni4StBYZFECBU/edit?usp=sharing)
+    - [AndroSot General Challenge Laws of the Game](https://docs.google.com/document/d/1N348Dfz8KOexccQiU9W0sJzBA0cAQVvnVhuaTuiK5Cs/edit?usp=sharing)
 source:
   origin: wordpress
   id: 4486
@@ -21,5 +24,3 @@ The official version of the rules of the game for AndroSot Challenge is based on
 -   Robot Dimensions: up to 50cm
 -   Pitch: 4m x 6m
 -   Robot Control Specifications: Remote Control
-
-## Rules

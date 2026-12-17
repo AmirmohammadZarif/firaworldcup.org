@@ -121,6 +121,142 @@
       "href": "/events"
     },
     {
+      "label": "Research",
+      "href": "/news/fira-world-summit-2023",
+      "children": [
+        {
+          "label": "World Summit 2023",
+          "href": "/news/call-for-paper-3",
+          "children": [
+            {
+              "label": "Call for papers",
+              "href": "/news/call-for-paper-3"
+            },
+            {
+              "label": "Submission",
+              "href": "/news/submission-3"
+            },
+            {
+              "label": "Important dates",
+              "href": "/news/important-dates-2"
+            },
+            {
+              "label": "Program chairs",
+              "href": "/news/program-chairs-3"
+            }
+          ]
+        },
+        {
+          "label": "World Summit 2022",
+          "href": "/news/call-for-paper-2",
+          "children": [
+            {
+              "label": "Call for papers",
+              "href": "/news/call-for-paper-2"
+            },
+            {
+              "label": "Submission",
+              "href": "/news/submission-2"
+            },
+            {
+              "label": "Important dates",
+              "href": "/news/important-date"
+            },
+            {
+              "label": "Program chairs",
+              "href": "/news/program-chairs-2"
+            }
+          ]
+        },
+        {
+          "label": "World Summit 2021",
+          "href": "/news/call-for-paper",
+          "children": [
+            {
+              "label": "Call for papers",
+              "href": "/news/call-for-paper"
+            },
+            {
+              "label": "Submission",
+              "href": "/news/submission"
+            },
+            {
+              "label": "Important dates",
+              "href": "/news/important-dates"
+            },
+            {
+              "label": "Program chairs",
+              "href": "/news/program-chairs"
+            }
+          ]
+        },
+        {
+          "label": "Awards and publications",
+          "href": "/special-issues",
+          "children": [
+            {
+              "label": "Best Student Paper Award",
+              "href": "/news/fira-summit-student-best-paper-award"
+            },
+            {
+              "label": "Dr. Chi-Tai Cheng Memorial Scholarship",
+              "href": "/news/dr-chi-tai-cheng-memorial-scholarship"
+            },
+            {
+              "label": "Special issues",
+              "href": "/special-issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Education",
+      "href": "/fira-education",
+      "children": [
+        {
+          "label": "FIRA Frontier",
+          "href": "/fira-frontier",
+          "children": [
+            {
+              "label": "About Frontier",
+              "href": "/fira-frontier"
+            },
+            {
+              "label": "Frontier Camp 2024 registration",
+              "href": "/fira-frontier-camp-2024-registration"
+            }
+          ]
+        },
+        {
+          "label": "Past Frontier Camps",
+          "href": "/news/fira-frontier-camp-ffc-2023",
+          "children": [
+            {
+              "label": "Frontier Camp 2023",
+              "href": "/news/fira-frontier-camp-ffc-2023"
+            },
+            {
+              "label": "Frontier Camp 2019",
+              "href": "/news/fira-frontier-camp-ffc-2019"
+            },
+            {
+              "label": "Frontier Camp 2018",
+              "href": "/news/fira-frontier-camp-ffc-2018"
+            },
+            {
+              "label": "Frontier Camp 2017",
+              "href": "/news/fira-frontier-camp-2017"
+            }
+          ]
+        },
+        {
+          "label": "FIRA Education",
+          "href": "/fira-education"
+        }
+      ]
+    },
+    {
       "label": "About",
       "href": "/about",
       "children": [
@@ -143,6 +279,26 @@
         {
           "label": "Objectives",
           "href": "/objectives"
+        },
+        {
+          "label": "Photos",
+          "href": "/photos"
+        },
+        {
+          "label": "Event proposals",
+          "href": "/event-proposals"
+        },
+        {
+          "label": "Code of conduct",
+          "href": "/code-of-conduct"
+        },
+        {
+          "label": "Join FIRA",
+          "href": "/join-fira"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact-information"
         }
       ]
     }
@@ -187,6 +343,23 @@
       ]
     },
     {
+      "title": "Research",
+      "items": [
+        {
+          "label": "World Summit 2023",
+          "href": "/news/fira-world-summit-2023"
+        },
+        {
+          "label": "Special issues",
+          "href": "/special-issues"
+        },
+        {
+          "label": "FIRA Education",
+          "href": "/fira-education"
+        }
+      ]
+    },
+    {
       "title": "Federation",
       "items": [
         {
@@ -200,6 +373,10 @@
         {
           "label": "Mission",
           "href": "/mission"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact-information"
         }
       ]
     }

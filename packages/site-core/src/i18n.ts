@@ -65,6 +65,7 @@ export type UIStrings = {
   federation: string;
   /** Display names for the committee bodies, keyed by the group id. */
   groups: Record<string, string>;
+  committee: string;
   allEvents: string;
   register: string;
   status: string;
@@ -139,7 +140,9 @@ const en: UIStrings = {
     headquarters: "Headquarters",
     "general-chairs": "General chairs",
     advisory: "Advisory committee",
+    "league-committees": "League committees",
   },
+  committee: "Committee",
   allEvents: "All events",
   register: "Register",
   status: "Status",
@@ -212,7 +215,9 @@ const fa: UIStrings = {
     headquarters: "هیئت‌رئیسه",
     "general-chairs": "رؤسای لیگ‌ها",
     advisory: "شورای مشورتی",
+    "league-committees": "کمیته‌های لیگ‌ها",
   },
+  committee: "کمیته",
   allEvents: "همه رویدادها",
   register: "ثبت‌نام",
   status: "وضعیت",

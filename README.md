@@ -161,6 +161,14 @@ evaluates ahead of static assets; GitHub Pages ignores that file and would
 leave them as meta-refresh pages that carry no search ranking. The intake
 Workers already run on Cloudflare, so it is also one account rather than two.
 
+firaworldcup.org itself is currently served by **Vercel**, building from the
+repository root. Vercel ignores `_redirects`, so the same map is also written
+to [`vercel.json`](vercel.json), which Vercel reads before it builds — that
+file is committed, not generated during the build. After changing
+`sites/global/src/redirects.mjs` (or renaming a migrated entry), run
+`npm run redirects -w @fira/site-global` and commit the result; the global
+build fails until you do.
+
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) does not deploy. It runs
 the tests, builds both sites, and fails if any redirect points at a page that
 no longer exists.
