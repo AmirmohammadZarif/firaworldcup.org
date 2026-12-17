@@ -3,13 +3,8 @@ import Flag from "./Flag.astro";
 import { formatDateRange, formatPlace, isoDate } from "./dates.ts";
 
 /**
- * The upcoming cup, as a full-bleed billboard.
- *
- * A federation's front page answers one question first — when and where is the
- * next cup — so the host city fills the frame, the poster sits in it as the
- * artefact people recognise, and the fixture is set beside them. The eyebrow
- * is knocked out of the image rather than printed over it, which is what stops
- * a word that large from flattening the photograph behind it.
+ * The featured event as a full-bleed banner: host-city photo behind, title and
+ * fixture bottom-start, poster beside them on wide screens.
  */
 interface Props {
   title: string;
@@ -22,8 +17,12 @@ interface Props {
   posterAlt?: string;
   /** Photograph of the host city, behind everything. */
   image?: string;
+  /** Short status line above the title, e.g. "Next World Cup". */
   eyebrow?: string;
+  /** The event's own page on this site. */
+  href?: string;
   ctaLabel?: string;
+  detailsLabel?: string;
   locale?: string;
   flagBase?: string;
 }
@@ -39,78 +38,67 @@ const {
   posterAlt,
   image,
   eyebrow = "Upcoming event",
+  href,
   ctaLabel = "Event website",
+  detailsLabel = "Event details",
   locale = "en",
   flagBase,
 } = Astro.props;
 
 const dateLine = formatDateRange(startDate, endDate, locale);
 const place = formatPlace([city, country], locale);
-
-/*
- * The letterforms are filled with the poster, and only the poster.
- *
- * Filling them with the backdrop instead would line the image up with itself
- * and the word would vanish into the photograph — the one thing a heading
- * that size must not do. With no poster to knock out, it stays solid.
- */
-const fill = poster;
 ---
 
 <section class:list={["hero", { "has-image": Boolean(image) }]}>
-  {
-    image && (
-      <img class="backdrop" src={image} alt="" aria-hidden="true" fetchpriority="high" />
-    )
-  }
+  {image && <img class="backdrop" src={image} alt="" fetchpriority="high" />}
 
   <div class="wrap inner">
-    <p
-      class:list={["eyebrow", { knockout: Boolean(fill) }]}
-      style={fill ? `--fill: url("${fill}")` : undefined}
-    >
-      {eyebrow}
-    </p>
-
-    <div class:list={["grid", { "with-poster": Boolean(poster) }]}>
-      {
-        poster && (
-          <div class="poster">
-            <img
-              src={poster}
-              alt={posterAlt ?? `${title} poster`}
-              width="520"
-              height="700"
-              fetchpriority="high"
-            />
-          </div>
-        )
-      }
-
-      <div class="fixture">
-        <time class="dates" datetime={isoDate(startDate)}>{dateLine}</time>
-        <h1 class="title">{title}</h1>
+    <div class="fixture">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="title">{title}</h1>
+      <p class="meta">
+        <time datetime={isoDate(startDate)}>{dateLine}</time>
         {
           place && (
-            <p class="place">
+            <span class="place">
               <Flag country={country} base={flagBase} size={18} />
               {place}
-            </p>
+            </span>
           )
         }
-      </div>
+      </p>
 
       {
-        website && (
+        (website || href) && (
           <div class="actions">
-            <a class="cta" href={website} rel="noopener" target="_blank">
-              {ctaLabel}
-              <span class="chev" aria-hidden="true" />
-            </a>
+            {website && (
+              <a class="btn primary" href={website} rel="noopener" target="_blank">
+                {ctaLabel}
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
+            {href && (
+              <a class="btn ghost" href={href}>
+                {detailsLabel}
+              </a>
+            )}
           </div>
         )
       }
     </div>
+
+    {
+      poster && (
+        <img
+          class="poster"
+          src={poster}
+          alt={posterAlt ?? `${title} poster`}
+          width="520"
+          height="700"
+          fetchpriority="high"
+        />
+      )
+    }
   </div>
 </section>
 
@@ -118,10 +106,16 @@ const fill = poster;
   .hero {
     position: relative;
     isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(78vh, 46rem);
     background: var(--brand-surface);
     color: var(--brand-on-surface);
-    padding-block: var(--space-xl) var(--space-2xl);
     overflow: hidden;
+  }
+
+  .has-image {
+    color: #fff;
   }
 
   .backdrop {
@@ -133,202 +127,141 @@ const fill = poster;
     object-fit: cover;
   }
 
-  /*
-   * Two layers: a flat scrim for a predictable contrast floor, and a wash of
-   * the brand colour so a host city's photograph still reads as this site's
-   * page. Without the scrim the white type would depend on how bright that
-   * particular photograph happens to be.
-   */
+  /* Darkest where the text sits (bottom, reading start), so white type holds
+     contrast whatever the photograph is. */
   .has-image::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--brand-surface) 55%, transparent),
-        color-mix(in srgb, var(--brand-surface) 82%, transparent)
-      ),
-      rgb(0 0 0 / 0.35);
+      linear-gradient(to top, rgb(0 8 40 / 0.92) 0%, rgb(0 8 40 / 0.55) 45%, rgb(0 8 40 / 0.15) 100%),
+      linear-gradient(to right, rgb(0 8 40 / 0.5), transparent 70%);
   }
 
-  .has-image {
-    color: #fff;
+  :global([dir="rtl"]) .has-image::after {
+    background:
+      linear-gradient(to top, rgb(0 8 40 / 0.92) 0%, rgb(0 8 40 / 0.55) 45%, rgb(0 8 40 / 0.15) 100%),
+      linear-gradient(to left, rgb(0 8 40 / 0.5), transparent 70%);
   }
 
   .inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
-  }
-
-  /* ---- Knockout eyebrow -------------------------------------------------- */
-
-  .eyebrow {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(2.5rem, 9vw, 7rem);
-    line-height: 0.92;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    margin: 0;
-  }
-
-  /*
-   * Guarded twice over. `background-clip: text` makes the glyphs transparent,
-   * so a browser that ignores it would paint nothing at all — the @supports
-   * rule means the plain-coloured heading stays put unless the clip is
-   * actually going to work.
-   */
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .eyebrow.knockout {
-      /*
-       * A wash of white over the poster, inside the letterforms only. Posters
-       * have large dark areas — the Canada one is dark red across its top —
-       * and those areas were landing on an equally dark photograph, leaving
-       * whole words unreadable. Lifting the floor keeps the artwork
-       * recognisable while guaranteeing the type separates from the backdrop.
-       */
-      background-image: linear-gradient(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.42)),
-        var(--fill);
-      background-size: cover;
-      background-position: center;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      /*
-       * An explicit colour, not currentColor: currentColor is `transparent`
-       * here — that is the whole mechanism of the knockout — so a stroke
-       * mixed from it resolves to transparent and this safeguard silently
-       * does nothing.
-       */
-      -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
-    }
-  }
-
-  /* An animated fill would be motion nobody asked for. */
-  @media (prefers-contrast: more) {
-    .eyebrow.knockout {
-      background-image: none;
-      color: inherit;
-      -webkit-text-stroke: 0;
-    }
-  }
-
-  /* ---- Fixture ----------------------------------------------------------- */
-
-  /*
-   * Two columns without a poster, three with. Declaring the poster column
-   * unconditionally left an empty 15rem gutter on every event that has no
-   * poster yet, and the title broke to one word per line beside it.
-   */
-  .grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-l) var(--space-xl);
-    align-items: center;
-  }
-
-  .grid.with-poster {
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
-  }
-
-  .poster img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-pop);
+    align-items: end;
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-xl);
   }
 
   .fixture {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
-    min-width: 0;
+    align-items: flex-start;
+    gap: var(--space-s);
+    max-width: 46rem;
   }
 
-  .dates {
-    font-size: var(--step-1);
-    opacity: 0.92;
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.3em 0.85em;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(6px);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--site-accent-dark, #7ea2ff);
   }
 
   .title {
-    font-size: clamp(2rem, 5vw, 4.5rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
-    margin-block: var(--space-2xs);
+    font-size: clamp(2.4rem, 1.4rem + 4.2vw, 5rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-m);
+    font-size: var(--step-1);
+    font-weight: 500;
   }
 
   .place {
-    display: flex;
-    align-items: center;
-    gap: 0.45em;
-    font-size: var(--step-1);
-    opacity: 0.82;
-  }
-
-  .cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.6em;
-    background: #fff;
-    color: #111;
+    gap: 0.45em;
+    opacity: 0.85;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
     font-weight: 700;
-    font-size: var(--step-0);
     text-decoration: none;
-    padding: 0.95em 1.8em;
-    border-radius: 999px;
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
+    padding: 0.8em 1.5em;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.15s ease;
   }
 
-  .cta:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-pop);
+  .primary {
+    background: #fff;
+    color: #0b1020;
   }
 
-  /*
-   * Points onward — right in English, left in Persian. Drawn as a right-
-   * pointing chevron from physical borders and mirrored as a whole, which is
-   * one transform to reason about rather than two rotations to keep in sync.
-   */
-  .chev {
-    width: 0.4em;
-    height: 0.4em;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: rotate(45deg);
+  .primary:hover {
+    background: #dfe6f5;
   }
 
-  :global([dir="rtl"]) .cta .chev {
+  .ghost {
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7);
+  }
+
+  .ghost:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  :global([dir="rtl"]) .arrow {
     scale: -1 1;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cta {
-      transition: none;
-    }
-
-    .cta:hover {
-      transform: none;
-    }
+  .poster {
+    width: 13rem;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
   }
 
-  @media (max-width: 62rem) {
-    .grid,
-    .grid.with-poster {
+  @media (max-width: 52rem) {
+    .hero {
+      min-height: 32rem;
+    }
+
+    .inner {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .grid.with-poster .poster {
-      max-width: 12rem;
-    }
-
-    .actions {
-      justify-self: start;
+    .poster {
+      display: none;
     }
   }
 </style>

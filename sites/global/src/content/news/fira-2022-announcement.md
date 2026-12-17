@@ -2,7 +2,7 @@
 title: FIRA 2022 Announcement
 date: 2022-01-12T00:06:17
 draft: false
-summary: ”Dear FIRA Community, I hope that you spent a great holiday season with your friends and family. I feel now it is time to plan for FIRA 2022. The FIRA HQ has held a meeting on Dec. 23 2021 to decide on plans for
+summary: "With Omicron cases rising, FIRA HQ will run 2022 as a SimulCup again, judged across hubs worldwide."
 cover: /uploads/2022-01-Screen-Shot-2022-01-11-at-7.14.34-PM.png
 coverAlt: Picture from FIRA SimulCup 2021
 topics:

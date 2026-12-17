@@ -1,7 +1,7 @@
 ---
 title: Sports Robots
 category: youth
-summary: Introduction The main purpose of wheeled sports robot league is to develop academic contest in an attractive environment for students in which robots have to do various sports items like weightlifting, track, and field, kicking the ball, archery and pushing obstacles. Robots will reach the specific
+summary: "Wheeled robots follow a line between stations for weightlifting, archery, kicking and track events."
 cover: /uploads/2021-09-sports.jpg
 draft: false
 rules:

@@ -132,10 +132,9 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
   .crumb {
     display: flex;
     gap: var(--space-xs);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.864rem;
+    font-weight: 600;
     color: var(--ink-muted);
   }
 
@@ -148,13 +147,16 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
   }
 
   .head {
-    border-bottom: var(--stripe) solid var(--hue);
     padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head :global(.label) {
+    color: var(--hue);
   }
 
   h1 {
     font-size: var(--step-3);
-    text-transform: uppercase;
   }
 
   .lede {
@@ -167,7 +169,7 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     width: 100%;
     max-height: 22rem;
     object-fit: cover;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-lg);
     background: var(--surface-sunken);
   }
 
@@ -180,7 +182,6 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
 
   h2 {
     font-size: var(--step-2);
-    text-transform: uppercase;
     margin-bottom: var(--space-s);
   }
 
@@ -194,13 +195,12 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     display: inline-block;
     background: var(--hue);
     color: var(--surface);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.888rem;
+    font-weight: 600;
     text-decoration: none;
     padding: 0.85em 1.5em;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
   }
 
   .button:hover {

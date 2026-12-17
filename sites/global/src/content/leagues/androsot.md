@@ -1,7 +1,7 @@
 ---
 title: AndroSot
 category: sports
-summary: Introduction The official version of the rules of the game for AndroSot Challenge is based on the concepts from the HuroCup games. The primary idea came from Professor Tzuu-Hseng Steve Li in 2011. Some comments from Professor Kuo-Yang Tu, the FIRA 2011 General Co-Chair, have
+summary: "Humanoid robots play attack-and-defence tasks: dribbling, obstacle avoidance and shooting."
 cover: /uploads/2021-09-Untitled807.jpg
 draft: false
 rules:

@@ -2,7 +2,7 @@
 title: FIRA Frontier Camp (FFC) 2018
 date: 2021-09-29T04:24:35
 draft: false
-summary: "Call for participation 3rd-5th August, 2018 // AI Robotics Hub, Taichung, Taiwan Hosts: FIRA, Central Taiwan Science Park Bureau MOST Taiwan Organizers: FIRA Taiwan Chapter, ITRI (AI Robotics Hub), Robotics Society of Taiwan, National Kaohsiung University of Science Technology Co-Organizers: Taichung City Government, Feng Chia"
+summary: "Three days of robotics fundamentals at the AI Robotics Hub in Taichung, Taiwan, 3–5 August 2018."
 cover: /uploads/2021-09-ffc.jpg
 topics:
   - frontier

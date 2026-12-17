@@ -101,7 +101,7 @@ const statusColor = running
       {kindLabel && <span class="label kind">{kindLabel}</span>}
     </div>
 
-    <p class="dates label tabular">{dateLine}</p>
+    <p class="dates tabular">{dateLine}</p>
     <h3 class="title">
       {href ? <a class="title-link" href={href}>{title}</a> : title}
     </h3>
@@ -144,10 +144,17 @@ const statusColor = running
     flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-top: var(--stripe) solid var(--status-color);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     height: 100%;
     overflow: hidden;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .event:has(.title-link):hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-raise);
   }
 
   .body {
@@ -187,6 +194,7 @@ const statusColor = running
     align-items: center;
     gap: 0.4em;
     color: var(--status-color);
+    font-weight: 600;
   }
 
   .dot {
@@ -201,11 +209,17 @@ const statusColor = running
     text-align: end;
   }
 
+  .dates {
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
   .title {
+    font-family: var(--font-body);
     font-size: var(--step-1);
     line-height: var(--leading-snug);
     font-weight: 700;
-    margin-top: var(--space-2xs);
+    letter-spacing: 0;
   }
 
   .title-link {
@@ -241,10 +255,9 @@ const statusColor = running
     z-index: 1;
     margin-top: auto;
     padding-top: var(--space-s);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.864rem;
+    font-weight: 600;
     text-decoration: none;
     color: var(--brand-accent);
   }

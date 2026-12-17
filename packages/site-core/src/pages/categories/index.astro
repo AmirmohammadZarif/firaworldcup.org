@@ -68,7 +68,6 @@ const groups = await getCategoriesWithLeagues();
 
   h1 {
     font-size: var(--step-4);
-    text-transform: uppercase;
   }
 
   .lede {
@@ -87,7 +86,7 @@ const groups = await getCategoriesWithLeagues();
     grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
     gap: var(--space-l);
     padding-top: var(--space-m);
-    border-top: var(--stripe) solid var(--hue);
+    border-top: 1px solid var(--line);
   }
 
   .group-head {
@@ -98,7 +97,6 @@ const groups = await getCategoriesWithLeagues();
 
   .group h2 {
     font-size: var(--step-2);
-    text-transform: uppercase;
     color: var(--hue);
     line-height: 1;
   }
@@ -138,22 +136,16 @@ const groups = await getCategoriesWithLeagues();
     height: 100%;
     padding: var(--space-s) var(--space-m);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: 700;
-    line-height: 1.15;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: var(--stripe) solid var(--hue);
-    border-radius: var(--radius-sm);
-    transition:
-      border-left-width 0.15s ease,
-      box-shadow 0.15s ease;
+    font-weight: 600;
+    line-height: 1.3;
+    background: var(--surface-sunken);
+    border-radius: var(--radius);
+    transition: background-color 0.15s ease;
   }
 
   .leagues a:hover {
-    border-left-width: 8px;
-    box-shadow: var(--shadow-raise);
+    background: color-mix(in srgb, var(--hue) 14%, var(--surface));
+    color: var(--hue);
   }
 
   @media (max-width: 52rem) {

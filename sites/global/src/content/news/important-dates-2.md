@@ -1,6 +1,7 @@
 ---
-title: Important Dates
+title: "FIRA World Summit 2023: Important dates"
 date: 2023-03-25T16:54:31
+summary: "Short papers due 5 June, authors notified 30 June, Summit in July 2023."
 draft: false
 cover: /uploads/2023-03-photo_2023-03-08_20-25-43.jpg
 source:

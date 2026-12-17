@@ -1,7 +1,7 @@
 ---
 title: HuroCup
 category: sports
-summary: Introduction   The HuroCup competition emphasizes the development of flexible, robust, and versatile robots that can perform many different tasks in different domains. HuroCup encourages research into the many areas of humanoid robotics, especially walking and balancing, complex motion planning, and human robot interaction. In addition
+summary: "A decathlon for humanoid robots. One robot competes in archery, sprint, marathon, soccer, weightlifting and more."
 cover: /uploads/2021-09-20141120135029_712106.jpg
 draft: false
 rules:

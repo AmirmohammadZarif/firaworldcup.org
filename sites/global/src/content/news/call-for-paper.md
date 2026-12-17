@@ -1,6 +1,7 @@
 ---
-title: Call for paper
+title: "FIRA World Summit 2021: Call for papers"
 date: 2021-09-23T05:37:02
+summary: "Short papers wanted for the 2021 Summit, held online with the SimulCup on 1–7 December."
 draft: false
 cover: /uploads/2021-09-firasummit-1.png
 topics:

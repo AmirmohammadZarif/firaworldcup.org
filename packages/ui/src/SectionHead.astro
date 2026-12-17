@@ -1,6 +1,8 @@
 ---
 /**
- * Section heading with an optional "view all" link on the same baseline.
+ * Section heading with an optional "See all" link on the same line.
+ * `eyebrow` is accepted for compatibility but no longer printed: every
+ * section having a tiny label over its heading added noise, not information.
  */
 interface Props {
   title: string;
@@ -9,67 +11,65 @@ interface Props {
   linkLabel?: string;
 }
 
-const { title, eyebrow, href, linkLabel = "View all" } = Astro.props;
+const { title, href, linkLabel = "See all" } = Astro.props;
 ---
 
 <div class="head">
-  <div>
-    {eyebrow && <p class="label">{eyebrow}</p>}
-    <h2 class="title">{title}</h2>
-  </div>
+  <h2 class="title">{title}</h2>
   {
     href && (
       <a class="more" href={href}>
         {linkLabel}
-        <span class="arrow" aria-hidden="true">
-          →
-        </span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
     )
   }
 </div>
 
 <style>
-  /* The arrow means "onward", so it follows the reading direction. */
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-bottom: var(--space-m);
+  }
+
+  .title {
+    font-size: var(--step-3);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .more {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--brand-accent);
+  }
+
+  .more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .arrow {
-    display: inline-block;
-    margin-inline-start: 0.3em;
+    transition: translate 0.15s ease;
+  }
+
+  .more:hover .arrow {
+    translate: 3px 0;
   }
 
   :global([dir="rtl"]) .arrow {
     scale: -1 1;
   }
 
-  .head {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-m);
-    padding-bottom: var(--space-s);
-    margin-bottom: var(--space-m);
-    border-bottom: 1px solid var(--line-strong);
-  }
-
-  .title {
-    font-size: var(--step-2);
-    text-transform: uppercase;
-    font-weight: 900;
-    letter-spacing: 0.005em;
-  }
-
-  .more {
-    flex: none;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--brand-accent);
-    padding-bottom: 0.15rem;
-  }
-
-  .more:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  :global([dir="rtl"]) .more:hover .arrow {
+    translate: -3px 0;
   }
 </style>

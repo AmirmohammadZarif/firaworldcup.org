@@ -2,7 +2,7 @@
 title: FIRA Frontier Camp (FFC) 2019
 date: 2021-09-29T04:35:06
 draft: false
-summary: Call for participation 8th – 10th August 2019, Changwon, Korea The FIRA Frontiers Camp (FFC), to be held just prior to FIRA RoboWorld Cup, provides a unique opportunity to learn the fundamentals of robotics. The focus is on basic problem solving strategies, system development, testing,
+summary: "Students learn physics, 3D modelling, printing and software design in Changwon, Korea, 8–10 August 2019."
 cover: /uploads/2021-09-FIRA_2019_Gallery_Picture_14.jpeg
 topics:
   - frontier

@@ -3,11 +3,11 @@ import CategoryChip from "./CategoryChip.astro";
 import { formatShortDate, isoDate } from "./dates.ts";
 
 /**
- * One entry in a news listing.
+ * One entry in a news listing: picture, date, title, summary, categories.
  *
- * A vertical card: the cover on top at its own proportions, then the date,
- * title and summary. The leading category's hue runs along the top edge so a
- * grid of these stays scannable by category.
+ * Every card uses the same 4:3 frame so a grid lines up. Most covers are
+ * portrait posters, so they are anchored to the top, where posters carry their
+ * title. `lead` lays the card out side by side for the top story.
  */
 interface Props {
   href: string;
@@ -18,31 +18,35 @@ interface Props {
   coverAlt?: string;
   categories?: string[];
   locale?: string;
+  lead?: boolean;
 }
 
-const { href, title, date, summary, cover, coverAlt, categories = [], locale = "en" } =
-  Astro.props;
-
-const stripe = categories.length
-  ? `var(--category-${categories[0]})`
-  : "var(--line-strong)";
-const iso = isoDate(date);
-const displayDate = formatShortDate(date, locale);
+const {
+  href,
+  title,
+  date,
+  summary,
+  cover,
+  coverAlt,
+  categories = [],
+  locale = "en",
+  lead = false,
+} = Astro.props;
 ---
 
-<article class:list={["card", { "no-cover": !cover }]} style={`--stripe-color: ${stripe}`}>
-  {
-    cover && (
-      <div class="thumb">
-        <img src={cover} alt={coverAlt ?? ""} loading="lazy" decoding="async" />
-      </div>
-    )
-  }
+<article class:list={["card", { lead }]}>
+  <div class="thumb">
+    {
+      cover ? (
+        <img src={cover} alt={coverAlt ?? ""} loading={lead ? "eager" : "lazy"} decoding="async" />
+      ) : (
+        <span class="placeholder" aria-hidden="true">FIRA</span>
+      )
+    }
+  </div>
 
   <div class="body">
-    <time class="label date" datetime={iso}>
-      {displayDate}
-    </time>
+    <time class="label" datetime={isoDate(date)}>{formatShortDate(date, locale)}</time>
 
     <h3 class="title">
       <a href={href}>{title}</a>
@@ -63,82 +67,77 @@ const displayDate = formatShortDate(date, locale);
 </article>
 
 <style>
-  /*
-   * A vertical card whose picture keeps its own proportions.
-   *
-   * Twenty-two of the twenty-nine covers are portrait, nearly all of them
-   * call-for-paper posters at a ratio around 0.71, and the previous row
-   * layout cropped every one of them into a 220×140 letterbox — a band across
-   * the middle of a poster, which is the part carrying the least information.
-   * Nothing is cropped now: the image sets its own height and the card grows
-   * to fit, so a poster reads as a poster and the six landscape photographs
-   * still read as photographs.
-   */
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-block-start: var(--stripe) solid var(--stripe-color);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    height: 100%;
-    transition:
-      border-block-start-width 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  .card:hover {
-    border-block-start-width: 8px;
-    box-shadow: var(--shadow-raise);
+    gap: var(--space-s);
   }
 
   .thumb {
-    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
     background: var(--surface-sunken);
   }
 
-  /*
-   * No aspect-ratio and no crop: `height: auto` lets each image state its own
-   * proportions, which is the whole point. Posters come out tall, photographs
-   * wide, and the card follows.
-   */
   .thumb img {
-    display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 0.3s ease;
+  }
+
+  .card:hover .thumb img {
+    scale: 1.03;
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-3);
+    color: var(--line-strong);
   }
 
   .body {
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    padding: var(--space-m);
-    flex: 1;
-  }
-
-  .date {
-    color: var(--ink-muted);
   }
 
   .title {
+    font-family: var(--font-body);
     font-size: var(--step-1);
     line-height: var(--leading-snug);
     font-weight: 700;
+    letter-spacing: 0;
   }
 
   .title a {
     text-decoration: none;
   }
 
-  .title a:hover {
-    color: var(--brand-accent);
+  /* The whole card is clickable through the title link alone. */
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover .title a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 
   .summary {
     color: var(--ink-muted);
     font-size: var(--step--1);
-    line-height: 1.55;
+    line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -147,18 +146,38 @@ const displayDate = formatShortDate(date, locale);
   }
 
   .chips {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2xs);
     margin-top: var(--space-2xs);
   }
 
-  /*
-   * Two lines of summary on a wide card, four when the column is narrow and
-   * the title has room to breathe.
-   */
-  @media (max-width: 34rem) {
-    .summary {
+  /* ---- Lead story ------------------------------------------------------- */
+
+  @media (min-width: 48rem) {
+    .lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .lead .thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-lg);
+    }
+
+    .lead .title {
+      font-family: var(--font-display);
+      font-size: var(--step-3);
+      font-weight: 800;
+      line-height: 1.02;
+    }
+
+    .lead .summary {
+      font-size: var(--step-0);
       -webkit-line-clamp: 4;
       line-clamp: 4;
     }

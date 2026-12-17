@@ -1,6 +1,7 @@
 ---
-title: Program Chairs
+title: "FIRA World Summit 2023: Program and organising committees"
 date: 2023-03-25T17:07:41
+summary: "The people running the 2023 Summit programme and organisation."
 draft: false
 cover: /uploads/2023-03-photo_2023-03-08_20-25-43.jpg
 source:

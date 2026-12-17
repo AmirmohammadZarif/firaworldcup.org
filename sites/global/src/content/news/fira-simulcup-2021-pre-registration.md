@@ -2,7 +2,7 @@
 title: FIRA SimulCup 2021 Pre-registration
 date: 2021-10-03T17:29:51
 draft: false
-summary: FIRA SimulCup 2021 The FIRA Robot World SimulCup, from 1st to 7th of December 2021. The purposes of organizing FIRA RoboWorld Cup and Summit are to
+summary: "Pre-registration is open for the 2021 SimulCup, 1–7 December."
 cover: /uploads/2021-10-firabrasil.jpg
 topics:
   - news

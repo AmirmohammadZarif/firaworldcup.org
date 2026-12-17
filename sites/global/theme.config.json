@@ -146,6 +146,63 @@
       ]
     }
   ],
+  "footerGroups": [
+    {
+      "title": "Competitions",
+      "items": [
+        {
+          "label": "FIRA Challenge",
+          "href": "/categories/challenge"
+        },
+        {
+          "label": "FIRA Air",
+          "href": "/categories/air"
+        },
+        {
+          "label": "FIRA Sports",
+          "href": "/categories/sports"
+        },
+        {
+          "label": "FIRA Youth",
+          "href": "/categories/youth"
+        }
+      ]
+    },
+    {
+      "title": "Events",
+      "items": [
+        {
+          "label": "All events",
+          "href": "/events"
+        },
+        {
+          "label": "Past events",
+          "href": "/past-events"
+        },
+        {
+          "label": "News",
+          "href": "/news"
+        }
+      ]
+    },
+    {
+      "title": "Federation",
+      "items": [
+        {
+          "label": "About FIRA",
+          "href": "/about"
+        },
+        {
+          "label": "Organization",
+          "href": "/organization"
+        },
+        {
+          "label": "Mission",
+          "href": "/mission"
+        }
+      ]
+    }
+  ],
   "social": {
     "instagram": "https://www.instagram.com/fira_robotsports/",
     "linkedin": "https://www.linkedin.com/company/fira-roboworldcup/",

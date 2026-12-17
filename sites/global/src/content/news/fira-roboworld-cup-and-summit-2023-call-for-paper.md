@@ -2,7 +2,7 @@
 title: FIRA RoboWorld Cup and Summit 2023 Call for Paper
 date: 2023-03-25T17:22:47
 draft: false
-summary: FIRA RoboWorld Cup and Summit 2023 17th – 21st July 2023, Lindenhalle, Wolfenbüttel, Germany The Federation of International RoboSports Association (FIRA) invites new and old participants to the FIRA 2023 RoboWorld Cup and Summit in Wolfenbüttel, Germany. The competition is to be held from
+summary: "Teams and researchers are invited to Lindenhalle, Wolfenbüttel, Germany, for 17–21 July 2023."
 cover: /uploads/2023-03-photo_2023-03-25_17-22-48.jpg
 topics:
   - news
