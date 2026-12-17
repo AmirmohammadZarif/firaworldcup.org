@@ -107,6 +107,51 @@ export async function getLeagueCommittee(leagueId: string) {
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 }
 
+/**
+ * The category's general chairs: the people who oversee every league in it,
+ * shown on each of those leagues' pages.
+ */
+export async function getCategoryChairs(categoryId: string) {
+  if (!HAS_PEOPLE) return [];
+  const entries = published(await getCollection("people"));
+  return entries
+    .filter((person) => person.data.group === "general-chairs" && person.data.category === categoryId)
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}
+
+/** One league at one RoboWorld Cup edition, on AVIS Events. */
+export interface AvisDivision {
+  /** "U14", "Kid Size"; empty when the league ran as a single division. */
+  division: string;
+  url: string;
+  rules?: string;
+}
+
+export interface AvisEdition {
+  year: number;
+  title: string;
+  url: string;
+  divisions: AvisDivision[];
+}
+
+/**
+ * src/data/avis-editions.json, written by the global site's sync-avis script.
+ * Optional: a site without it simply shows no editions.
+ */
+const AVIS = Object.values(
+  import.meta.glob<{ editions: (Omit<AvisEdition, "divisions"> & { leagues: Record<string, AvisDivision[]> })[] }>(
+    "/src/data/avis-editions.json",
+    { eager: true, import: "default" },
+  ),
+)[0];
+
+/** The editions a league was played at, newest first, with a link per division. */
+export function getLeagueEditions(leagueId: string): AvisEdition[] {
+  return (AVIS?.editions ?? [])
+    .filter((edition) => edition.leagues[leagueId]?.length)
+    .map(({ leagues, ...edition }) => ({ ...edition, divisions: leagues[leagueId] }));
+}
+
 export async function getPages() {
   return published(await getCollection("pages"));
 }

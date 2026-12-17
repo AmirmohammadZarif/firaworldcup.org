@@ -10,7 +10,13 @@ import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 
-import { getLeagueCommittee, getLeagues, getNewsForLeague } from "../../../content.ts";
+import {
+  getCategoryChairs,
+  getLeagueCommittee,
+  getLeagueEditions,
+  getLeagues,
+  getNewsForLeague,
+} from "../../../content.ts";
 import { strings } from "../../../i18n.ts";
 
 export const getStaticPaths = (async () => {
@@ -25,6 +31,8 @@ export const getStaticPaths = (async () => {
           category,
           news: await getNewsForLeague(entry.id),
           committee: await getLeagueCommittee(entry.id),
+          chairs: await getCategoryChairs(entry.data.category.id),
+          editions: getLeagueEditions(entry.id),
         },
       };
     }),
@@ -33,7 +41,7 @@ export const getStaticPaths = (async () => {
 
 const t = strings(site.locale);
 
-const { entry, category, news, committee } = Astro.props;
+const { entry, category, news, committee, chairs, editions } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, cover, coverAlt, rules } = entry.data;
 
@@ -51,6 +59,29 @@ const effective = own ? rules : (category?.data.rules ?? { type: "none" });
 const inherited = !own && effective.type !== "none";
 
 const rulesText = effective.type === "markdown" ? await marked.parse(effective.content) : null;
+
+/**
+ * Who runs the league, top down: the category's general chairs, then the
+ * league's own chair, co-chairs and technical committee. Empty groups drop out.
+ */
+const byRole = (pattern: RegExp) => committee.filter((person) => pattern.test(person.data.role));
+const people = [
+  { title: t.generalChairs(categoryTitle), members: chairs },
+  { title: t.leagueChair, members: byRole(/^chair$/i) },
+  { title: t.coChairs, members: byRole(/co-?chair/i) },
+  { title: t.technicalCommittee, members: byRole(/technical/i) },
+].filter((group) => group.members.length > 0);
+
+/** The newest edition this league was played at, for the call to action. */
+const latest = editions[0];
+
+/**
+ * With no rulebook of its own here, a league still usually has one on AVIS
+ * for its latest edition. Pointing to that beats "not published".
+ */
+const avisRulebook = editions
+  .map((edition) => ({ year: edition.year, url: edition.divisions.find((d) => d.rules)?.rules }))
+  .find((r) => r.url);
 ---
 
 <Base title={title} section="/categories" description={summary}>
@@ -69,63 +100,123 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
         <p class="label">League</p>
         <h1>{title}</h1>
         {summary && <p class="lede">{summary}</p>}
+        {
+          latest && (
+            <a class="button cta" href={latest.divisions[0].url} rel="noopener" target="_blank">
+              {t.latestEdition(latest.year)} <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
       </div>
     </header>
 
     {cover && <img class="cover" src={cover} alt={coverAlt ?? ""} width="1200" height="520" />}
 
-    <div class="main">
-      <Prose>
-        <Content />
-      </Prose>
+    <div class="layout">
+      <div class="main">
+        <Prose>
+          <Content />
+        </Prose>
 
-      <section>
-        <h2>{t.rules}</h2>
         {
-          inherited && (
-            <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>
-          )
-        }
-        {
-          effective.type === "pdf" && (
-            <a class="button" href={effective.file} download>
-              {t.downloadRulebook}
-            </a>
-          )
-        }
-        {
-          effective.type === "google_doc" && (
-            <a class="button" href={effective.url} rel="noopener" target="_blank">
-              {t.openInGoogleDocs}
-            </a>
-          )
-        }
-        {rulesText && <Prose set:html={rulesText} />}
-        {
-          effective.type === "none" && (
-            <p class="empty">{t.rulesNotPublished}</p>
+          rulesText && (
+            <section id="rules-list" aria-labelledby="rules-list-head">
+              <h2 id="rules-list-head">{t.rules}</h2>
+              {inherited && <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>}
+              <Prose set:html={rulesText} />
+            </section>
           )
         }
 
         {
-          committee.length > 0 && (
-            <>
-              <h2 class="committee-head">{t.committee}</h2>
-              <ul class="committee">
-                {committee.map((person) => (
-                  <li>
-                    <span class="person">{person.data.name}</span>
-                    <span class="seat">
-                      {person.data.role}
-                      {person.data.country && <> · {person.data.country}</>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
+          editions.length > 0 && (
+            <section class="editions" aria-labelledby="editions-head">
+              <h2 id="editions-head">{t.atTheWorldCup}</h2>
+              <p class="note">{t.editionsLede}</p>
+              <ol class="edition-list">
+                {editions.map((edition) => {
+                  const rulebook = edition.divisions.find((d) => d.rules)?.rules;
+                  return (
+                    <li class="edition">
+                      <a class="year tabular" href={edition.url} rel="noopener" target="_blank">
+                        {edition.year}
+                      </a>
+                      <div class="edition-body">
+                        <p class="edition-title">{edition.title}</p>
+                        <ul class="divisions">
+                          {edition.divisions.map((d) => (
+                            <li>
+                              <a class="chip" href={d.url} rel="noopener" target="_blank">
+                                {d.division || t.singleDivision} <span aria-hidden="true">↗</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                        {rulebook && (
+                          <a class="rulebook" href={rulebook} rel="noopener" target="_blank">
+                            {t.rulebookFor(edition.year)} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
           )
         }
-      </section>
+      </div>
+
+      <aside class="side">
+        <section class="card" aria-labelledby="rules-head">
+          <h2 id="rules-head">{t.rules}</h2>
+          {inherited && <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>}
+          {
+            effective.type === "pdf" && (
+              <a class="button" href={effective.file} download>
+                {t.downloadRulebook}
+              </a>
+            )
+          }
+          {
+            effective.type === "google_doc" && (
+              <a class="button" href={effective.url} rel="noopener" target="_blank">
+                {t.openInGoogleDocs}
+              </a>
+            )
+          }
+          {rulesText && <a href="#rules-list">{t.rules} ↓</a>}
+          {
+            effective.type === "none" && avisRulebook && (
+              <a class="button" href={avisRulebook.url} rel="noopener" target="_blank">
+                {t.rulebookFor(avisRulebook.year)} <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          {effective.type === "none" && !avisRulebook && <p class="empty">{t.rulesNotPublished}</p>}
+        </section>
+
+        {
+          people.length > 0 && (
+            <section class="card" aria-labelledby="people-head">
+              <h2 id="people-head">{t.people}</h2>
+              {people.map((group) => (
+                <div class="group">
+                  <h3 class="label">{group.title}</h3>
+                  <ul class="committee">
+                    {group.members.map((person) => (
+                      <li>
+                        <span class="person">{person.data.name}</span>
+                        {person.data.country && <span class="seat">{person.data.country}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          )
+        }
+      </aside>
     </div>
 
     {
@@ -170,10 +261,6 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
 
   .crumb a {
     text-decoration: none;
-  }
-
-  .committee-head {
-    margin-top: var(--space-l);
   }
 
   .committee {
@@ -266,11 +353,123 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     background: var(--surface-sunken);
   }
 
+  /* Description and editions on the left; rules and people beside them on a
+     wide screen, below them on a narrow one. */
+  .layout {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+  }
+
   .main {
     display: flex;
     flex-direction: column;
-    gap: var(--space-l);
+    gap: var(--space-xl);
     min-width: 0;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .card {
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .card h2 {
+    font-size: var(--step-1);
+  }
+
+  .group + .group {
+    margin-top: var(--space-s);
+  }
+
+  .group h3 {
+    color: var(--hue);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .cta {
+    margin-top: var(--space-s);
+  }
+
+  .note {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-s);
+  }
+
+  /* Editions: a year column, then the divisions that ran that year. */
+  .edition-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .edition {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .year {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--hue);
+    text-decoration: none;
+  }
+
+  .edition-title {
+    font-weight: 600;
+  }
+
+  .divisions {
+    list-style: none;
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    font-size: 0.864rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--duration-feedback) var(--ease),
+      color var(--duration-feedback) var(--ease);
+  }
+
+  .chip:hover {
+    border-color: var(--hue);
+    color: var(--hue);
+  }
+
+  .rulebook {
+    display: inline-block;
+    margin-top: var(--space-xs);
+    font-size: 0.864rem;
+    color: var(--brand-accent);
   }
 
   h2 {
@@ -296,8 +495,12 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     border-radius: var(--radius-pill);
   }
 
+  .button {
+    transition: background-color var(--duration-feedback) var(--ease);
+  }
+
   .button:hover {
-    filter: brightness(1.08);
+    background: color-mix(in srgb, var(--hue) 88%, #000);
   }
 
   .empty {

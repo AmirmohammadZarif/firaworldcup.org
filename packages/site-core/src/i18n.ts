@@ -66,6 +66,17 @@ export type UIStrings = {
   /** Display names for the committee bodies, keyed by the group id. */
   groups: Record<string, string>;
   committee: string;
+  /** League page: who runs it, and its editions on AVIS Events. */
+  people: string;
+  generalChairs: (category: string) => string;
+  leagueChair: string;
+  coChairs: string;
+  technicalCommittee: string;
+  atTheWorldCup: string;
+  editionsLede: string;
+  latestEdition: (year: number) => string;
+  rulebookFor: (year: number) => string;
+  singleDivision: string;
   allEvents: string;
   register: string;
   status: string;
@@ -143,6 +154,16 @@ const en: UIStrings = {
     "league-committees": "League committees",
   },
   committee: "Committee",
+  people: "People",
+  generalChairs: (category) => `General chairs, ${category}`,
+  leagueChair: "League chair",
+  coChairs: "Co-chairs",
+  technicalCommittee: "Technical committee",
+  atTheWorldCup: "At the RoboWorld Cup",
+  editionsLede: "Each edition's rules, registration and teams, on AVIS Events.",
+  latestEdition: (year) => `${year} rules and registration`,
+  rulebookFor: (year) => `${year} rulebook`,
+  singleDivision: "League page",
   allEvents: "All events",
   register: "Register",
   status: "Status",
@@ -218,6 +239,16 @@ const fa: UIStrings = {
     "league-committees": "کمیته‌های لیگ‌ها",
   },
   committee: "کمیته",
+  people: "افراد",
+  generalChairs: (category) => `رؤسای کل، ${category}`,
+  leagueChair: "رئیس لیگ",
+  coChairs: "نایب‌رئیسان",
+  technicalCommittee: "کمیته فنی",
+  atTheWorldCup: "در جام جهانی رباتیک",
+  editionsLede: "قوانین، ثبت‌نام و تیم‌های هر دوره، در AVIS Events.",
+  latestEdition: (year) => `قوانین و ثبت‌نام ${year}`,
+  rulebookFor: (year) => `دفترچه قوانین ${year}`,
+  singleDivision: "صفحه لیگ",
   allEvents: "همه رویدادها",
   register: "ثبت‌نام",
   status: "وضعیت",

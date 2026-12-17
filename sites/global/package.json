@@ -14,7 +14,8 @@
     "check": "astro check",
     "check-cms": "node scripts/check-cms-config.mjs",
     "redirects": "node scripts/vercel-redirects.mjs",
-    "check-redirects": "node scripts/vercel-redirects.mjs --check"
+    "check-redirects": "node scripts/vercel-redirects.mjs --check",
+    "sync-avis": "node scripts/sync-avis-leagues.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
