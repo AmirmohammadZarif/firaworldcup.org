@@ -6,6 +6,7 @@ import { marked } from "marked";
 import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
+import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 
@@ -42,9 +43,12 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     <nav class="crumb"><a href="/categories">← All categories</a></nav>
 
     <header class="head">
-      <p class="label">Category</p>
-      <h1>{title}</h1>
-      {summary && <p class="lede">{summary}</p>}
+      <div>
+        <p class="label">Category</p>
+        <h1>{title}</h1>
+        {summary && <p class="lede">{summary}</p>}
+      </div>
+      <Pictogram name={slug} size="7rem" class="head-picto" />
     </header>
 
     <div class="cols">
@@ -61,6 +65,9 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
                 {leagues.map((league) => (
                   <li>
                     <a href={`/categories/${slug}/${league.id}`}>
+                      <span class="picto">
+                        <Pictogram name={league.id} category={slug} size="2.75rem" />
+                      </span>
                       <span class="name">{league.data.title}</span>
                       {league.data.summary && <span class="note">{league.data.summary}</span>}
                     </a>
@@ -166,10 +173,24 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
   /* A solid band of the category's hue, the same block it has on the front
      page. Darkened so white text keeps its contrast in both themes. */
   .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
     padding: var(--space-xl) var(--space-l);
     border-radius: var(--radius-lg);
     background: color-mix(in srgb, var(--hue) 78%, #000);
     color: #fff;
+  }
+
+  .head :global(.head-picto) {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 40rem) {
+    .head :global(.head-picto) {
+      display: none;
+    }
   }
 
   .head :global(.label) {
@@ -226,16 +247,24 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     height: 100%;
     padding: var(--space-m);
     text-decoration: none;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-lg);
+    transition: box-shadow 0.15s ease;
+  }
+
+  /* A square tile for the pictogram, in the category's own hue. */
+  .picto {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--space-xs);
     border-radius: var(--radius);
-    transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
+    background: var(--surface);
+    color: var(--hue);
   }
 
   .leagues a:hover {
-    border-color: var(--hue);
     box-shadow: var(--shadow-raise);
   }
 

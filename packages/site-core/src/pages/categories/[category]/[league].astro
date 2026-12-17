@@ -6,6 +6,7 @@ import { marked } from "marked";
 import Base from "../../../layouts/Base.astro";
 import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
+import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 
@@ -56,9 +57,14 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
     </nav>
 
     <header class="head">
-      <p class="label">League</p>
-      <h1>{title}</h1>
-      {summary && <p class="lede">{summary}</p>}
+      <span class="badge">
+        <Pictogram name={entry.id} category={categoryId} size="4.5rem" />
+      </span>
+      <div>
+        <p class="label">League</p>
+        <h1>{title}</h1>
+        {summary && <p class="lede">{summary}</p>}
+      </div>
     </header>
 
     {cover && <img class="cover" src={cover} alt={coverAlt ?? ""} width="1200" height="520" />}
@@ -147,8 +153,41 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
   }
 
   .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
     padding-bottom: var(--space-m);
     border-bottom: 1px solid var(--line);
+  }
+
+  /* The league's pictogram in a disc of its category's hue. */
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--hue) 14%, var(--surface));
+    color: var(--hue);
+  }
+
+  @media (max-width: 40rem) {
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-s);
+    }
+
+    .badge {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+
+    .badge :global(svg) {
+      width: 3rem;
+      height: 3rem;
+    }
   }
 
   .head :global(.label) {
