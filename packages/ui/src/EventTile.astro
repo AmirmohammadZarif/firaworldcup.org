@@ -66,17 +66,31 @@ const place = formatPlace([city, country], locale);
     background: var(--tile);
     color: #fff;
     text-decoration: none;
-    transition: filter 0.15s ease;
+    position: relative;
+    isolation: isolate;
   }
 
-  .tile:hover {
-    filter: brightness(1.15);
+  /* Hover lifts the tile with a white wash that fades in. Opacity is the
+     one property here the compositor animates without repainting. */
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: #fff;
+    opacity: 0;
+    transition: opacity var(--duration-feedback) var(--ease);
+  }
+
+  .tile:hover::before {
+    opacity: 0.08;
   }
 
   .name {
     font-family: var(--font-display);
     font-size: var(--step-2);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0.95;
     text-transform: uppercase;
     text-wrap: balance;
@@ -104,8 +118,8 @@ const place = formatPlace([city, country], locale);
     background: rgb(255 255 255 / 0.16);
     font-weight: 600;
     transition:
-      background-color 0.15s ease,
-      translate 0.15s ease;
+      background-color var(--duration-feedback) var(--ease),
+      translate var(--duration-feedback) var(--ease);
   }
 
   .tile:hover .go {

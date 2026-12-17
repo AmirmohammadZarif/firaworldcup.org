@@ -249,7 +249,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     text-decoration: none;
     background: var(--surface-sunken);
     border-radius: var(--radius-lg);
-    transition: box-shadow 0.15s ease;
+    transition: box-shadow var(--duration-feedback) var(--ease);
   }
 
   /* A square tile for the pictogram, in the category's own hue. */
@@ -269,7 +269,7 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
   }
 
   .name {
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--step-1);
     line-height: 1.2;
     color: var(--hue);

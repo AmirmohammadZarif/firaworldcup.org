@@ -188,11 +188,25 @@ const tile = (event: (typeof events.past)[number], tone: number) => ({
     /* Darkened so small white text on the lighter hues still clears 4.5:1. */
     background: color-mix(in srgb, var(--hue) 82%, #000);
     border-radius: var(--radius-lg);
-    transition: filter 0.15s ease;
+    position: relative;
+    isolation: isolate;
   }
 
-  .categories a:hover {
-    filter: brightness(1.08);
+  /* Hover lifts the tile with a white wash that fades in. Opacity is the
+     one property here the compositor animates without repainting. */
+  .categories a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: #fff;
+    opacity: 0;
+    transition: opacity var(--duration-feedback) var(--ease);
+  }
+
+  .categories a:hover::before {
+    opacity: 0.08;
   }
 
   .categories a :global(.category-picto) {
@@ -201,7 +215,7 @@ const tile = (event: (typeof events.past)[number], tone: number) => ({
 
   .category-name {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     font-size: var(--step-3);
     line-height: 0.95;
     text-transform: uppercase;

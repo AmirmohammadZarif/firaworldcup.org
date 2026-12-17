@@ -35,7 +35,7 @@ Friendly competitions in the FIRA RoboWorld Cup give all participants a chance t
 
 Deadline for submission of qualification material
 
-**15****th** **May, 2023**
+**15 May 2023**
 
 Notification to qualified teams
 
