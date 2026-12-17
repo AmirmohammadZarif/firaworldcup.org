@@ -6,10 +6,18 @@
  * used — deep heading nests, wide tables, bare images — so the styling here is
  * defensive: it constrains measure, keeps wide content scrolling inside itself
  * rather than pushing the page sideways, and gives images a consistent frame.
+ *
+ * `field` is TinaCMS's click-to-edit marker for the body, set only while the
+ * page is open in the visual editor.
  */
+interface Props {
+  field?: string;
+}
+
+const { field } = Astro.props;
 ---
 
-<div class="prose">
+<div class="prose" data-tina-field={field}>
   <slot />
 </div>
 

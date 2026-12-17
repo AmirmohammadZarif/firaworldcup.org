@@ -48,8 +48,11 @@ function localOverride(root, entrypoint) {
  *   Decides which webfont is shipped.
  * @param {string[]} [options.exclude] Route patterns this site does not want
  *   at all — a country site has no use for the global feed, say.
+ * @param {URL} [options.editing] A module that wires a visual editor into the
+ *   shared news and page routes; see editing/none.ts for its shape. Left out,
+ *   those routes build exactly as they would with no editor at all.
  */
-export default function siteCore({ locale = "en", exclude = [] } = {}) {
+export default function siteCore({ locale = "en", exclude = [], editing } = {}) {
   return {
     name: "@fira/site-core",
     hooks: {
@@ -64,6 +67,9 @@ export default function siteCore({ locale = "en", exclude = [] } = {}) {
             resolve: {
               alias: {
                 "virtual:fira/site": fileURLToPath(new URL("theme.config.json", config.root)),
+                "virtual:fira/editing": fileURLToPath(
+                  editing ?? new URL("./editing/none.ts", import.meta.url),
+                ),
               },
               // These packages ship .astro and .ts source rather than built
               // output, so Vite has to process them instead of handing them to

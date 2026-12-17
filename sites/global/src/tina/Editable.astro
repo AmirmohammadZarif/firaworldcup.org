@@ -1,0 +1,27 @@
+---
+/**
+ * Marks a shared route's article as a Tina island, so the editor knows which
+ * form it belongs to and where to put the re-rendered HTML.
+ */
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+
+import { islands } from "./islands";
+
+interface Props {
+  name: "news" | "page";
+  params: Record<string, string>;
+}
+
+const { name, params } = Astro.props;
+const { wrapper } = islands[name];
+---
+
+<TinaIsland name={name} wrapper={wrapper} params={params} primary>
+  <slot />
+</TinaIsland>
+
+<style is:global>
+  .tina-island {
+    display: contents;
+  }
+</style>
