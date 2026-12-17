@@ -13,7 +13,10 @@
  *   node scripts/vercel-redirects.mjs --check  fail if it is out of date
  *
  * The check runs before every build, so a redirect added to redirects.mjs (or
- * a migrated entry renamed) cannot ship without its 301.
+ * a migrated entry renamed) cannot ship without its 301. It is skipped on
+ * Vercel, which takes vercel.json out of the build folder once it has read
+ * it: there the check would compare against nothing and fail every deploy.
+ * The CI build runs it against the committed file instead.
  *
  * Every rule is limited to the firaworldcup.org hosts: the Iran site lives in
  * the same repository, and these paths are not its to redirect.
@@ -47,7 +50,9 @@ const json = `${JSON.stringify(
   2,
 )}\n`;
 
-if (process.argv.includes("--check")) {
+if (process.argv.includes("--check") && process.env.VERCEL) {
+  console.log("[vercel-redirects] on Vercel: skipping the check (CI runs it)");
+} else if (process.argv.includes("--check")) {
   let current = "";
   try {
     current = readFileSync(FILE, "utf8").replace(/\r\n/g, "\n");
