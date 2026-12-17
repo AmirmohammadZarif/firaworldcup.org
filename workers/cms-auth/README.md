@@ -5,79 +5,69 @@ flow needs a server to exchange the login code for a token — a static site
 cannot do it, because the exchange requires a client secret that must never
 reach the browser.
 
-## Why there is no code here
+## Where the code is
 
-This directory is deliberately documentation only. The exchange is handled by
-[`sveltia-cms-auth`](https://github.com/sveltia/sveltia-cms-auth), the
-Cloudflare Worker the CMS authors maintain. It is ~300 lines and gets the
-security-sensitive parts right: a CSRF token stored in an `HttpOnly` cookie and
-compared against the OAuth `state` parameter, and an optional domain allowlist.
+The exchange is [`sveltia-cms-auth`](https://github.com/sveltia/sveltia-cms-auth),
+the server the CMS authors maintain. It gets the security-sensitive parts
+right: a CSRF token in an `HttpOnly` cookie checked against the OAuth `state`,
+and a domain allowlist so only our sites can receive a token.
 
-Re-implementing it here would mean owning authentication code that cannot be
-tested without live GitHub credentials, for no benefit. If we ever need to fork
-it, this is where the fork goes.
+It is written as a Cloudflare Worker, but uses only standard web
+`Request`/`Response`, so it runs unchanged as a Vercel function next to the
+site. That saves a second hosting account:
+
+- [`api/_lib/sveltia-cms-auth.js`](../../api/_lib/sveltia-cms-auth.js): the
+  upstream file, vendored untouched, with its MIT notice and commit.
+- [`api/cms-auth/handler.js`](../../api/cms-auth/handler.js): the glue, and
+  the default allowlist (firaworldcup.org, www, iran).
+- `api/cms-auth/auth.js` and `callback.js`: one file per URL, because
+  Vercel maps files to routes.
+
+Both editors (global and Iran) use `base_url:
+https://www.firaworldcup.org/api/cms-auth`.
 
 ## Setting it up
 
-Someone with admin rights on both the GitHub repository and the Cloudflare
-account has to do this once. **Claude cannot do it** — it involves creating
-credentials, which is yours to hold.
+Someone with admin rights on the GitHub repository and the Vercel project does
+this once. **Claude cannot do it**: it involves creating and holding a client
+secret.
 
 ### 1. Register a GitHub OAuth app
 
-<https://github.com/settings/developers> → **New OAuth App**
+<https://github.com/settings/developers> → **OAuth Apps** → **New OAuth App**
 
 | Field | Value |
 |---|---|
 | Application name | FIRA site editor |
-| Homepage URL | `https://firaworldcup.org` |
-| Authorization callback URL | `https://<worker-subdomain>.workers.dev/callback` |
+| Homepage URL | `https://www.firaworldcup.org` |
+| Authorization callback URL | `https://www.firaworldcup.org/api/cms-auth/callback` |
 
-You will not know the worker subdomain until step 2, so put a placeholder in
-and come back and correct it. **The callback URL must match exactly** — a
-trailing slash or a wrong subdomain gives a redirect_uri mismatch at login.
+**The callback URL must match exactly**: `www`, no trailing slash. Anything
+else fails at login with a redirect_uri mismatch.
 
 Keep the **Client ID** and generate a **Client secret**.
 
-### 2. Deploy the worker
+### 2. Give the secret to Vercel
 
-```bash
-git clone https://github.com/sveltia/sveltia-cms-auth.git
-cd sveltia-cms-auth
-npx wrangler deploy
-```
+Vercel → the project → **Settings → Environment Variables**, for
+**Production**:
 
-Then set the credentials as secrets — not as plain variables, so they are
-encrypted at rest and never printed back:
+| Name | Value |
+|---|---|
+| `GITHUB_CLIENT_ID` | the Client ID |
+| `GITHUB_CLIENT_SECRET` | the Client secret; tick **Sensitive** |
 
-```bash
-npx wrangler secret put GITHUB_CLIENT_ID
-npx wrangler secret put GITHUB_CLIENT_SECRET
-```
+Then redeploy (Deployments → the latest → Redeploy), because environment
+variables only reach a function from its next deployment.
 
-Set `ALLOWED_DOMAINS` too, so the worker only ever hands a token to our own
-sites. Without it, anyone who finds the worker URL can use it to run their own
-OAuth flow against our GitHub app:
+`ALLOWED_DOMAINS` is optional. Set it only to add hosts beyond the default
+list in `handler.js`, for example a preview domain.
 
-```bash
-npx wrangler secret put ALLOWED_DOMAINS
-# firaworldcup.org,*.firaworldcup.org,*.pages.dev
-```
+### 3. Try it
 
-Deploying prints the worker URL. Go back and fix the callback URL from step 1.
-
-### 3. Point the CMS at it
-
-In [`sites/global/public/admin/config.yml`](../../sites/global/public/admin/config.yml),
-replace the placeholder:
-
-```yaml
-backend:
-  name: github
-  repo: AmirmohammadZarif/firaworldcup.org
-  branch: main
-  base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
-```
+Open <https://www.firaworldcup.org/admin/> and choose **Sign in with GitHub**.
+If the popup says the client ID or secret is not configured, step 2 has not
+reached a deployment yet.
 
 ### 4. Give HQ access
 

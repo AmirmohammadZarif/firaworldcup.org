@@ -69,14 +69,16 @@ Each site has its own editor and its own config. The Iran committee's is at
 [`sites/iran/public/admin/config.yml`](sites/iran/public/admin/config.yml),
 with Persian field labels — the field *names* stay English because they are the
 frontmatter keys the schemas validate. Both sites sign in through the same
-OAuth worker.
+endpoint on the global site.
 
 In local development the editor is at `/admin/index.html`; the bare `/admin/`
 only resolves once deployed, because Astro's dev server does not serve
 directory indexes out of `public/`.
 
-Sign-in uses GitHub, which needs an OAuth worker deployed once. Until that is
-done the editor loads but cannot log in — see
+Sign-in uses GitHub, through a small function in [`api/cms-auth`](api/cms-auth)
+that Vercel deploys with the site. It needs a GitHub OAuth app and two
+environment variables set once; until then the editor loads but cannot log
+in — see
 [`workers/cms-auth/README.md`](workers/cms-auth/README.md), which also covers
 running the editor against a local checkout with no GitHub account at all.
 
