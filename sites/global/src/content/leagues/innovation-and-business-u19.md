@@ -5,7 +5,8 @@ summary: "Under-19 teams show an original robotics project to judges, investors 
 cover: /uploads/2021-09-IMG_0321-scaled.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1yxnYF41hP1xK14QfXgzhMYD7WZW_pbRboulALS0lcRE/
 source:
   origin: wordpress
   id: 4393
@@ -20,5 +21,3 @@ Nowadays, many robotics researchers and inventors are developing a project with 
 Business model and commercialization potential of the ideas are the base objectives of this league. All entering teams should have a think of a business model for their projects. They are encouraged to have a plan for selling the production of their projects in a professional environment with professional visitors. This rule is assumed for both Professional and Youth participants. Through this project, students can learn to look into problems around us and find the solution with their robotics skills both hardware and software and apply to see what will happen if they really try to sell it in the real market. This will provide students how startup companies start their work.
 
 ![](https://firaworldcup.org/upload/images/Creativity.png)![](https://firaworldcup.org/upload/images/_MG_5881.jpg)
-
-## Rules

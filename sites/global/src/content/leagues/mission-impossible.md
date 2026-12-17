@@ -16,5 +16,3 @@ source:
 ## Introduction
 
 The goal of this competition is to provide an event that requires students to use their imagination and creativity to solve various problems using commonly available items such as popsicles and rubber bands and simple tools such as scissors and hammers. The students are not allowed to use any other items or tools. This levels the playing field since teams with more expensive hardware do not have an automatic advantage. The game is inspired by the exploits of MacGyver (a popular American TV series in the 80s) and the Junkyard Wars reality TV shows.
-
-## Rules

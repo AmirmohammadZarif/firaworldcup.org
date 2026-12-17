@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Flag from "@fira/ui/Flag.astro";
 import site from "virtual:fira/site";
 
-import { getPeopleGroups } from "../content.ts";
+import { getCategoriesWithLeagues, getPeopleGroups } from "../content.ts";
 import { strings } from "../i18n.ts";
 
 /**
@@ -16,6 +16,23 @@ import { strings } from "../i18n.ts";
  */
 const t = strings(site.locale);
 const groups = await getPeopleGroups();
+
+/**
+ * League committees are listed per league, in the order the categories
+ * page uses, rather than as one grid of twenty-odd faces.
+ */
+const LEAGUE_GROUP = "league-committees";
+const leagueMembers = groups.get(LEAGUE_GROUP) ?? [];
+groups.delete(LEAGUE_GROUP);
+const committees = (await getCategoriesWithLeagues()).flatMap(({ category, leagues }) =>
+  leagues
+    .map((league) => ({
+      league,
+      category: category.data.slug,
+      members: leagueMembers.filter((person) => person.data.league === league.id),
+    }))
+    .filter((committee) => committee.members.length > 0),
+);
 
 /** Fixed order for the bodies we know; anything else follows, alphabetically. */
 const KNOWN = ["headquarters", "general-chairs", "advisory"];
@@ -93,6 +110,40 @@ const initials = (name: string) =>
         </section>
       ))
     }
+
+    {
+      committees.length > 0 && (
+        <section class="group">
+          <h2>{groupTitle(LEAGUE_GROUP)}</h2>
+          <ul class="committees">
+            {committees.map(({ league, category, members }) => (
+              <li class="committee" style={`--hue: var(--category-${category})`}>
+                <h3>
+                  <a href={`/categories/${category}/${league.id}`}>{league.data.title}</a>
+                </h3>
+                <ul>
+                  {members.map((person) => (
+                    <li>
+                      <span class="member">{person.data.name}</span>
+                      <span class="seat">
+                        {person.data.role}
+                        {person.data.country && (
+                          <>
+                            {" · "}
+                            <Flag country={person.data.country} base={site.flagBase} />
+                            {person.data.country}
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </Base>
 
@@ -163,6 +214,60 @@ const initials = (name: string) =>
   }
 
   .role {
+    color: var(--ink-muted);
+  }
+
+  .committees {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-s);
+  }
+
+  .committee {
+    padding: var(--space-m);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+    border-block-start: 4px solid var(--hue);
+  }
+
+  .committee h3 {
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+
+  .committee h3 a {
+    text-decoration: none;
+    color: var(--hue);
+  }
+
+  .committee ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .committee li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .member {
+    font-weight: 600;
+  }
+
+  .seat {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    font-size: 0.864rem;
     color: var(--ink-muted);
   }
 

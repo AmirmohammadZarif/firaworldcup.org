@@ -90,6 +90,23 @@ export async function getPeopleGroups() {
   return groups;
 }
 
+/**
+ * Whether this site lists any people. A country site may have no people
+ * collection at all, and asking Astro for one it does not have logs a
+ * warning for every page that asks. The organization route makes the same
+ * check before it is injected.
+ */
+const HAS_PEOPLE = Object.keys(import.meta.glob("/src/content/people/*.md")).length > 0;
+
+/** The chair, co-chairs and technical committee of one league. */
+export async function getLeagueCommittee(leagueId: string) {
+  if (!HAS_PEOPLE) return [];
+  const entries = published(await getCollection("people"));
+  return entries
+    .filter((person) => person.data.league === leagueId)
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}
+
 export async function getPages() {
   return published(await getCollection("pages"));
 }

@@ -5,7 +5,8 @@ summary: "The under-19 edition of the drone race: fly a 3D course autonomously, 
 cover: /uploads/2021-09-dji-tello-featured-1-670x3354498-1.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/1SIjni79L-xA4pzR4A-x49ramL30XakZKNrBE1hjUEWU/edit?usp=sharing
 source:
   origin: wordpress
   id: 4355
@@ -20,5 +21,3 @@ The goal of FIRA Air – Autonomous Race competition is encouraging research tea
 In the FIRA Air – Autonomous Race 2019 (U19), We will have a main competition for the autonomous only drones, and two side competition. For the main competition, we designed a relatively simple track and teams can place their own custom marker on each gate for easier navigation. The two side competitions are A technical challenge and an FPV only race. The technical challenge is about developing software to enable the drone to pass a moving gate autonomously. The FPV only race would have a similar track to the main competition and the team which completes the track with the best time will be the winner. The best team in a side competition will be awarded separately (regardless of main competition).
 
 ![](https://firaworldcup.org/upload/images/1\(4\).jpg)
-
-## Rules

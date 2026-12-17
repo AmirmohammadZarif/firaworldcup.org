@@ -32,8 +32,6 @@ The competition consists of two preliminary and final stages, and according to t
 
 The Car will start from the starting line and must pass the checkpoints to the end of the track. More checkpoint passed in a shorter period of time, the greater the score will be.
 
-## Rules
-
 ## Media
 
 ## League Website

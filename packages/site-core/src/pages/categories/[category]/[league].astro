@@ -10,7 +10,7 @@ import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
 
-import { getLeagues, getNewsForLeague } from "../../../content.ts";
+import { getLeagueCommittee, getLeagues, getNewsForLeague } from "../../../content.ts";
 import { strings } from "../../../i18n.ts";
 
 export const getStaticPaths = (async () => {
@@ -20,7 +20,12 @@ export const getStaticPaths = (async () => {
       const category = await getEntry(entry.data.category);
       return {
         params: { category: entry.data.category.id, league: entry.id },
-        props: { entry, category, news: await getNewsForLeague(entry.id) },
+        props: {
+          entry,
+          category,
+          news: await getNewsForLeague(entry.id),
+          committee: await getLeagueCommittee(entry.id),
+        },
       };
     }),
   );
@@ -28,7 +33,7 @@ export const getStaticPaths = (async () => {
 
 const t = strings(site.locale);
 
-const { entry, category, news } = Astro.props;
+const { entry, category, news, committee } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, cover, coverAlt, rules } = entry.data;
 
@@ -101,6 +106,25 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
             <p class="empty">{t.rulesNotPublished}</p>
           )
         }
+
+        {
+          committee.length > 0 && (
+            <>
+              <h2 class="committee-head">{t.committee}</h2>
+              <ul class="committee">
+                {committee.map((person) => (
+                  <li>
+                    <span class="person">{person.data.name}</span>
+                    <span class="seat">
+                      {person.data.role}
+                      {person.data.country && <> · {person.data.country}</>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </section>
     </div>
 
@@ -146,6 +170,34 @@ const rulesText = effective.type === "markdown" ? await marked.parse(effective.c
 
   .crumb a {
     text-decoration: none;
+  }
+
+  .committee-head {
+    margin-top: var(--space-l);
+  }
+
+  .committee {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .committee li {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .committee .person {
+    font-weight: 600;
+  }
+
+  .committee .seat {
+    font-size: 0.864rem;
+    color: var(--ink-muted);
   }
 
   .crumb a:hover {

@@ -5,7 +5,8 @@ summary: "Autonomous drones carry out outdoor delivery and emergency missions in
 cover: /uploads/2021-09-emergencyoutdoor.jpg
 draft: false
 rules:
-  type: none
+  type: google_doc
+  url: https://docs.google.com/document/d/11wQL_83QifFenJ9pQhwGC4CppatcEoupCSo4x-9kYEA/edit?usp=sharing
 source:
   origin: wordpress
   id: 4372
@@ -20,5 +21,3 @@ The goal of FIRA Air – Outdoor Emergency Service competition is encouraging re
 Nowadays, drones are used for carrying packages in well-defined conditions in rural areas. But doing the same task in an urban environment is a lot more challenging. Tall buildings and communication equipment in the urban environment cause electromagnetic interference which weakens satellite signals (GPS/GNSS) and leads to a great error in localization and navigation. In such situations, additional positioning method is required. Many drones already have an onboard camera, therefore using machine-vision for localization and visual servoing is feasible. A reliable aerial package delivery system in the urban environment should be able to detect obstacles and avoid any collision. Delivering a medicine package in emergency situations inside a high traffic area is a real-world application of aerial package delivery using drones.
 
 ![](https://firaworldcup.org/upload/images/drone-powerlines.jpg)
-
-## Rules
