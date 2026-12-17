@@ -1,9 +1,19 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import { socialLinks } from "./social.ts";
 
 /**
- * Site header. Nav items are passed in rather than hard-coded so a country
- * site can carry a different structure without forking the component.
+ * Site header, in three parts:
+ *
+ * - a light utility strip with the tagline, social links and theme switch,
+ *   which scrolls away;
+ * - a white main bar that stays put, with the logo, the sections centred,
+ *   and a solid menu button at the far end;
+ * - a full-screen menu (a modal <dialog>) listing every section with its
+ *   pages, which is the whole navigation on a phone.
+ *
+ * Nav items are passed in rather than hard-coded so a country site can carry
+ * a different structure without forking the component.
  */
 /**
  * A nav entry, up to three levels deep — the depth national committees
@@ -21,6 +31,9 @@ interface Labels {
   skipToContent?: string;
   mainNav?: string;
   home?: string;
+  menu?: string;
+  closeMenu?: string;
+  social?: string;
 }
 
 interface Props {
@@ -28,98 +41,140 @@ interface Props {
   shortName?: string;
   tagline?: string;
   /**
-   * The site's logo. Sits on the brand colour, so this wants the light
-   * variant. A site without one falls back to the wordmark set in type, which
-   * is how a new country site looks presentable before it has any artwork.
+   * The light logo, for dark grounds: the menu and the bar in dark mode. A
+   * site without one falls back to the wordmark set in type, which is how a
+   * new country site looks presentable before it has any artwork.
    */
   logo?: string;
+  /** The logo for light grounds, which is the bar in light mode. */
+  logoOnLight?: string;
   nav: NavItem[];
   current?: string;
+  social?: Record<string, string>;
   labels?: Labels;
 }
 
-const { siteName, shortName, tagline, logo, nav, current, labels = {} } = Astro.props;
+const {
+  siteName,
+  shortName,
+  tagline,
+  logo,
+  logoOnLight,
+  nav,
+  current,
+  social = {},
+  labels = {},
+} = Astro.props;
+
 const mark = shortName ?? siteName;
+const links = socialLinks(social);
 const t = {
   skipToContent: "Skip to content",
   mainNav: "Main",
   home: "home",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  social: "Social",
   ...labels,
 };
+
+// With only one variant, show it in both themes rather than nothing.
+const lightLogo = logoOnLight ?? logo;
+const darkLogo = logo ?? logoOnLight;
+const isCurrent = (href: string) => (current === href ? "page" : undefined);
 ---
 
-<header class="site-header">
-  <a class="skip" href="#main">{t.skipToContent}</a>
+<a class="skip" href="#main">{t.skipToContent}</a>
 
-  <div class="wrap bar">
+<div class="utility">
+  <div class="wrap utility-inner">
+    {tagline && <p class="utility-tagline">{tagline}</p>}
+    {
+      links.length > 0 && (
+        <nav class="utility-links" aria-label={t.social}>
+          {links.map(([name, url]) => (
+            <a href={url} rel="me noopener" target="_blank">
+              {name}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    <ThemeToggle />
+  </div>
+</div>
+
+<header class="site-header">
+
+  <div class="bar">
     <a class="wordmark" href="/">
       {
-        logo ? (
+        lightLogo ? (
           /*
            * The logo already says the site's name, so the alt text would only
            * repeat the link's own accessible name. Marked decorative, and the
            * name is carried by the visually-hidden text below.
            */
-          <img class="logo" src={logo} alt="" width="240" height="88" />
+          <>
+            <img class="logo on-light" src={lightLogo} alt="" width="240" height="88" />
+            <img class="logo on-dark" src={darkLogo} alt="" width="240" height="88" />
+          </>
         ) : (
           <span class="mark">{mark}</span>
         )
       }
-      {tagline && !logo && <span class="tagline">{tagline}</span>}
       <span class="visually-hidden">{siteName} — {t.home}</span>
     </a>
 
-    <nav aria-label={t.mainNav}>
+    <nav class="primary" aria-label={t.mainNav}>
       <ul class="nav">
         {
           nav.map((item) =>
             item.children?.length ? (
               /*
-               * A section with children is a disclosure, not a link: the Iran
-               * committee's "Leagues" opens onto four categories and their
-               * leagues. <details> gives keyboard support and an
-               * escape-to-close for free, which a div-and-JS menu would have
-               * to reimplement — and would get wrong without a pointer.
+               * A section with children is a disclosure, not a link.
+               * <details> gives keyboard support and an escape-to-close for
+               * free, which a div-and-JS menu would have to reimplement — and
+               * would get wrong without a pointer.
                */
-              <li class="has-menu">
+              <li>
                 <details name="site-nav">
-                  <summary aria-current={current === item.href ? "page" : undefined}>
+                  <summary aria-current={isCurrent(item.href)}>
                     {item.label}
                     <span class="chev" aria-hidden="true" />
                   </summary>
 
                   <div class="panel">
-                    {item.children.map((group) =>
-                      group.children?.length ? (
-                        <div class="group">
-                          <a class="group-title" href={group.href}>
-                            {group.label}
-                          </a>
-                          <ul>
-                            {group.children.map((leaf) => (
-                              <li>
-                                <a href={leaf.href}>{leaf.label}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : (
-                        <div class="group">
-                          <a class="group-title" href={group.href}>
-                            {group.label}
-                          </a>
-                        </div>
-                      ),
-                    )}
+                    <div class="panel-inner">
+                      <a class="panel-title" href={item.href}>
+                        {item.label}
+                        <span class="arrow" aria-hidden="true">→</span>
+                      </a>
+                      <div class="groups">
+                        {item.children.map((group) => (
+                          <div class="group">
+                            <a class="group-title" href={group.href}>
+                              {group.label}
+                            </a>
+                            {group.children?.length ? (
+                              <ul>
+                                {group.children.map((leaf) => (
+                                  <li>
+                                    <a href={leaf.href}>{leaf.label}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </details>
               </li>
             ) : (
               <li>
-                <a
-                  href={item.href}
-                  aria-current={current === item.href ? "page" : undefined}
-                >
+                <a href={item.href} aria-current={isCurrent(item.href)}>
                   {item.label}
                 </a>
               </li>
@@ -129,198 +184,216 @@ const t = {
       </ul>
     </nav>
 
-    <ThemeToggle />
+    <button
+      class="menu-button"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="site-menu"
+      data-menu-open
+    >
+      <span class="burger" aria-hidden="true" />
+      <span class="visually-hidden">{t.menu}</span>
+    </button>
   </div>
 </header>
 
-{/* `name` makes the panels mutually exclusive; these two habits it lacks. */}
+<dialog class="menu" id="site-menu" aria-label={t.menu}>
+  <div class="menu-head">
+    <a class="wordmark" href="/">
+      {
+        darkLogo ? (
+          <img class="logo" src={darkLogo} alt="" width="240" height="88" />
+        ) : (
+          <span class="mark">{mark}</span>
+        )
+      }
+      <span class="visually-hidden">{siteName} — {t.home}</span>
+    </a>
+    <button class="menu-button" type="button" data-menu-close>
+      <span class="cross" aria-hidden="true" />
+      <span class="visually-hidden">{t.closeMenu}</span>
+    </button>
+  </div>
+
+  <nav class="menu-body wrap" aria-label={t.mainNav}>
+    {
+      nav.map((item) => (
+        <section class="menu-section">
+          <a class="menu-section-title" href={item.href} aria-current={isCurrent(item.href)}>
+            {item.label}
+          </a>
+          {item.children?.length ? (
+            <ul class="menu-groups">
+              {item.children.map((group) => (
+                <li>
+                  <a class="menu-group-title" href={group.href}>
+                    {group.label}
+                  </a>
+                  {group.children?.length ? (
+                    <ul class="menu-leaves">
+                      {group.children.map((leaf) => (
+                        <li>
+                          <a href={leaf.href}>{leaf.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ))
+    }
+  </nav>
+
+  <div class="menu-foot wrap">
+    {
+      links.length > 0 && (
+        <nav class="menu-social" aria-label={t.social}>
+          {links.map(([name, url]) => (
+            <a href={url} rel="me noopener" target="_blank">
+              {name}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    <ThemeToggle />
+  </div>
+</dialog>
+
 <script>
+  /* ---- Dropdowns: `name` makes them exclusive; these two habits it lacks. */
   const panels = document.querySelectorAll<HTMLDetailsElement>(".site-header details[name]");
 
-  if (panels.length) {
-    document.addEventListener("click", (event) => {
-      for (const panel of panels) {
-        if (panel.open && !panel.contains(event.target as Node)) panel.open = false;
-      }
-    });
+  document.addEventListener("click", (event) => {
+    for (const panel of panels) {
+      if (panel.open && !panel.contains(event.target as Node)) panel.open = false;
+    }
+  });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      for (const panel of panels) {
-        if (!panel.open) continue;
-        panel.open = false;
-        // Focus would otherwise be left inside a panel that is now hidden.
-        panel.querySelector("summary")?.focus();
-      }
-    });
-  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const panel of panels) {
+      if (!panel.open) continue;
+      panel.open = false;
+      // Focus would otherwise be left inside a panel that is now hidden.
+      panel.querySelector("summary")?.focus();
+    }
+  });
+
+  /* ---- Full-screen menu. showModal() traps focus, closes on Escape and
+     hands focus back to the button that opened it. */
+  const menu = document.querySelector<HTMLDialogElement>("#site-menu");
+  document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
+  menu?.querySelector("[data-menu-close]")?.addEventListener("click", () => menu.close());
 </script>
 
 <style>
+  /* ---- Utility strip ---------------------------------------------------- */
+
+  .utility {
+    background: var(--surface-sunken);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  .utility-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: 2.5rem;
+  }
+
+  .utility-tagline {
+    font-weight: 500;
+  }
+
+  .utility-links {
+    display: flex;
+    gap: var(--space-m);
+    margin-inline-start: auto;
+  }
+
+  .utility a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .utility a:hover {
+    color: var(--ink);
+  }
+
+  .utility :global(.toggle) {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-color: var(--line-strong);
+  }
+
+  .utility-tagline + :global(.toggle) {
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 48rem) {
+    .utility {
+      display: none;
+    }
+  }
+
+  /* ---- Main bar --------------------------------------------------------- */
+
   .site-header {
-    background: var(--brand-surface);
-    color: var(--brand-on-surface);
-    border-bottom: 1px solid color-mix(in srgb, var(--brand-surface) 70%, #000);
     position: sticky;
     top: 0;
     z-index: 50;
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
+  /* Fixed, so it hides above the window whatever it sits next to. */
   .skip {
-    position: absolute;
+    position: fixed;
     inset-inline-start: var(--space-m);
-    top: -3rem;
+    top: -4rem;
+    z-index: 100;
     background: var(--surface);
     color: var(--ink);
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-pop);
     transition: top 0.15s ease;
-    z-index: 1;
   }
 
   .skip:focus {
     top: var(--space-xs);
   }
 
+  /* Full width: the menu button sits flush against the edge of the window. */
   .bar {
     display: flex;
-    align-items: center;
-    gap: var(--space-m);
-    min-height: 4rem;
-    padding-block: var(--space-xs);
-  }
-
-  /* ---- Dropdown sections ------------------------------------------------ */
-
-  .has-menu {
-    position: relative;
-  }
-
-  .has-menu summary {
-    gap: 0.35em;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  /* Safari still paints its own triangle without this. */
-  .has-menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /*
-   * Points down, and down is not a direction that mirrors. Built from
-   * physical borders on purpose: the logical ones swap sides under `dir=rtl`
-   * and the chevron ends up pointing into the text.
-   */
-  .chev {
-    width: 0.42em;
-    height: 0.42em;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform 0.15s ease;
-    translate: 0 -0.12em;
-  }
-
-  .has-menu details[open] .chev {
-    transform: rotate(225deg);
-    translate: 0 0.08em;
-  }
-
-  .panel {
-    position: absolute;
-    inset-block-start: calc(100% + var(--space-2xs));
-    /* Anchored to the side the reader starts from, so the panel opens inward
-       in Persian just as it does in English. */
-    inset-inline-start: 0;
-    z-index: 60;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: var(--space-m);
-    min-width: max(14rem, 100%);
-    padding: var(--space-m);
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-raised, 0 12px 32px rgb(0 0 0 / 0.18));
-  }
-
-  /*
-   * The leagues panel carries four categories and their leagues, and is wider
-   * than the item it hangs from. Anchored to that item it ran off the edge of
-   * the page — off the left in Persian, where the menu starts from the right —
-   * so a panel this size spans the header instead and lines its contents up
-   * with the page gutter.
-   */
-  .has-menu:has(.group + .group + .group) {
-    position: static;
-  }
-
-  .panel:has(.group + .group + .group) {
-    inset-inline: 0;
-    width: auto;
-    max-width: none;
-    border-inline: 0;
-    border-radius: 0 0 var(--radius) var(--radius);
-    padding-inline: max(var(--space-m), calc((100% - var(--content-width)) / 2 + var(--space-m)));
-  }
-
-  .group ul {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-2xs) 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .group-title {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    text-decoration: none;
-    padding-block: var(--space-3xs);
-  }
-
-  .group-title:hover {
-    color: var(--brand-accent);
-  }
-
-  .panel a {
-    color: inherit;
-    text-decoration: none;
-    display: block;
-    padding: 0.18rem 0;
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    letter-spacing: normal;
-    text-transform: none;
-    white-space: normal;
-    opacity: 1;
-  }
-
-  .panel li a:hover {
-    color: var(--brand-accent);
+    align-items: stretch;
+    height: 4.5rem;
+    padding-inline-start: max(var(--space-m), calc((100% - var(--content-width)) / 2 + var(--space-m)));
   }
 
   .wordmark {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    flex: none;
+    color: inherit;
     text-decoration: none;
     line-height: 1;
-    flex: none;
   }
 
-  /* Height-constrained so a logo of any aspect ratio sits on the same
-     baseline as the nav, rather than the header growing to fit it. */
+  /* Height-constrained so a logo of any aspect ratio sits in the bar the
+     same way, rather than the bar growing to fit it. */
   .logo {
-    height: 2.4rem;
+    height: 2.6rem;
     width: auto;
-    max-width: min(15rem, 45vw);
+    max-width: min(12rem, 45vw);
     object-fit: contain;
     object-position: left center;
   }
@@ -332,97 +405,434 @@ const t = {
   .mark {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 1.7rem;
-    letter-spacing: 0.02em;
+    font-size: 1.8rem;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
-  .tagline {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.72;
-    margin-top: 0.28rem;
+  /* Which logo shows follows the theme, the same way the tokens do. */
+  .on-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .site-header .on-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .site-header .on-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .site-header .on-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme="light"])) .site-header .on-dark {
+      display: block;
+    }
+  }
+
+  .primary {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
   }
 
   .nav {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: stretch;
     gap: var(--space-2xs);
     list-style: none;
     margin: 0;
-    padding: 0;
-    margin-inline-start: auto;
+    padding: 0 var(--space-m);
   }
 
-  /*
-   * A top-level entry is either a link or a disclosure, and the two must be
-   * indistinguishable. Styling only the anchors left "Categories" and "About"
-   * set in the body face at 17px beside a mono, uppercase 11px "NEWS".
-   */
+  .nav > li {
+    display: flex;
+  }
+
+  .nav > li > details {
+    display: flex;
+  }
+
+  /* A top-level entry is either a link or a disclosure; the two look alike. */
   .nav > li > a,
   .nav > li > details > summary {
     display: flex;
     align-items: center;
+    gap: 0.4em;
+    padding-inline: 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: inherit;
     text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    padding: 0.5rem 0.6rem;
-    border-radius: var(--radius-sm);
-    opacity: 0.85;
     white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    box-shadow: inset 0 -3px 0 transparent;
+    transition:
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  /* Safari still paints its own triangle without this. */
+  .nav summary::-webkit-details-marker {
+    display: none;
   }
 
   .nav > li > a:hover,
-  .nav > li > details > summary:hover {
-    opacity: 1;
-    background: color-mix(in srgb, var(--brand-on-surface) 12%, transparent);
+  .nav > li > details > summary:hover,
+  .nav details[open] > summary {
+    color: var(--brand-accent);
   }
 
-  /* The current section keeps an underline rather than a fill, so it reads as
-     position rather than as another hoverable target. */
+  /* The current section is marked by a bar along the bottom edge. */
   .nav > li > a[aria-current="page"],
-  .nav > li > details > summary[aria-current="page"] {
-    opacity: 1;
-    box-shadow: inset 0 -2px 0 currentColor;
+  .nav > li > details > summary[aria-current="page"],
+  .nav details[open] > summary {
+    box-shadow: inset 0 -3px 0 var(--brand-accent);
   }
 
+  /*
+   * Points down, and down is not a direction that mirrors. Built from
+   * physical borders on purpose: the logical ones swap sides under `dir=rtl`
+   * and the chevron ends up pointing into the text.
+   */
+  .chev {
+    width: 0.4em;
+    height: 0.4em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    translate: 0 -0.12em;
+    transition: transform 0.15s ease;
+  }
+
+  .nav details[open] .chev {
+    transform: rotate(225deg);
+    translate: 0 0.08em;
+  }
+
+  /* ---- Dropdown panel: spans the header, lined up with the page. -------- */
+
+  .panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .panel-inner {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) 1fr;
+    gap: var(--space-xl);
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-l) var(--space-m) var(--space-xl);
+  }
+
+  .panel a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .panel-title {
+    align-self: start;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .panel-title .arrow {
+    display: inline-block;
+    margin-inline-start: 0.3em;
+    color: var(--brand-accent);
+    transition: translate 0.15s ease;
+  }
+
+  .panel-title:hover .arrow {
+    translate: 4px 0;
+  }
+
+  :global([dir="rtl"]) .panel-title .arrow {
+    scale: -1 1;
+  }
+
+  :global([dir="rtl"]) .panel-title:hover .arrow {
+    translate: -4px 0;
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-l) var(--space-m);
+  }
+
+  .group-title {
+    display: block;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .group li a {
+    display: block;
+    padding-block: 0.15rem;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .panel a:hover,
+  .group li a:hover {
+    color: var(--brand-accent);
+  }
+
+  /* ---- Menu button: a solid block, flush to the window edge. ----------- */
+
+  .menu-button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background: var(--brand-accent);
+    color: #fff;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+
+  .menu-button:hover {
+    filter: brightness(1.1);
+  }
+
+  .menu-button:focus-visible {
+    outline-offset: -4px;
+    outline-color: #fff;
+  }
+
+  /* The dark-theme accent is light, so the icon on it turns dark. */
+  :global(:root[data-theme="dark"]) .menu-button {
+    color: var(--ground);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .menu-button {
+      color: var(--ground);
+    }
+  }
+
+  .burger,
+  .burger::before,
+  .burger::after,
+  .cross::before,
+  .cross::after {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+
+  .burger {
+    position: relative;
+  }
+
+  .burger::before,
+  .burger::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+  }
+
+  .burger::before {
+    top: -0.45rem;
+  }
+
+  .burger::after {
+    top: 0.45rem;
+  }
+
+  .cross {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .cross::before,
+  .cross::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 0;
+  }
+
+  .cross::before {
+    rotate: 45deg;
+  }
+
+  .cross::after {
+    rotate: -45deg;
+  }
+
+  /* On a phone the sections live in the menu alone. */
   @media (max-width: 62rem) {
+    .primary {
+      display: none;
+    }
+
     .bar {
-      flex-wrap: wrap;
-      row-gap: var(--space-xs);
+      height: 4rem;
     }
 
-    .nav {
-      order: 3;
-      width: 100%;
-      margin-inline-start: 0;
-      /*
-       * Wraps rather than scrolls. A scrolling strip needs `overflow-x` on the
-       * list, and that establishes a clipping box which cuts the dropdown
-       * panels off at the header's edge — they are positioned relative to an
-       * item inside it. Wrapping costs a second row on narrow screens and
-       * keeps the submenus visible, which is the better trade.
-       */
-      flex-wrap: wrap;
-      row-gap: var(--space-2xs);
-      padding-bottom: var(--space-2xs);
+    .menu-button {
+      width: 4rem;
     }
+  }
 
-    /* Anchored to the header rather than the item, so a panel opening from a
-       wrapped row cannot hang off the side of the viewport. */
-    .has-menu {
-      position: static;
-    }
+  /* ---- Full-screen menu ------------------------------------------------- */
 
-    .panel {
-      inset-inline: 0;
-      width: auto;
-      max-width: none;
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--brand-surface);
+    color: var(--brand-on-surface);
+    overflow-y: auto;
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in 0.22s ease-out;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.75rem;
     }
+  }
+
+  .menu::backdrop {
+    background: transparent;
+  }
+
+  :global(html:has(.menu[open])) {
+    overflow: hidden;
+  }
+
+  .menu-head {
+    display: flex;
+    align-items: stretch;
+    height: 4.5rem;
+    flex: none;
+    padding-inline-start: max(var(--space-m), calc((100% - var(--content-width)) / 2 + var(--space-m)));
+  }
+
+  .menu .menu-button {
+    background: var(--brand-on-surface);
+    color: var(--brand-surface);
+  }
+
+  .menu a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .menu-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    align-content: start;
+    padding-block: var(--space-xl);
+  }
+
+  .menu-section-title {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .menu-section-title[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 currentColor;
+  }
+
+  .menu-groups,
+  .menu-leaves {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
+  }
+
+  .menu-group-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .menu-leaves {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: var(--space-3xs);
+  }
+
+  .menu-leaves a {
+    font-size: 0.94rem;
+    opacity: 0.72;
+  }
+
+  .menu a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .menu-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    margin-top: auto;
+    padding-block: var(--space-m) var(--space-l);
+    border-top: 1px solid color-mix(in srgb, var(--brand-on-surface) 18%, transparent);
+  }
+
+  .menu-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    font-weight: 600;
+  }
+
+  .menu-foot :global(.toggle) {
+    margin-inline-start: auto;
   }
 </style>

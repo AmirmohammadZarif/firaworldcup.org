@@ -1,8 +1,8 @@
 ---
-title: Submission
+title: "FIRA World Summit 2023: How to submit"
 date: 2023-03-25T16:59:30
 draft: false
-summary: FIRA 2023 World Summit   Submission Papers submitted should be written in English and at least two pages in single-column formats. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program
+summary: "Papers in English, at least two pages, submitted through EasyChair and peer-reviewed."
 cover: /uploads/2023-03-photo_2023-03-08_20-25-43.jpg
 source:
   origin: wordpress

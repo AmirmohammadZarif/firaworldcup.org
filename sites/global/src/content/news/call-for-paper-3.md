@@ -1,6 +1,7 @@
 ---
-title: Call for Paper
+title: "FIRA World Summit 2023: Call for papers"
 date: 2023-03-25T17:06:08
+summary: "Short papers wanted for the 2023 Summit, held alongside the RoboWorld Cup in Wolfenbüttel on 17–21 July."
 draft: false
 cover: /uploads/2023-03-photo_2023-03-08_20-25-43.jpg
 source:

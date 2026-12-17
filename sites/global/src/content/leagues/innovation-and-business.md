@@ -1,7 +1,7 @@
 ---
 title: Innovation and Business
 category: challenge
-summary: Introduction Nowadays, many robotics researchers and inventors are developing a project with a particular purpose, beyond the objectives of the existing FIRA leagues. This new league is a place for demonstration of innovation and creativity in robotics, artificial intelligence, automation, and its related fields. Participants in
+summary: "Teams pitch an original robotics or AI project to judges, investors and industry."
 cover: /uploads/2021-09-Creativity1.png
 draft: false
 rules:

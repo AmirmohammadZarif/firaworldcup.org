@@ -152,10 +152,9 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
   }
 
   .crumb a {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.864rem;
+    font-weight: 600;
     text-decoration: none;
     color: var(--ink-muted);
   }
@@ -164,21 +163,30 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     color: var(--brand-accent);
   }
 
+  /* A solid band of the category's hue, the same block it has on the front
+     page. Darkened so white text keeps its contrast in both themes. */
   .head {
-    border-bottom: var(--stripe) solid var(--hue);
-    padding-bottom: var(--space-m);
+    padding: var(--space-xl) var(--space-l);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--hue) 78%, #000);
+    color: #fff;
+  }
+
+  .head :global(.label) {
+    color: inherit;
+    opacity: 0.8;
   }
 
   h1 {
     font-size: var(--step-4);
+    line-height: 0.92;
     text-transform: uppercase;
-    color: var(--hue);
   }
 
   .lede {
     margin-top: var(--space-xs);
     font-size: var(--step-1);
-    color: var(--ink-muted);
+    opacity: 0.9;
     max-width: var(--prose-width);
   }
 
@@ -199,7 +207,6 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
 
   h2 {
     font-size: var(--step-2);
-    text-transform: uppercase;
     margin-bottom: var(--space-s);
   }
 
@@ -221,23 +228,22 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     text-decoration: none;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-left: var(--stripe) solid var(--hue);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     transition:
-      border-left-width 0.15s ease,
+      border-color 0.15s ease,
       box-shadow 0.15s ease;
   }
 
   .leagues a:hover {
-    border-left-width: 8px;
+    border-color: var(--hue);
     box-shadow: var(--shadow-raise);
   }
 
   .name {
-    font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--step-1);
-    line-height: 1.15;
+    line-height: 1.2;
+    color: var(--hue);
   }
 
   .note {
@@ -255,10 +261,9 @@ const rulesText = rules.type === "markdown" ? await marked.parse(rules.content) 
     display: inline-block;
     background: var(--hue);
     color: var(--surface);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.888rem;
+    font-weight: 600;
     text-decoration: none;
     padding: 0.85em 1.5em;
     border-radius: var(--radius-sm);

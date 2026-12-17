@@ -1,7 +1,7 @@
 ---
 title: Autonomous Race
 category: air
-summary: Introduction The goal of FIRA Air – Autonomous Race competition is encouraging research teams to design an agile and autonomous navigation system for the drones which can compete against human pilots in a 3D race track. Right now, a manually controlled drone with a
+summary: "Autonomous drones race a 3D track, aiming to close the gap with skilled human pilots."
 cover: /uploads/2021-09-Untitled14474.jpg
 draft: false
 rules:

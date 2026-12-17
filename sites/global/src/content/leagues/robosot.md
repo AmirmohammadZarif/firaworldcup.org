@@ -1,7 +1,7 @@
 ---
 title: RoboSot
 category: sports
-summary: Introduction Research on mobile robot platforms is receiving an increasing share of attention, especially in the area of household domestic appliances. The problems and challenges facing the development of these platforms are many, varied and often significantly different from the problems faced in both
+summary: "Fully autonomous mid-sized robots take on household and service tasks."
 cover: /uploads/2021-09-robosot.png
 draft: false
 rules:

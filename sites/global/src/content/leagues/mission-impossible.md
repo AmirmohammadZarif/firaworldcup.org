@@ -1,7 +1,7 @@
 ---
 title: Mission Impossible
 category: youth
-summary: Introduction   The goal of this competition is to provide an event that requires students to use their imagination and creativity to solve various problems using commonly available items such as popsicles and rubber bands and simple tools such as scissors and hammers. The students are not
+summary: "Students solve set problems using only everyday materials and simple hand tools."
 cover: /uploads/2021-09-mission.jpg
 draft: false
 rules:

@@ -1,8 +1,8 @@
 ---
-title: Submission
+title: "FIRA World Summit 2022: How to submit"
 date: 2022-04-17T23:15:19
 draft: false
-summary: FIRA 2022 World Summit Submission Papers submitted should be written in English and at least two pages in single-column formats. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program
+summary: "Papers in English, at least two pages, LNAI format, peer-reviewed by the Summit committee."
 cover: /uploads/2022-04-fira_world_summit_2022.jpeg
 coverAlt: FIRA World Summit 2022 Poster
 topics:

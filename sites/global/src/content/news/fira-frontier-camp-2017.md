@@ -2,7 +2,7 @@
 title: FIRA Frontier Camp (FFC) 2017
 date: 2021-09-29T03:36:52
 draft: false
-summary: Call for participation National Kaohsiung First University of Science and Technology No. 1, University Road, YanChao District, Kaohsiung City 824, Taiwan (R. O. C.) Important Dates 31st May 2017 Deadline for submission of qualification material 15th June, 2017 Notification to qualified participants 30th June, 2017
+summary: "A hands-on robotics camp in Kaohsiung, Taiwan, run just before the 2017 RoboWorld Cup."
 cover: /uploads/2021-09-ffc17.jpg
 topics:
   - frontier

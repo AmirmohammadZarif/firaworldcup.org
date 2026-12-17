@@ -1,10 +1,11 @@
 ---
 import Flag from "./Flag.astro";
-import { formatDateRange, formatPlace } from "./dates.ts";
+import { formatCompactRange, formatPlace } from "./dates.ts";
 
 /**
- * A past or regional event in a list. Status is carried by a coloured dot and
- * a word, not by colour alone.
+ * A past or regional event in a list: a grey card with the dates as its
+ * headline and a status badge at the foot. Status is carried by an icon and a
+ * word, not by colour alone.
  */
 /** Status words, passed in so a non-English site can translate them. */
 interface Labels {
@@ -60,13 +61,14 @@ const t = {
 // The raw value is a schema id, not something to show a reader.
 const kindLabel = kind ? (labels.kinds?.[kind] ?? kind) : undefined;
 
-const dateLine = formatDateRange(startDate, endDate, locale);
+const dateLine = formatCompactRange(startDate, endDate, locale);
 const place = formatPlace([city, country], locale);
 const now = Date.now();
 const finished = (endDate ?? startDate).getTime() < now;
 const running = !finished && startDate.getTime() <= now;
 
 const status = running ? t.live : finished ? t.concluded : t.upcoming;
+const upcoming = !running && !finished;
 const statusColor = running
   ? "var(--status-live)"
   : finished
@@ -93,15 +95,9 @@ const statusColor = running
   }
 
   <div class="body">
-    <div class="head">
-      <span class="status label">
-        <span class="dot" aria-hidden="true" />
-        {status}
-      </span>
-      {kindLabel && <span class="label kind">{kindLabel}</span>}
-    </div>
+    {kindLabel && <span class="kind">{kindLabel}</span>}
 
-    <p class="dates label tabular">{dateLine}</p>
+    <p class="dates tabular">{dateLine}</p>
     <h3 class="title">
       {href ? <a class="title-link" href={href}>{title}</a> : title}
     </h3>
@@ -114,49 +110,56 @@ const statusColor = running
       )
     }
 
-    {
-      website && (
-        <a class="link" href={website} rel="noopener" target="_blank">
-          {t.eventWebsite}
-          <span class="arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-      )
-    }
+    <div class="foot">
+      <span class="status">
+        {
+          upcoming ? (
+            <svg class="clock" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8 4.75V8l2.25 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          ) : (
+            <span class="dot" aria-hidden="true" />
+          )
+        }
+        {status}
+      </span>
+      {
+        website && (
+          <a class="link" href={website} rel="noopener" target="_blank">
+            {t.eventWebsite}
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
   </div>
 </article>
 
 <style>
-  /* Onward, so it turns around with the writing direction. */
-  .arrow {
-    display: inline-block;
-    margin-inline-start: 0.3em;
-  }
-
-  :global([dir="rtl"]) .arrow {
-    scale: -1 1;
-  }
-
   .event {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: var(--stripe) solid var(--status-color);
-    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-lg);
     height: 100%;
     overflow: hidden;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .event:has(.title-link):hover {
+    box-shadow: var(--shadow-raise);
   }
 
   .body {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2xs);
     padding: var(--space-m);
-    /* Pushes the website link to the bottom so a row of cards of unequal
-       height still lines its links up. */
+    /* Pushes the foot to the bottom so a row of cards of unequal height still
+       lines its badges up. */
     flex: 1;
   }
 
@@ -171,41 +174,33 @@ const statusColor = running
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: top center;
-    background: var(--surface-sunken);
+    background: var(--line);
     display: block;
   }
 
-  .head {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-xs);
-    margin-bottom: var(--space-2xs);
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    color: var(--status-color);
-  }
-
-  .dot {
-    width: 0.5em;
-    height: 0.5em;
-    border-radius: 50%;
-    background: currentColor;
-    flex: none;
-  }
-
   .kind {
-    text-align: end;
+    padding: 0.2em 0.7em;
+    margin-bottom: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .dates {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   .title {
-    font-size: var(--step-1);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
     line-height: var(--leading-snug);
-    font-weight: 700;
-    margin-top: var(--space-2xs);
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .title-link {
@@ -224,8 +219,9 @@ const statusColor = running
     inset: 0;
   }
 
-  .title-link:hover {
-    color: var(--brand-accent);
+  .event:hover .title-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .place {
@@ -236,15 +232,49 @@ const statusColor = running
     font-size: var(--step--1);
   }
 
+  .foot {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-top: auto;
+    padding-top: var(--space-s);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.25em 0.75em;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: var(--status-color);
+    flex: none;
+  }
+
+  .clock {
+    width: 1em;
+    height: 1em;
+    color: var(--status-color);
+    flex: none;
+  }
+
   .link {
     position: relative;
     z-index: 1;
-    margin-top: auto;
-    padding-top: var(--space-s);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-size: 0.864rem;
+    font-weight: 600;
     text-decoration: none;
     color: var(--brand-accent);
   }
@@ -252,5 +282,14 @@ const statusColor = running
   .link:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .arrow {
+    display: inline-block;
+    margin-inline-start: 0.25em;
+  }
+
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
   }
 </style>

@@ -2,7 +2,7 @@
 title: FIRA RoboWorld Cup and Summit 2024 Call for Paper
 date: 2024-05-04T17:38:13
 draft: false
-summary: FIRA RoboWorld Cup and Summit 2024 5-9 August, 2024, Sao Luis, State of Maranhão, Brasil The Federation of International RoboSports Association (FIRA) invites new and old participants to the FIRA 2024 RoboWorld Cup and Summit in Sao Luis, Brazil. The competition is to
+summary: "Teams and researchers are invited to São Luís, Maranhão, Brazil, for the 2024 cup and summit, 5–9 August."
 cover: /uploads/2024-05-IMG_0065.jpg
 topics:
   - news

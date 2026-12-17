@@ -1,6 +1,7 @@
 ---
 title: FIRA World Summit 2023
 date: 2023-03-25T16:51:24
+summary: "The 2023 Summit meets alongside the RoboWorld Cup in Wolfenbüttel, Germany, 17–21 July."
 draft: false
 cover: /uploads/2023-03-photo_2023-03-08_20-25-43.jpg
 source:

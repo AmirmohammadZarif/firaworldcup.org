@@ -1,7 +1,7 @@
 ---
 title: Autonomous Cars
 category: challenge
-summary: Introduction Autonomous cars are one of the most interesting topics in the world. And developing them can be challenging in both hardware and software. The goal of FIRA Autonomous Cars Race Challenge is to encourage researchers designing and implementing an autonomous car and finally build this
+summary: "Teams build a fully autonomous RC-sized electric car and race it around set tracks."
 cover: /uploads/2021-09-123818-1.jpg
 draft: false
 rules:

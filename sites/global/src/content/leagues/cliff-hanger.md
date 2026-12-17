@@ -1,7 +1,7 @@
 ---
 title: Cliff Hanger
 category: youth
-summary: Introduction   This is a match fought between two teams in two different classes, Lightweight (Mrobot<1Kg) and Heavyweight categories (1Kg)   Rules
+summary: "Two teams' robots face off in Lightweight (under 1 kg) and Heavyweight classes."
 cover: /uploads/2021-09-cliffhanger.jpg
 draft: false
 rules:

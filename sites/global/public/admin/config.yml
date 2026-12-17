@@ -490,7 +490,14 @@ collections:
             required: false
             media_folder: /sites/global/public/brand
             public_folder: /brand
-            hint: Sits on the dark header, so upload the light version. Leave empty to show the short name as type.
+            hint: The light version, for dark grounds — the menu, and the header in dark mode. Leave both logos empty to show the short name as type.
+          - label: Logo on light
+            name: logoOnLight
+            widget: image
+            required: false
+            media_folder: /sites/global/public/brand
+            public_folder: /brand
+            hint: The full-colour version, for the white header. Without it the light logo is used everywhere.
           - label: Language
             name: locale
             widget: select

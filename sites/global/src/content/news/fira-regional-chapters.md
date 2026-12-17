@@ -2,7 +2,7 @@
 title: FIRA Regional Chapters
 date: 2021-09-23T07:10:43
 draft: false
-summary: FIRA Regional Chapters A sufficiently large number of teams, researchers and teachers from any nation, group of nations, or nation-sized region (henceforth “region”)
+summary: "How a country or region with strong FIRA participation can form a chapter, and what chapters do."
 cover: /uploads/2021-09-audience.png
 topics:
   - organization

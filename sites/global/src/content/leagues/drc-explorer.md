@@ -1,7 +1,7 @@
 ---
 title: DRC-Explorer
 category: youth
-summary: Introduction An earthquake has happened and people have been trapped in a building. There are some wounded among these people who need immediate help. Also, there are some that have not been physically harmed and they just need food to be alive. Their location and
+summary: "After a simulated earthquake, a robot must deliver aid and food packages to trapped survivors."
 cover: /uploads/2021-09-IMG_0427813-scaled.jpeg
 draft: false
 rules:

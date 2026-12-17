@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "./social.ts";
+
 /** A titled column of links, for sites that need more than social icons. */
 interface LinkGroup {
   title: string;
@@ -40,25 +42,7 @@ const {
 } = Astro.props;
 
 const year = new Date().getFullYear();
-/*
- * The config keys are ids — "instagram", "telegram" — and were being printed
- * as-is, lowercase, in the middle of a Persian footer. These are proper nouns
- * and read the same in every language, so they are mapped rather than
- * translated.
- */
-const NETWORKS: Record<string, string> = {
-  instagram: "Instagram",
-  linkedin: "LinkedIn",
-  youtube: "YouTube",
-  telegram: "Telegram",
-  aparat: "آپارات",
-  x: "X",
-  facebook: "Facebook",
-};
-
-const links = Object.entries(social)
-  .filter(([, url]) => Boolean(url))
-  .map(([name, url]) => [NETWORKS[name] ?? name, url] as const);
+const links = socialLinks(social);
 const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...labels };
 ---
 
@@ -121,25 +105,28 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
 
 <style>
   .site-footer {
-    margin-top: var(--space-2xl);
+    margin-top: var(--space-xl);
     background: var(--brand-surface);
     color: var(--brand-on-surface);
   }
 
   .inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l);
-    justify-content: space-between;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(14rem, 1.6fr) repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
     padding-block: var(--space-xl);
+  }
+
+  .social,
+  .meta {
+    grid-column: 1 / -1;
   }
 
   .name {
     font-family: var(--font-display);
     font-weight: 900;
     font-size: var(--step-2);
-    text-transform: uppercase;
     line-height: 1;
   }
 
@@ -178,11 +165,14 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
 
   .group a {
     color: inherit;
+    text-decoration: none;
+    opacity: 0.85;
     text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   }
 
   .group a:hover {
-    text-decoration-color: currentColor;
+    opacity: 1;
+    text-decoration: underline;
   }
 
   .social {
@@ -192,10 +182,9 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
   }
 
   .social a {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.864rem;
+    font-weight: 600;
     text-decoration: none;
     opacity: 0.85;
     border-bottom: 1px solid transparent;
@@ -209,9 +198,11 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
 
   .meta {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-    text-align: end;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+    padding-top: var(--space-m);
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
 
   .repo {

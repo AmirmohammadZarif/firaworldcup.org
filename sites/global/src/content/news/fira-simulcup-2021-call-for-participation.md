@@ -2,7 +2,7 @@
 title: FIRA SimulCup 2021 Call for Participation
 date: 2021-10-31T16:27:49
 draft: false
-summary: FIRA SimulCup 2021 Introduction FIRA 2021 will run as a hybrid event with some real robot competitions and some virtual ones. The main competition will be held in St. Luis, Brasil, and hence FIRA SimulCup 2021 will be a Brazilian themed event. However,
+summary: "A hybrid 2021: real-robot events in São Luís, Brazil, with virtual events for teams who cannot travel."
 cover: /uploads/2021-10-FIRA_SimulCup_Poster.png
 coverAlt: FIRA SimulCup 2021
 topics:

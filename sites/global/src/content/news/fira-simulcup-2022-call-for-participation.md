@@ -2,7 +2,7 @@
 title: FIRA SimulCup 2022 Call for Participation
 date: 2022-04-17T21:36:34
 draft: false
-summary: FIRA SimulCup 2022 Introduction Many places in the world are still under various COVID-related restrictions. Therefore, it is impossible for many of our participants to travel internationally. Therefore, FIRA 2022 will be organized as a SimulCup, that is, real robot events will be organized
+summary: "Real-robot events run and judged at the same time in hubs worldwide, for teams who cannot travel."
 cover: /uploads/2022-04-FIRA_Poster_05.jpeg
 coverAlt: FIRA SimulCup 2022 Poster
 topics:

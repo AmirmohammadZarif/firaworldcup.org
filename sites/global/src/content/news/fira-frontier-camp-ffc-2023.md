@@ -2,7 +2,7 @@
 title: FIRA Frontier Camp (FFC) 2023
 date: 2023-03-25T16:20:09
 draft: false
-summary: Call for participation 14th – 16th July 2023, Wolfenbüttel, Germany The FIRA Frontiers Camp (FFC), to be held just prior to the FIRA RoboWorld Cup, provides a unique opportunity to learn the fundamentals of robotics. The focus is on basic problem-solving strategies, system development, testing,
+summary: "Physics, coding and control for students in Wolfenbüttel, Germany, 14–16 July 2023, just before the cup."
 topics:
   - frontier
 source:

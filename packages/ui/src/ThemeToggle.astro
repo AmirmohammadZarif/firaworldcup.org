@@ -22,12 +22,14 @@
 
 <script is:inline>
   // Applied before paint by the inline script in the layout head; this only
-  // handles the click and remembers the choice.
+  // handles the click and remembers the choice. The header renders more than
+  // one switch, and an inline script runs once per copy, so the first copy
+  // wires up every button and the rest stand down.
   (() => {
-    const button = document.querySelector("[data-theme-toggle]");
-    if (!button) return;
+    if (window.__firaThemeToggle) return;
+    window.__firaThemeToggle = true;
 
-    button.addEventListener("click", () => {
+    const toggle = () => {
       const root = document.documentElement;
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const current = root.dataset.theme ?? (prefersDark ? "dark" : "light");
@@ -39,7 +41,11 @@
       } catch {
         // Private mode — the choice just won't persist.
       }
-    });
+    };
+
+    for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+      button.addEventListener("click", toggle);
+    }
   })();
 </script>
 

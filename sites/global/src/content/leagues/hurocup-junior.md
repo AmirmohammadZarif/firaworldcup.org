@@ -1,7 +1,7 @@
 ---
 title: HuroCup Junior
 category: youth
-summary: Introduction The HuroCup Junior competition emphasizes the development of flexible, robust, and versatile robots that can perform many different tasks in different domains. HuroCup encourages research into the many areas of humanoid robotics, especially walking and balancing complex motion planning, and human-robot interaction. In addition
+summary: "The HuroCup decathlon for younger teams: humanoids sprint, shoot, lift and play across ten events."
 cover: /uploads/2021-09-HumanoidBiathlon809.png
 draft: false
 rules:

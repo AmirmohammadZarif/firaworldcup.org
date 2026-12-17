@@ -1,7 +1,7 @@
 ---
 import Base from "@fira/site-core/layouts/Base.astro";
 import EventHero from "@fira/ui/EventHero.astro";
-import EventCard from "@fira/ui/EventCard.astro";
+import EventTile from "@fira/ui/EventTile.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
@@ -13,25 +13,45 @@ const [news, categories, events] = await Promise.all([
   getEventGroups(),
 ]);
 
-const latest = news.slice(0, 4);
+const [lead, ...rest] = news.slice(0, 4);
+const featured = events.featured;
 const regional = events.regional.slice(0, 4);
-const past = events.past.slice(0, 3);
+// The hero already shows the featured cup; don't list it again below.
+const past = events.past.filter((event) => event.id !== featured?.id).slice(0, 3);
+
+const isCup = featured?.data.kind !== "regional";
+const eyebrow = events.next
+  ? isCup ? "Next World Cup" : "Next event"
+  : isCup ? "Latest World Cup" : "Latest event";
+
+const tile = (event: (typeof events.past)[number], tone: number) => ({
+  href: `/events/${event.id}`,
+  title: event.data.title,
+  startDate: event.data.startDate,
+  endDate: event.data.endDate,
+  city: event.data.city,
+  country: event.data.country,
+  tone,
+  locale: site.locale,
+  flagBase: site.flagBase,
+});
 ---
 
 <Base>
   {
-    events.featured && (
+    featured && (
       <EventHero
-        eyebrow={events.next ? "Upcoming event" : "Most recent event"}
-        title={events.featured.data.title}
-        startDate={events.featured.data.startDate}
-        endDate={events.featured.data.endDate}
-        city={events.featured.data.city}
-        country={events.featured.data.country}
-        website={events.featured.data.website}
-        posterAlt={events.featured.data.posterAlt}
-        image={events.featured.data.heroImage}
-        poster={events.featured.data.poster}
+        eyebrow={eyebrow}
+        href={`/events/${featured.id}`}
+        title={featured.data.title}
+        startDate={featured.data.startDate}
+        endDate={featured.data.endDate}
+        city={featured.data.city}
+        country={featured.data.country}
+        website={featured.data.website}
+        posterAlt={featured.data.posterAlt}
+        image={featured.data.heroImage}
+        poster={featured.data.poster}
         locale={site.locale}
         flagBase={site.flagBase}
       />
@@ -39,8 +59,45 @@ const past = events.past.slice(0, 3);
   }
 
   <div class="wrap stack">
+    {
+      lead && (
+        <section>
+          <SectionHead title="Latest news" href="/news" />
+          <NewsCard
+            lead
+            href={`/news/${lead.id}`}
+            title={lead.data.title}
+            date={lead.data.date}
+            summary={lead.data.summary}
+            cover={lead.data.cover}
+            coverAlt={lead.data.coverAlt}
+            categories={lead.data.categories}
+            locale={site.locale}
+          />
+          {
+            rest.length > 0 && (
+              <div class="news-row">
+                {rest.map((entry) => (
+                  <NewsCard
+                    href={`/news/${entry.id}`}
+                    title={entry.data.title}
+                    date={entry.data.date}
+                    summary={entry.data.summary}
+                    cover={entry.data.cover}
+                    coverAlt={entry.data.coverAlt}
+                    categories={entry.data.categories}
+                    locale={site.locale}
+                  />
+                ))}
+              </div>
+            )
+          }
+        </section>
+      )
+    }
+
     <section>
-      <SectionHead eyebrow="Competition" title="Categories" href="/categories" />
+      <SectionHead title="Competitions" href="/categories" />
       <ul class="categories">
         {
           categories.map(({ category, leagues }) => (
@@ -50,8 +107,9 @@ const past = events.past.slice(0, 3);
                 {category.data.summary && (
                   <span class="category-note">{category.data.summary}</span>
                 )}
-                <span class="label category-count">
+                <span class="category-leagues">
                   {leagues.length === 1 ? "1 league" : `${leagues.length} leagues`}
+                  <span aria-hidden="true">→</span>
                 </span>
               </a>
             </li>
@@ -60,41 +118,12 @@ const past = events.past.slice(0, 3);
       </ul>
     </section>
 
-    <section>
-      <SectionHead eyebrow="Latest" title="News" href="/news" />
-      <div class="list">
-        {
-          latest.map((entry) => (
-            <NewsCard
-              href={`/news/${entry.id}`}
-              title={entry.data.title}
-              date={entry.data.date}
-              summary={entry.data.summary}
-              cover={entry.data.cover}
-              coverAlt={entry.data.coverAlt}
-              categories={entry.data.categories}
-            />
-          ))
-        }
-      </div>
-    </section>
-
     {
       regional.length > 0 && (
         <section>
-          <SectionHead eyebrow="Around the world" title="Regional events" href="/events" />
+          <SectionHead title="Regional opens" href="/events" />
           <div class="grid">
-            {regional.map((event) => (
-              <EventCard
-                title={event.data.title}
-                startDate={event.data.startDate}
-                endDate={event.data.endDate}
-                city={event.data.city}
-                country={event.data.country}
-                website={event.data.website}
-                kind={event.data.kind}
-              />
-            ))}
+            {regional.map((event, i) => <EventTile {...tile(event, i)} />)}
           </div>
         </section>
       )
@@ -103,19 +132,9 @@ const past = events.past.slice(0, 3);
     {
       past.length > 0 && (
         <section>
-          <SectionHead eyebrow="Archive" title="Past world cups" href="/events" />
+          <SectionHead title="Past World Cups" href="/past-events" linkLabel="Full history" />
           <div class="grid">
-            {past.map((event) => (
-              <EventCard
-                title={event.data.title}
-                startDate={event.data.startDate}
-                endDate={event.data.endDate}
-                city={event.data.city}
-                country={event.data.country}
-                website={event.data.website}
-                kind={event.data.kind}
-              />
-            ))}
+            {past.map((event, i) => <EventTile {...tile(event, i + 1)} />)}
           </div>
         </section>
       )
@@ -128,29 +147,28 @@ const past = events.past.slice(0, 3);
     display: flex;
     flex-direction: column;
     gap: var(--space-2xl);
-    padding-block: var(--space-2xl);
+    padding-block: var(--space-xl);
   }
 
-  .list {
+  .news-row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
     gap: var(--space-m);
-    align-items: start;
+    margin-top: var(--space-m);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-s);
   }
 
-  /* Category tiles are a row of colour-coded bars — the hue is the category's
-     own identity, carried through from the chips in the news list and from
-     every league inside it. */
+  /* Each category is a solid block of its own hue — the same hue that marks
+     it on chips and league pages. */
   .categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-    gap: var(--space-xs);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-s);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -159,41 +177,64 @@ const past = events.past.slice(0, 3);
   .categories a {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
     height: 100%;
-    padding: var(--space-m);
+    min-height: clamp(9rem, 28vw, 13rem);
+    padding: var(--space-l) var(--space-m) var(--space-m);
     text-decoration: none;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: var(--stripe) solid var(--hue);
-    border-radius: var(--radius-sm);
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
+    color: #fff;
+    /* Darkened so small white text on the lighter hues still clears 4.5:1. */
+    background: color-mix(in srgb, var(--hue) 82%, #000);
+    border-radius: var(--radius-lg);
+    transition: filter 0.15s ease;
   }
 
   .categories a:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-raise);
+    filter: brightness(1.08);
   }
 
   .category-name {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: var(--step-1);
+    font-size: var(--step-3);
+    line-height: 0.95;
     text-transform: uppercase;
-    color: var(--hue);
-    line-height: 1;
   }
 
   .category-note {
     font-size: var(--step--1);
-    color: var(--ink-muted);
     line-height: 1.45;
+    opacity: 0.92;
   }
 
-  .category-count {
+  .category-leagues {
     margin-top: auto;
-    padding-top: var(--space-xs);
+    padding-top: var(--space-s);
+    border-top: 1px solid rgb(255 255 255 / 0.3);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* The dark-theme hues are lighter, so the type on them turns dark. */
+  :global(:root[data-theme="dark"]) .categories a {
+    color: #0b1020;
+    background: var(--hue);
+  }
+
+  :global(:root[data-theme="dark"]) .category-leagues {
+    border-top-color: rgb(0 0 0 / 0.2);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .categories a {
+      color: #0b1020;
+      background: var(--hue);
+    }
+
+    :global(:root:not([data-theme="light"])) .category-leagues {
+      border-top-color: rgb(0 0 0 / 0.2);
+    }
   }
 </style>

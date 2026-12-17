@@ -2,7 +2,7 @@
 title: FIRA World Summit 2021 Call for paper
 date: 2021-09-23T06:21:40
 draft: false
-summary: FIRA 2021 World Summit Call for paper The FIRA World Summit will be held in conjunction with FIRA Robot World SimulCup, from 1st to 7th of December 2021. The purposes of organizing FIRA RoboWorldCup and Summit are to
+summary: "Short papers wanted for the 2021 Summit, held online with the SimulCup on 1–7 December."
 cover: /uploads/2021-09-firasummit-1.png
 topics:
   - news

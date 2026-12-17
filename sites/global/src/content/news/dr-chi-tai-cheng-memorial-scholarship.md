@@ -2,7 +2,7 @@
 title: Dr. Chi Tai Cheng Memorial Scholarship
 date: 2021-09-28T05:20:52
 draft: false
-summary: Dr. Chi Tai Cheng Memorial Scholarship To all FIRA Participants, Dr. Chi-Tai Cheng was a very active and influential member of the FIRA community. He first participated with the team TKU from Tamkang University,
+summary: "A scholarship in memory of Dr Chi-Tai Cheng, a FIRA competitor and organiser since 2003."
 cover: /uploads/2021-10-drchitai.png
 topics:
   - research

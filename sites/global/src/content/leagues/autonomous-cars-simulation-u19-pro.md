@@ -1,7 +1,7 @@
 ---
 title: Autonomous Cars Simulation (U19/Pro)
 category: challenge
-summary: Introduction Autonomous cars are one of the most interesting topics in the world. And developing them can be challenging in both hardware and software. The goal of FIRA Autonomous Cars Race Challenge is to encourage researchers designing and implementing an autonomous car and finally build this
+summary: "The Autonomous Cars race, run in simulation, with an under-19 and a professional class."
 cover: /uploads/2023-11-maxresdefault.jpg
 draft: false
 rules:

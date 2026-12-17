@@ -6,6 +6,7 @@
   "domain": "firaworldcup.org",
   "url": "https://firaworldcup.org",
   "logo": "/brand/fira-logo-white.png",
+  "logoOnLight": "/brand/fira-logo-colour.png",
   "locale": "en-GB",
   "repoUrl": "https://github.com/AmirmohammadZarif/firaworldcup.org",
   "colors": {
@@ -142,6 +143,63 @@
         {
           "label": "Objectives",
           "href": "/objectives"
+        }
+      ]
+    }
+  ],
+  "footerGroups": [
+    {
+      "title": "Competitions",
+      "items": [
+        {
+          "label": "FIRA Challenge",
+          "href": "/categories/challenge"
+        },
+        {
+          "label": "FIRA Air",
+          "href": "/categories/air"
+        },
+        {
+          "label": "FIRA Sports",
+          "href": "/categories/sports"
+        },
+        {
+          "label": "FIRA Youth",
+          "href": "/categories/youth"
+        }
+      ]
+    },
+    {
+      "title": "Events",
+      "items": [
+        {
+          "label": "All events",
+          "href": "/events"
+        },
+        {
+          "label": "Past events",
+          "href": "/past-events"
+        },
+        {
+          "label": "News",
+          "href": "/news"
+        }
+      ]
+    },
+    {
+      "title": "Federation",
+      "items": [
+        {
+          "label": "About FIRA",
+          "href": "/about"
+        },
+        {
+          "label": "Organization",
+          "href": "/organization"
+        },
+        {
+          "label": "Mission",
+          "href": "/mission"
         }
       ]
     }

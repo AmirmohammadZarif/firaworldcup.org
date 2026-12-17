@@ -1,8 +1,8 @@
 ---
-title: Call for Paper
+title: "FIRA World Summit 2022: Call for papers"
 date: 2022-04-17T22:44:39
 draft: false
-summary: FIRA 2021 World Summit Call for paper The FIRA World Summit will be held in conjunction with FIRA Robot World SimulCup, from 26th to 30th of August 2022. The purposes of organizing FIRA RoboWorldCup and Summit are
+summary: "Short papers on robotics, intelligent systems and simulation for the 2022 Summit, held with the SimulCup on 26–30 August."
 cover: /uploads/2022-04-fira_world_summit_2022.jpeg
 coverAlt: FIRA World Summit 2022 Poster
 topics:

@@ -1,7 +1,7 @@
 ---
 title: Emergency Service Indoor
 category: air
-summary: Introduction The goal of FIRA Air competition is to encourage research teams for solving current problems of developing a smart and efficient drone in both commercial and industrial fields. While drones are used widely for aerial imaging, there are still lots of challenges when it
+summary: "Drones localise, explore and navigate a cluttered indoor space without GPS."
 cover: /uploads/2021-09-emergencyservice.jpg
 draft: false
 rules:

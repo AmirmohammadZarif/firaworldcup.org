@@ -1,6 +1,7 @@
 ---
-title: Submission
+title: "FIRA World Summit 2021: How to submit"
 date: 2021-09-23T06:10:41
+summary: "Papers in English, at least two pages, LNAI format, peer-reviewed by the Summit committee."
 draft: false
 cover: /uploads/2021-09-firasummit-1.png
 topics:

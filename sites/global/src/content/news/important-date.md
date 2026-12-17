@@ -1,8 +1,8 @@
 ---
-title: Important Dates
+title: "FIRA World Summit 2022: Important dates"
 date: 2022-04-17T23:05:16
 draft: false
-summary: "FIRA 2022 World Summit Important Dates Submission of short papers: 15th July 2022 Notification to authors: 5th August 2022 FIRA World Summit 2022: 26th – 30th August 2022   We call for submissions of short"
+summary: "Short papers due 15 July, authors notified 5 August, Summit on 26–30 August 2022."
 cover: /uploads/2022-04-fira_world_summit_2022.jpeg
 coverAlt: FIRA World Summit 2022 Poster
 topics:
