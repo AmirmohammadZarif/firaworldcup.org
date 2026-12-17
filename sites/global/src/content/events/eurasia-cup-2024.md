@@ -10,4 +10,5 @@ posterAlt: Eurasia FIRA RoboWorld Cup Open 2024 poster
 heroImage: /uploads/eurasia-open-2024-van.jpg
 heroImageAlt: Van, Türkiye
 draft: false
+website: https://events.avisengine.com/events/eurasia
 ---
