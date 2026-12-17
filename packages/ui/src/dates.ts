@@ -53,6 +53,16 @@ export function formatDateRange(start: Date, end: Date | undefined, locale = "en
   return formatter(locale, { dateStyle: "long" }).formatRange(start, end);
 }
 
+/**
+ * The short range used where the dates are the headline of a card — "6–11
+ * Jul 2025". Same Intl range logic as formatDateRange, with short months.
+ */
+export function formatCompactRange(start: Date, end: Date | undefined, locale = "en") {
+  const f = formatter(locale, { day: "numeric", month: "short", year: "numeric" });
+  if (!end || start.getTime() === end.getTime()) return f.format(start);
+  return f.formatRange(start, end);
+}
+
 /** The value for `<time datetime>` — always Gregorian, always ISO. */
 export function isoDate(date: Date) {
   return date.toISOString().slice(0, 10);

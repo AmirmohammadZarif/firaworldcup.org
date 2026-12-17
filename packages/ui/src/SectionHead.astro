@@ -1,6 +1,8 @@
 ---
 /**
- * Section heading with an optional "See all" link on the same line.
+ * Section heading with an optional "View all" link at the end of the line.
+ * Titles are set in condensed capitals; the link is a quiet pill so it reads
+ * as a control, not as part of the heading.
  * `eyebrow` is accepted for compatibility but no longer printed: every
  * section having a tiny label over its heading added noise, not information.
  */
@@ -11,7 +13,7 @@ interface Props {
   linkLabel?: string;
 }
 
-const { title, href, linkLabel = "See all" } = Astro.props;
+const { title, href, linkLabel = "View all" } = Astro.props;
 ---
 
 <div class="head">
@@ -29,7 +31,7 @@ const { title, href, linkLabel = "See all" } = Astro.props;
 <style>
   .head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-m);
     margin-bottom: var(--space-m);
@@ -38,23 +40,28 @@ const { title, href, linkLabel = "See all" } = Astro.props;
   .title {
     font-size: var(--step-3);
     font-weight: 800;
-    letter-spacing: -0.01em;
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-transform: uppercase;
   }
 
   .more {
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.35em;
+    gap: 0.4em;
+    padding: 0.55em 1.1em;
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunken);
+    color: var(--ink);
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
-    color: var(--brand-accent);
+    transition: background-color 0.15s ease;
   }
 
   .more:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: var(--line);
   }
 
   .arrow {

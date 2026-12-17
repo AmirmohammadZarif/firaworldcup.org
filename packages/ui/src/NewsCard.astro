@@ -5,6 +5,7 @@ import { formatShortDate, isoDate } from "./dates.ts";
 /**
  * One entry in a news listing: picture, date, title, summary, categories.
  *
+ * A grey card: picture across the top, category tags, title, summary, date.
  * Every card uses the same 4:3 frame so a grid lines up. Most covers are
  * portrait posters, so they are anchored to the top, where posters carry their
  * title. `lead` lays the card out side by side for the top story.
@@ -46,14 +47,6 @@ const {
   </div>
 
   <div class="body">
-    <time class="label" datetime={isoDate(date)}>{formatShortDate(date, locale)}</time>
-
-    <h3 class="title">
-      <a href={href}>{title}</a>
-    </h3>
-
-    {summary && <p class="summary">{summary}</p>}
-
     {
       categories.length > 0 && (
         <div class="chips">
@@ -63,6 +56,14 @@ const {
         </div>
       )
     }
+
+    <h3 class="title">
+      <a href={href}>{title}</a>
+    </h3>
+
+    {summary && <p class="summary">{summary}</p>}
+
+    <time class="date" datetime={isoDate(date)}>{formatShortDate(date, locale)}</time>
   </div>
 </article>
 
@@ -71,14 +72,21 @@ const {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
+    height: 100%;
+    background: var(--surface-sunken);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-raise);
   }
 
   .thumb {
     aspect-ratio: 4 / 3;
-    border-radius: var(--radius);
     overflow: hidden;
-    background: var(--surface-sunken);
+    background: var(--line);
   }
 
   .thumb img {
@@ -106,7 +114,22 @@ const {
   .body {
     display: flex;
     flex-direction: column;
+    gap: var(--space-xs);
+    flex: 1;
+    padding: var(--space-s) var(--space-m) var(--space-m);
+  }
+
+  /* Tags sit on the grey card, so they get a solid ground of their own. */
+  .chips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2xs);
+  }
+
+  .chips :global(.chip) {
+    background: color-mix(in srgb, var(--chip-color) 12%, var(--surface));
   }
 
   .title {
@@ -145,13 +168,12 @@ const {
     overflow: hidden;
   }
 
-  .chips {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-    margin-top: var(--space-2xs);
+  .date {
+    margin-top: auto;
+    padding-top: var(--space-2xs);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    font-weight: 500;
   }
 
   /* ---- Lead story ------------------------------------------------------- */
@@ -160,26 +182,33 @@ const {
     .lead {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      align-items: center;
-      gap: var(--space-xl);
     }
 
     .lead .thumb {
       aspect-ratio: 16 / 10;
-      border-radius: var(--radius-lg);
+    }
+
+    .lead .body {
+      justify-content: center;
+      gap: var(--space-s);
+      padding: var(--space-xl);
     }
 
     .lead .title {
       font-family: var(--font-display);
       font-size: var(--step-3);
       font-weight: 800;
-      line-height: 1.02;
+      line-height: 1;
     }
 
     .lead .summary {
       font-size: var(--step-0);
       -webkit-line-clamp: 4;
       line-clamp: 4;
+    }
+
+    .lead .date {
+      margin-top: 0;
     }
   }
 </style>

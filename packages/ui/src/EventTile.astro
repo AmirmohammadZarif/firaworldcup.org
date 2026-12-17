@@ -1,0 +1,134 @@
+---
+import Flag from "./Flag.astro";
+import { formatCompactRange, formatPlace } from "./dates.ts";
+
+/**
+ * An event as a solid block of colour: name in condensed capitals, dates,
+ * place, and a round arrow to its page. Used for short homepage rows of
+ * cups and opens, where a full card says more than the row needs.
+ *
+ * The colour is picked by position (`tone`), from brand colours dark enough to
+ * carry white text. It marks nothing; category hues are kept for categories.
+ */
+interface Props {
+  href: string;
+  title: string;
+  startDate: Date;
+  endDate?: Date;
+  city?: string;
+  country?: string;
+  tone?: number;
+  locale?: string;
+  flagBase?: string;
+}
+
+const {
+  href,
+  title,
+  startDate,
+  endDate,
+  city,
+  country,
+  tone = 0,
+  locale = "en",
+  flagBase,
+} = Astro.props;
+
+const TONES = ["#001351", "#0e4de3", "#08757b", "#0b1020"];
+const background = TONES[((tone % TONES.length) + TONES.length) % TONES.length];
+const place = formatPlace([city, country], locale);
+---
+
+<a class="tile" href={href} style={`--tile: ${background}`}>
+  <span class="name">{title}</span>
+  <span class="dates tabular">{formatCompactRange(startDate, endDate, locale)}</span>
+  {
+    place && (
+      <span class="place">
+        <Flag country={country} base={flagBase} />
+        {place}
+      </span>
+    )
+  }
+  <span class="go" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+    height: 100%;
+    min-height: clamp(12rem, 30vw, 15rem);
+    padding: var(--space-m);
+    border-radius: var(--radius-lg);
+    background: var(--tile);
+    color: #fff;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+  }
+
+  .tile:hover {
+    filter: brightness(1.15);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .dates {
+    font-weight: 600;
+  }
+
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: var(--step--1);
+    opacity: 0.9;
+  }
+
+  .go {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-top: auto;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.16);
+    font-weight: 600;
+    transition:
+      background-color 0.15s ease,
+      translate 0.15s ease;
+  }
+
+  .tile:hover .go {
+    background: rgb(255 255 255 / 0.26);
+    translate: 3px 0;
+  }
+
+  :global([dir="rtl"]) .go {
+    scale: -1 1;
+  }
+
+  :global([dir="rtl"]) .tile:hover .go {
+    translate: -3px 0;
+  }
+
+  /* On a dark page the darkest tones would vanish into it. */
+  :global(:root[data-theme="dark"]) .tile {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tile {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    }
+  }
+</style>

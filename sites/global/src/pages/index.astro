@@ -1,7 +1,7 @@
 ---
 import Base from "@fira/site-core/layouts/Base.astro";
 import EventHero from "@fira/ui/EventHero.astro";
-import EventCard from "@fira/ui/EventCard.astro";
+import EventTile from "@fira/ui/EventTile.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
 import site from "virtual:fira/site";
@@ -24,18 +24,16 @@ const eyebrow = events.next
   ? isCup ? "Next World Cup" : "Next event"
   : isCup ? "Latest World Cup" : "Latest event";
 
-const card = (event: (typeof events.past)[number]) => ({
+const tile = (event: (typeof events.past)[number], tone: number) => ({
   href: `/events/${event.id}`,
   title: event.data.title,
   startDate: event.data.startDate,
   endDate: event.data.endDate,
   city: event.data.city,
   country: event.data.country,
-  website: event.data.website,
-  kind: event.data.kind,
+  tone,
   locale: site.locale,
   flagBase: site.flagBase,
-  labels: { kinds: { world: "World Cup", regional: "Regional" } },
 });
 ---
 
@@ -125,7 +123,7 @@ const card = (event: (typeof events.past)[number]) => ({
         <section>
           <SectionHead title="Regional opens" href="/events" />
           <div class="grid">
-            {regional.map((event) => <EventCard {...card(event)} />)}
+            {regional.map((event, i) => <EventTile {...tile(event, i)} />)}
           </div>
         </section>
       )
@@ -136,7 +134,7 @@ const card = (event: (typeof events.past)[number]) => ({
         <section>
           <SectionHead title="Past World Cups" href="/past-events" linkLabel="Full history" />
           <div class="grid">
-            {past.map((event) => <EventCard {...card(event)} />)}
+            {past.map((event, i) => <EventTile {...tile(event, i + 1)} />)}
           </div>
         </section>
       )
@@ -155,16 +153,14 @@ const card = (event: (typeof events.past)[number]) => ({
   .news-row {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: var(--space-l) var(--space-m);
-    margin-top: var(--space-xl);
-    padding-top: var(--space-l);
-    border-top: 1px solid var(--line);
+    gap: var(--space-m);
+    margin-top: var(--space-m);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-s);
   }
 
   /* Each category is a solid block of its own hue — the same hue that marks
@@ -202,6 +198,7 @@ const card = (event: (typeof events.past)[number]) => ({
     font-weight: 800;
     font-size: var(--step-3);
     line-height: 0.95;
+    text-transform: uppercase;
   }
 
   .category-note {
