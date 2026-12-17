@@ -6,6 +6,7 @@
   "domain": "firaworldcup.org",
   "url": "https://firaworldcup.org",
   "logo": "/brand/fira-logo-white.png",
+  "logoOnLight": "/brand/fira-logo-colour.png",
   "locale": "en-GB",
   "repoUrl": "https://github.com/AmirmohammadZarif/firaworldcup.org",
   "colors": {

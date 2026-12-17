@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "./social.ts";
+
 /** A titled column of links, for sites that need more than social icons. */
 interface LinkGroup {
   title: string;
@@ -40,25 +42,7 @@ const {
 } = Astro.props;
 
 const year = new Date().getFullYear();
-/*
- * The config keys are ids — "instagram", "telegram" — and were being printed
- * as-is, lowercase, in the middle of a Persian footer. These are proper nouns
- * and read the same in every language, so they are mapped rather than
- * translated.
- */
-const NETWORKS: Record<string, string> = {
-  instagram: "Instagram",
-  linkedin: "LinkedIn",
-  youtube: "YouTube",
-  telegram: "Telegram",
-  aparat: "آپارات",
-  x: "X",
-  facebook: "Facebook",
-};
-
-const links = Object.entries(social)
-  .filter(([, url]) => Boolean(url))
-  .map(([name, url]) => [NETWORKS[name] ?? name, url] as const);
+const links = socialLinks(social);
 const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...labels };
 ---
 

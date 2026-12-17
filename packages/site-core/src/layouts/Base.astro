@@ -98,9 +98,18 @@ const useAnalytics = import.meta.env.PROD && Boolean(analyticsToken);
       shortName={site.shortName}
       tagline={site.tagline}
       logo={site.logo}
+      logoOnLight={site.logoOnLight}
       nav={nav}
       current={section}
-      labels={{ skipToContent: t.skipToContent, mainNav: t.mainNav, home: t.home }}
+      social={site.social}
+      labels={{
+        skipToContent: t.skipToContent,
+        mainNav: t.mainNav,
+        home: t.home,
+        menu: t.menu,
+        closeMenu: t.closeMenu,
+        social: t.social,
+      }}
     />
 
     <main id="main">

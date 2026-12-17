@@ -27,6 +27,8 @@ export type UIStrings = {
   skipToContent: string;
   publishedOn: string;
   mainNav: string;
+  menu: string;
+  closeMenu: string;
   home: string;
   social: string;
   editOnGitHub: string;
@@ -88,6 +90,8 @@ const en: UIStrings = {
   skipToContent: "Skip to content",
   publishedOn: "Published",
   mainNav: "Main",
+  menu: "Menu",
+  closeMenu: "Close menu",
   home: "home",
   social: "Social",
   editOnGitHub: "Edit this site on GitHub",
@@ -163,6 +167,8 @@ const fa: UIStrings = {
   skipToContent: "رفتن به محتوا",
   publishedOn: "انتشار",
   mainNav: "اصلی",
+  menu: "منو",
+  closeMenu: "بستن منو",
   home: "صفحه اصلی",
   social: "شبکه‌های اجتماعی",
   editOnGitHub: "ویرایش این سایت در گیت‌هاب",
