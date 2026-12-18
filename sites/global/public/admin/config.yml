@@ -16,9 +16,9 @@ backend:
   name: github
   repo: AmirmohammadZarif/firaworldcup.org
   branch: main
-  # The OAuth worker that exchanges a GitHub login for a token.
-  # See workers/cms-auth/README.md — this must be set before login works.
-  base_url: https://REPLACE-ME.workers.dev
+  # GitHub sign-in runs as a function on the global site (api/cms-auth);
+  # see workers/cms-auth/README.md for the one-time GitHub setup.
+  base_url: https://www.firaworldcup.org/api/cms-auth
 
 media_folder: sites/global/public/uploads
 public_folder: /uploads
@@ -162,7 +162,6 @@ collections:
         required: false
         hint: Fills the width behind the front-page hero.
       - { label: Photograph description, name: heroImageAlt, widget: string, required: false }
-      - { label: Poster, name: poster, widget: image, required: false }
       - { label: Summary, name: summary, widget: text, required: false }
       - *draft_field
       - *source_field

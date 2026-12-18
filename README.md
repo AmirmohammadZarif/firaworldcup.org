@@ -69,14 +69,16 @@ Each site has its own editor and its own config. The Iran committee's is at
 [`sites/iran/public/admin/config.yml`](sites/iran/public/admin/config.yml),
 with Persian field labels — the field *names* stay English because they are the
 frontmatter keys the schemas validate. Both sites sign in through the same
-OAuth worker.
+endpoint on the global site.
 
 In local development the editor is at `/admin/index.html`; the bare `/admin/`
 only resolves once deployed, because Astro's dev server does not serve
 directory indexes out of `public/`.
 
-Sign-in uses GitHub, which needs an OAuth worker deployed once. Until that is
-done the editor loads but cannot log in — see
+Sign-in uses GitHub, through a small function in [`sites/global/api/cms-auth`](sites/global/api/cms-auth)
+that Vercel deploys with the site. It needs a GitHub OAuth app and two
+environment variables set once; until then the editor loads but cannot log
+in — see
 [`workers/cms-auth/README.md`](workers/cms-auth/README.md), which also covers
 running the editor against a local checkout with no GitHub account at all.
 
@@ -159,9 +161,9 @@ evaluates ahead of static assets; GitHub Pages ignores that file and would
 leave them as meta-refresh pages that carry no search ranking. The intake
 Workers already run on Cloudflare, so it is also one account rather than two.
 
-firaworldcup.org itself is currently served by **Vercel**, building from the
-repository root. Vercel ignores `_redirects`, so the same map is also written
-to [`vercel.json`](vercel.json), which Vercel reads before it builds — that
+firaworldcup.org itself is currently served by **Vercel**, whose project has
+`sites/global` as its Root Directory. Vercel ignores `_redirects`, so the same map is also written
+to [`sites/global/vercel.json`](sites/global/vercel.json), which Vercel reads before it builds — that
 file is committed, not generated during the build. After changing
 `sites/global/src/redirects.mjs` (or renaming a migrated entry), run
 `npm run redirects -w @fira/site-global` and commit the result; the global

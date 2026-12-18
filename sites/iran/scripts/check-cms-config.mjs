@@ -31,6 +31,33 @@ const [schema, config] = await Promise.all([
   readFile(configPath, "utf8").then((text) => parse(text)),
 ]);
 
+/**
+ * Sveltia refuses a collection whose fields repeat a name, but the JSON schema
+ * cannot say "unique by name", so validation passes and the editor breaks only
+ * once deployed. Check it here, at every level of nesting.
+ */
+const duplicates = [];
+const checkFields = (fields, where) => {
+  if (!Array.isArray(fields)) return;
+  const names = new Set();
+  for (const field of fields) {
+    if (!field?.name) continue;
+    if (names.has(field.name)) duplicates.push(`${where}: "${field.name}"`);
+    names.add(field.name);
+    checkFields(field.fields, `${where}.${field.name}`);
+    for (const type of field.types ?? []) checkFields(type.fields, `${where}.${field.name}[${type.name}]`);
+  }
+};
+for (const collection of config.collections ?? []) {
+  checkFields(collection.fields, collection.name);
+  for (const file of collection.files ?? []) checkFields(file.fields, `${collection.name}/${file.name}`);
+}
+if (duplicates.length) {
+  console.error(`[check-cms-config] ${configPath} repeats field names:\n`);
+  for (const d of duplicates) console.error(`  ${d}`);
+  process.exit(1);
+}
+
 // The schema annotates patterns with `format: regex`, which Ajv only knows
 // about via ajv-formats. Declaring it here keeps the real output readable
 // instead of buried under three dozen "unknown format" warnings.

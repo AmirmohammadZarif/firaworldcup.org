@@ -1,0 +1,584 @@
+{
+  "source": "https://events.avisengine.com",
+  "editions": [
+    {
+      "year": 2026,
+      "title": "FIRA RoboWorld Cup & Summit 2026",
+      "url": "https://events.avisengine.com/events/fira-2026",
+      "leagues": {
+        "autonomous-race": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2026/league/282",
+            "rules": "https://docs.google.com/document/d/1TB9DRNFHe2VvFJ-XbHb9_DevHtBsEL_1DICpRBgub6E/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-race-u19": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2026/league/296",
+            "rules": "https://docs.google.com/document/u/0/d/1u5pE2uXdV99i0v0AG01rM6-lD_Yp0Da5J_dcEM4Zobk/edit"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2026/league/283",
+            "rules": "https://docs.google.com/document/u/0/d/1u5pE2uXdV99i0v0AG01rM6-lD_Yp0Da5J_dcEM4Zobk/edit"
+          }
+        ],
+        "emergency-service-indoor": [
+          {
+            "division": "Indoor",
+            "url": "https://events.avisengine.com/events/fira-2026/league/292",
+            "rules": "https://docs.google.com/document/d/1yEfH1OJ6lCoJq-gd1PhpxZzH0enTcrke2cZIglI2y5s/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-cars": [
+          {
+            "division": "Physical (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2026/league/285",
+            "rules": "https://docs.google.com/document/d/1PgeKrsCEL-KnZFci-iQUgFKoVnY7qiXql9oOvQACfEY/edit"
+          },
+          {
+            "division": "Physical (U14)",
+            "url": "https://events.avisengine.com/events/fira-2026/league/295",
+            "rules": "https://docs.google.com/document/d/1pyhgvSQw7eaGDG0dzchA0VkbOYnGsd1_AVNhvs1iz8c/edit"
+          },
+          {
+            "division": "Physical (U19)",
+            "url": "https://events.avisengine.com/events/fira-2026/league/284",
+            "rules": "https://docs.google.com/document/d/1pyhgvSQw7eaGDG0dzchA0VkbOYnGsd1_AVNhvs1iz8c/edit"
+          }
+        ],
+        "innovation-and-business": [
+          {
+            "division": "Pro",
+            "url": "https://events.avisengine.com/events/fira-2026/league/287",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "innovation-and-business-u19": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2026/league/286",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2026/league/288",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "hurocup": [
+          {
+            "division": "Adult Size",
+            "url": "https://events.avisengine.com/events/fira-2026/league/291"
+          },
+          {
+            "division": "Kid Size",
+            "url": "https://events.avisengine.com/events/fira-2026/league/290"
+          }
+        ],
+        "hurocup-junior": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2026/league/289"
+          }
+        ],
+        "mission-impossible": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2026/league/294",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2026/league/293",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "title": "FIRA RoboWorld Cup & Summit 2025",
+      "url": "https://events.avisengine.com/events/fira-2025",
+      "leagues": {
+        "autonomous-race": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2025/league/175",
+            "rules": "https://docs.google.com/document/d/1TB9DRNFHe2VvFJ-XbHb9_DevHtBsEL_1DICpRBgub6E/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-race-u19": [
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2025/league/176",
+            "rules": "https://docs.google.com/document/u/0/d/1u5pE2uXdV99i0v0AG01rM6-lD_Yp0Da5J_dcEM4Zobk/edit"
+          }
+        ],
+        "emergency-service-indoor": [
+          {
+            "division": "Indoor",
+            "url": "https://events.avisengine.com/events/fira-2025/league/177",
+            "rules": "https://docs.google.com/document/d/1yEfH1OJ6lCoJq-gd1PhpxZzH0enTcrke2cZIglI2y5s/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-cars": [
+          {
+            "division": "Physical (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2025/league/179",
+            "rules": "https://docs.google.com/document/d/1PgeKrsCEL-KnZFci-iQUgFKoVnY7qiXql9oOvQACfEY/edit"
+          },
+          {
+            "division": "Physical (U19)",
+            "url": "https://events.avisengine.com/events/fira-2025/league/178",
+            "rules": "https://docs.google.com/document/d/1pyhgvSQw7eaGDG0dzchA0VkbOYnGsd1_AVNhvs1iz8c/edit"
+          }
+        ],
+        "innovation-and-business": [
+          {
+            "division": "Pro",
+            "url": "https://events.avisengine.com/events/fira-2025/league/184",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "innovation-and-business-u19": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2025/league/185",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2025/league/186",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "hurocup": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2025/league/192"
+          }
+        ],
+        "hurocup-junior": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2025/league/191"
+          }
+        ],
+        "cliff-hanger": [
+          {
+            "division": "Heavyweight (U19)",
+            "url": "https://events.avisengine.com/events/fira-2025/league/181",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          },
+          {
+            "division": "Lightweight (U14)",
+            "url": "https://events.avisengine.com/events/fira-2025/league/193",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          },
+          {
+            "division": "Lightweight (U19)",
+            "url": "https://events.avisengine.com/events/fira-2025/league/180",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          }
+        ],
+        "drc-explorer": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2025/league/182",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2025/league/183",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          }
+        ],
+        "mission-impossible": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2025/league/188",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2025/league/187",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          }
+        ],
+        "sports-robot": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2025/league/189",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2025/league/190",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "title": "FIRA RoboWorld Cup & Summit 2024",
+      "url": "https://events.avisengine.com/events/fira-2024",
+      "leagues": {
+        "autonomous-race": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2024/league/21",
+            "rules": "https://docs.google.com/document/d/1TB9DRNFHe2VvFJ-XbHb9_DevHtBsEL_1DICpRBgub6E/edit?tab=t.0#heading=h.kn8npo1km932"
+          },
+          {
+            "division": "Simulation (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/41",
+            "rules": "https://docs.google.com/document/d/1V_mj-URBpBUCM3380lIq_kKMV_zG8X41aUjTbC-VtrQ/edit"
+          }
+        ],
+        "autonomous-race-u19": [
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/19",
+            "rules": "https://docs.google.com/document/u/0/d/1u5pE2uXdV99i0v0AG01rM6-lD_Yp0Da5J_dcEM4Zobk/edit"
+          }
+        ],
+        "emergency-service-indoor": [
+          {
+            "division": "Indoor",
+            "url": "https://events.avisengine.com/events/fira-2024/league/20",
+            "rules": "https://docs.google.com/document/d/1yEfH1OJ6lCoJq-gd1PhpxZzH0enTcrke2cZIglI2y5s/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-cars": [
+          {
+            "division": "Physical (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/27",
+            "rules": "https://docs.google.com/document/d/1PgeKrsCEL-KnZFci-iQUgFKoVnY7qiXql9oOvQACfEY/edit"
+          },
+          {
+            "division": "Physical (U19)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/28",
+            "rules": "https://docs.google.com/document/d/1pyhgvSQw7eaGDG0dzchA0VkbOYnGsd1_AVNhvs1iz8c/edit"
+          }
+        ],
+        "autonomous-cars-simulation-u19-pro": [
+          {
+            "division": "Simulation (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/26",
+            "rules": "https://docs.google.com/document/d/1cI_-R8Tiw2fiak-RdpvcYO1aSGFFm7I5/edit"
+          },
+          {
+            "division": "Simulation (U19)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/25",
+            "rules": "https://docs.google.com/document/d/1cI_-R8Tiw2fiak-RdpvcYO1aSGFFm7I5/edit"
+          }
+        ],
+        "innovation-and-business": [
+          {
+            "division": "Pro",
+            "url": "https://events.avisengine.com/events/fira-2024/league/22",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "innovation-and-business-u19": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2024/league/23",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/24",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "androsot": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2024/league/37",
+            "rules": "https://drive.google.com/file/d/1ToBH-iVAJUcmU86hgh8GvlTLtriITfCe/view"
+          }
+        ],
+        "hurocup": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2024/league/30"
+          }
+        ],
+        "hurocup-junior": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2024/league/29"
+          }
+        ],
+        "cliff-hanger": [
+          {
+            "division": "Lightweight (U14)",
+            "url": "https://events.avisengine.com/events/fira-2024/league/43",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/38",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          }
+        ],
+        "drc-explorer": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2024/league/36",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/31",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          }
+        ],
+        "mission-impossible": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2024/league/39",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/32",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          }
+        ],
+        "sports-robot": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2024/league/34",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2024/league/40",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2019,
+      "title": "FIRA RoboWorld Cup and Summit 2019",
+      "url": "https://events.avisengine.com/events/fira-2019",
+      "leagues": {
+        "autonomous-race": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2019/league/206",
+            "rules": "https://docs.google.com/document/d/1TB9DRNFHe2VvFJ-XbHb9_DevHtBsEL_1DICpRBgub6E/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "autonomous-race-u19": [
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/205",
+            "rules": "https://docs.google.com/document/u/0/d/1u5pE2uXdV99i0v0AG01rM6-lD_Yp0Da5J_dcEM4Zobk/edit"
+          }
+        ],
+        "emergency-service-indoor": [
+          {
+            "division": "Indoor",
+            "url": "https://events.avisengine.com/events/fira-2019/league/204",
+            "rules": "https://docs.google.com/document/d/1yEfH1OJ6lCoJq-gd1PhpxZzH0enTcrke2cZIglI2y5s/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "simurosot": [
+          {
+            "division": "Air",
+            "url": "https://events.avisengine.com/events/fira-2019/league/234",
+            "rules": "https://docs.google.com/document/d/1EINc8LGzD_vYuxhRZmfvYWipHFXyWzjVqRph4GUeXvk/edit?tab=t.0#heading=h.1baon6m"
+          },
+          {
+            "division": "HuroCup",
+            "url": "https://events.avisengine.com/events/fira-2019/league/235",
+            "rules": "https://docs.google.com/document/d/1EINc8LGzD_vYuxhRZmfvYWipHFXyWzjVqRph4GUeXvk/edit?tab=t.0#heading=h.1baon6m"
+          },
+          {
+            "division": "Miro",
+            "url": "https://events.avisengine.com/events/fira-2019/league/233",
+            "rules": "https://docs.google.com/document/d/1EINc8LGzD_vYuxhRZmfvYWipHFXyWzjVqRph4GUeXvk/edit?tab=t.0#heading=h.1baon6m"
+          },
+          {
+            "division": "Robo",
+            "url": "https://events.avisengine.com/events/fira-2019/league/236",
+            "rules": "https://docs.google.com/document/d/1EINc8LGzD_vYuxhRZmfvYWipHFXyWzjVqRph4GUeXvk/edit?tab=t.0#heading=h.1baon6m"
+          }
+        ],
+        "autonomous-cars": [
+          {
+            "division": "Physical (Pro)",
+            "url": "https://events.avisengine.com/events/fira-2019/league/200",
+            "rules": "https://docs.google.com/document/d/1PgeKrsCEL-KnZFci-iQUgFKoVnY7qiXql9oOvQACfEY/edit"
+          }
+        ],
+        "innovation-and-business": [
+          {
+            "division": "Pro",
+            "url": "https://events.avisengine.com/events/fira-2019/league/207",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "innovation-and-business-u19": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2019/league/211",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/208",
+            "rules": "https://docs.google.com/document/d/1Uik7AXzC0rzTb0-REFfFUJVgap81W3a6/edit"
+          }
+        ],
+        "androsot": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2019/league/227",
+            "rules": "https://drive.google.com/file/d/1ToBH-iVAJUcmU86hgh8GvlTLtriITfCe/view"
+          },
+          {
+            "division": "Challenge",
+            "url": "https://events.avisengine.com/events/fira-2019/league/228",
+            "rules": "https://drive.google.com/file/d/1ToBH-iVAJUcmU86hgh8GvlTLtriITfCe/view"
+          }
+        ],
+        "hurocup": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2019/league/202"
+          },
+          {
+            "division": "Adult Size",
+            "url": "https://events.avisengine.com/events/fira-2019/league/232"
+          },
+          {
+            "division": "Kid Size",
+            "url": "https://events.avisengine.com/events/fira-2019/league/231"
+          }
+        ],
+        "hurocup-junior": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2019/league/203"
+          }
+        ],
+        "robosot": [
+          {
+            "division": "Race",
+            "url": "https://events.avisengine.com/events/fira-2019/league/226",
+            "rules": "https://docs.google.com/document/d/1K3ZtzZA3sMLHQz50W0yKfIUq0D1MwOkN468MOMfCsmc/edit?usp=sharing"
+          },
+          {
+            "division": "Soccer",
+            "url": "https://events.avisengine.com/events/fira-2019/league/225",
+            "rules": "https://docs.google.com/document/d/1K3ZtzZA3sMLHQz50W0yKfIUq0D1MwOkN468MOMfCsmc/edit?usp=sharing"
+          }
+        ],
+        "cliff-hanger": [
+          {
+            "division": "Lightweight (U14)",
+            "url": "https://events.avisengine.com/events/fira-2019/league/237",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/215",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          }
+        ],
+        "drc-explorer": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2019/league/214",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/201",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          }
+        ],
+        "mission-impossible": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2019/league/210",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/209",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          }
+        ],
+        "sports-robot": [
+          {
+            "division": "U14",
+            "url": "https://events.avisengine.com/events/fira-2019/league/213",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          },
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2019/league/212",
+            "rules": "https://docs.google.com/document/d/1_79-8_dYuDK9zKTDNHbj5ichmcmtr4yigZpOT_sLaEY/edit?tab=t.0"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2017,
+      "title": "FIRA RoboWorld Cup and Congress 2017",
+      "url": "https://events.avisengine.com/events/fira-2017",
+      "leagues": {
+        "emergency-service-indoor": [
+          {
+            "division": "Indoor",
+            "url": "https://events.avisengine.com/events/fira-2017/league/199",
+            "rules": "https://docs.google.com/document/d/1yEfH1OJ6lCoJq-gd1PhpxZzH0enTcrke2cZIglI2y5s/edit?tab=t.0#heading=h.kn8npo1km932"
+          }
+        ],
+        "hurocup": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2017/league/194"
+          }
+        ],
+        "hurocup-junior": [
+          {
+            "division": "",
+            "url": "https://events.avisengine.com/events/fira-2017/league/195"
+          }
+        ],
+        "cliff-hanger": [
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2017/league/197",
+            "rules": "https://docs.google.com/document/d/1p7jrWuFhAkFVPNwyD1eR5h4Bh-Ix534PqXPSPqqs93U/edit?tab=t.0"
+          }
+        ],
+        "drc-explorer": [
+          {
+            "division": "U19",
+            "url": "https://events.avisengine.com/events/fira-2017/league/198",
+            "rules": "https://docs.google.com/document/d/15FbwiRm9tbZ-lbcm3HfipX3FARy8bxdde3kCY7UL74E/edit?tab=t.0"
+          }
+        ],
+        "mission-impossible": [
+          {
+            "division": "Youth",
+            "url": "https://events.avisengine.com/events/fira-2017/league/196",
+            "rules": "https://docs.google.com/document/d/18hkqxSnuEYBam_pGmblkVmQdApYJlnhPDPaWpNE4pq4/pub"
+          }
+        ]
+      }
+    }
+  ]
+}

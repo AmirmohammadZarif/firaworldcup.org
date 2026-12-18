@@ -10,4 +10,5 @@ endDate: 2025-04-18
 heroImage: /uploads/iran-open-2025-tehran.webp
 heroImageAlt: Tehran, Iran
 draft: false
+website: https://events.avisengine.com/events/iran-2025-fira-open-competition
 ---

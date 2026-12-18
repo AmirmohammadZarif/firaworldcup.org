@@ -18,6 +18,7 @@
     "tina": "tinacms dev -c \"astro dev\"",
     "prebuild:tina": "npm run prebuild",
     "build:tina": "tinacms build -c \"astro build\""
+    "sync-avis": "node scripts/sync-avis-leagues.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

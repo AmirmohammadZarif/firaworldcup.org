@@ -10,4 +10,5 @@ heroImageAlt: São Luís, Maranhão
 poster: /uploads/fira-2024-brasil-poster.jpg
 posterAlt: Roboworld Cup FIRA 2024 poster — São Luís, Maranhão
 draft: false
+website: https://events.avisengine.com/events/fira-2024
 ---
