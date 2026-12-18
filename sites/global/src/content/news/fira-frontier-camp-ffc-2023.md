@@ -37,7 +37,7 @@ The following fees include registration fee, tuition costs, teaching materials.�
 
 -   Deadline for submission of qualification material: **(18th May 2023)** 
 
--   **Notification to qualified teams: **(25th May 2023)****
+-   **Notification to qualified teams: 25 May 2023**
 
 -   Early bird registration ($250 USD per person)**: (30th June 2023)** 
 

@@ -113,7 +113,7 @@ São Luís (Brazilian Portuguese: \[sɐ̃w luˈis\], Saint Louis) is the capital
 
 August is the sunniest month of the year with a monthly average temperature between 25 °C to 32 °C. 
 
-You can fly in to **“****São Luís–Marechal Cunha Machado International Airport”** which is located 15 km (9 mi) from downtown São Luís.
+You can fly in to **“São Luís–Marechal Cunha Machado International Airport”** which is located 15 km (9 mi) from downtown São Luís.
 
 **Accommodation** 
 

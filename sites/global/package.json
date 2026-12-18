@@ -15,19 +15,29 @@
     "check-cms": "node scripts/check-cms-config.mjs",
     "redirects": "node scripts/vercel-redirects.mjs",
     "check-redirects": "node scripts/vercel-redirects.mjs --check",
+    "tina": "tinacms dev -c \"astro dev\"",
+    "prebuild:tina": "npm run prebuild",
+    "build:tina": "tinacms build -c \"astro build\""
     "sync-avis": "node scripts/sync-avis-leagues.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.2.0",
-    "marked": "^18.0.9",
     "@fira/site-core": "*",
     "@fira/theme": "*",
-    "@fira/ui": "*"
+    "@fira/ui": "*",
+    "@tinacms/astro": "^0.8.1",
+    "astro": "^7.2.0",
+    "marked": "^18.0.9",
+    "tinacms": "^3.15.4"
   },
   "devDependencies": {
+    "@astrojs/node": "^11.2.1",
+    "@astrojs/vercel": "^12.0.2",
     "@sveltia/cms": "^0.186.0",
+    "@tinacms/cli": "^4.0.7",
     "ajv": "^8.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "yaml": "^2.9.0"
   }
 }

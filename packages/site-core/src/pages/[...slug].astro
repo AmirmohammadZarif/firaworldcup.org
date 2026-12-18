@@ -2,11 +2,10 @@
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import Prose from "@fira/ui/Prose.astro";
-import site from "virtual:fira/site";
+import PageArticle from "../components/PageArticle.astro";
+import { Editable, editableFields } from "virtual:fira/editing";
 
 import { getPages } from "../content.ts";
-import { strings } from "../i18n.ts";
 
 /**
  * Standalone pages — About, the committee, contact.
@@ -26,68 +25,13 @@ export const getStaticPaths = (async () => {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, cover, source } = entry.data;
-
-const t = strings(site.locale);
+const fields = await editableFields("page", entry.id);
 ---
 
-<Base title={title}>
-  <article class="wrap page">
-    <header class="head">
-      <h1>{title}</h1>
-    </header>
-
-    {cover && <img class="cover" src={cover} alt="" width="1200" height="500" />}
-
-    <Prose>
+<Base title={entry.data.title}>
+  <Editable name="page" params={{ slug: entry.id }}>
+    <PageArticle {...entry.data} fields={fields}>
       <Content />
-    </Prose>
-
-    {
-      source?.origin === "wordpress" && source.url && (
-        <footer class="foot">
-          <p class="label">
-            {t.originallyPublished} <a href={source.url}>{t.previousSite}</a>.
-          </p>
-        </footer>
-      )
-    }
-  </article>
+    </PageArticle>
+  </Editable>
 </Base>
-
-<style>
-  .page {
-    padding-block: var(--space-xl) var(--space-2xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
-
-  .head {
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: var(--space-m);
-  }
-
-  h1 {
-    font-size: var(--step-4);
-  }
-
-  .cover {
-    width: 100%;
-    max-height: 24rem;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunken);
-  }
-
-  .foot {
-    max-width: var(--prose-width);
-    margin-top: var(--space-l);
-    padding-top: var(--space-m);
-    border-top: 1px solid var(--line);
-  }
-
-  .foot a {
-    color: var(--brand-accent);
-  }
-</style>

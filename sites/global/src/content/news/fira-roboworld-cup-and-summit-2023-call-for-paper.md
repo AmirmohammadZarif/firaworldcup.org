@@ -31,7 +31,7 @@ Friendly competitions in the FIRA RoboWorld Cup give all participants a chance t
 
 #### **Important Dates**
 
-**14****th** **April 2023**
+**14 April 2023**
 
 Deadline for submission of qualification material
 
@@ -39,11 +39,11 @@ Deadline for submission of qualification material
 
 Notification to qualified teams
 
-**30****th**   **May, 2023**
+**30 May 2023**
 
 Deadline for early-bird registration
 
-**14****th** **June, 2023**
+**14 June 2023**
 
 Deadline for regular registration
 
@@ -121,19 +121,19 @@ The FIRA Frontiers Camp is agnostic to the specific robot development kit and us
 
 #### **Important Dates**
 
-**18****th** **May 2023**
+**18 May 2023**
 
 Deadline for submission of qualification material
 
-**25****th** **May, 2023**
+**25 May 2023**
 
 Notification to qualified teams
 
-**10****th**   **June, 2023**
+**10 June 2023**
 
 Deadline for early-bird registration
 
-**24****th** **June, 2023**
+**24 June 2023**
 
 Deadline for regular registration
 

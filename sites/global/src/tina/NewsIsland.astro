@@ -1,0 +1,41 @@
+---
+/**
+ * A news article as the editor sees it while typing: the shared NewsArticle
+ * markup, filled from Tina's data, with the body rendered by Tina.
+ */
+import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import { tinaField } from "@tinacms/astro/tina-field";
+import NewsArticle from "@fira/site-core/components/NewsArticle.astro";
+
+import type { TinaNews } from "./data";
+
+interface Props {
+  data?: TinaNews;
+}
+
+const { data } = Astro.props;
+---
+
+{
+  data && (
+    <NewsArticle
+      title={data.title}
+      date={new Date(data.date)}
+      summary={data.summary ?? undefined}
+      cover={data.cover ?? undefined}
+      coverAlt={data.coverAlt ?? undefined}
+      categories={(data.categories ?? []).filter((id): id is string => !!id)}
+      topics={(data.topics ?? []).filter((id): id is string => !!id)}
+      source={{ origin: data.source?.origin ?? undefined, url: data.source?.url ?? undefined }}
+      fields={{
+        title: tinaField(data, "title"),
+        date: tinaField(data, "date"),
+        summary: tinaField(data, "summary"),
+        cover: tinaField(data, "cover"),
+        body: tinaField(data, "body"),
+      }}
+    >
+      <TinaMarkdown content={data.body} />
+    </NewsArticle>
+  )
+}
