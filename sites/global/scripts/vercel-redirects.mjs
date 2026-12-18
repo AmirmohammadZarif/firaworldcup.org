@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes the repository-root vercel.json from src/redirects.mjs.
+ * Writes sites/global/vercel.json (the Vercel project's root directory) from src/redirects.mjs.
  *
  * firaworldcup.org is served by Vercel, which builds from the repository
  * root. Astro's own `redirects` only emit meta-refresh pages there (a 200,
@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 import { redirects } from "../src/redirects.mjs";
 
-const FILE = fileURLToPath(new URL("../../../vercel.json", import.meta.url));
+const FILE = fileURLToPath(new URL("../vercel.json", import.meta.url));
 const HOST = { type: "host", value: "(www\\.)?firaworldcup\\.org" };
 
 // WordPress permalinks ended in a slash and were indexed that way; the
