@@ -16,11 +16,11 @@ It is written as a Cloudflare Worker, but uses only standard web
 `Request`/`Response`, so it runs unchanged as a Vercel function next to the
 site. That saves a second hosting account:
 
-- [`api/_lib/sveltia-cms-auth.js`](../../api/_lib/sveltia-cms-auth.js): the
+- [`sites/global/api/_lib/sveltia-cms-auth.js`](../../sites/global/api/_lib/sveltia-cms-auth.js): the
   upstream file, vendored untouched, with its MIT notice and commit.
-- [`api/cms-auth/handler.js`](../../api/cms-auth/handler.js): the glue, and
+- [`sites/global/api/cms-auth/handler.js`](../../sites/global/api/cms-auth/handler.js): the glue, and
   the default allowlist (firaworldcup.org, www, iran).
-- `api/cms-auth/auth.js` and `callback.js`: one file per URL, because
+- `sites/global/api/cms-auth/auth.js` and `callback.js`: one file per URL, because
   Vercel maps files to routes.
 
 Both editors (global and Iran) use `base_url:
