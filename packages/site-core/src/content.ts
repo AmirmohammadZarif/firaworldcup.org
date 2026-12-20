@@ -98,6 +98,9 @@ export async function getPeopleGroups() {
  */
 const HAS_PEOPLE = Object.keys(import.meta.glob("/src/content/people/*.md")).length > 0;
 
+/** Whether this site lists committee members at all (and so has /organization). */
+export const hasPeople = () => HAS_PEOPLE;
+
 /** The chair, co-chairs and technical committee of one league. */
 export async function getLeagueCommittee(leagueId: string) {
   if (!HAS_PEOPLE) return [];

@@ -1,14 +1,17 @@
 ---
 import CategoryChip from "./CategoryChip.astro";
+import MediaFrame from "./MediaFrame.astro";
 import { formatShortDate, isoDate } from "./dates.ts";
 
 /**
  * One entry in a news listing: picture, date, title, summary, categories.
  *
  * A grey card: picture across the top, category tags, title, summary, date.
- * Every card uses the same 4:3 frame so a grid lines up. Most covers are
- * portrait posters, so they are anchored to the top, where posters carry their
- * title. `lead` lays the card out side by side for the top story.
+ * Every card uses the same 4:3 frame so a grid lines up, but the picture is
+ * not simply cropped into it: most covers are portrait event posters, and a
+ * 4:3 crop kept their title and cut their dates. MediaFrame fills the frame
+ * with a photograph and shows a poster whole over a blurred copy of itself.
+ * `lead` lays the card out side by side for the top story.
  */
 interface Props {
   href: string;
@@ -47,7 +50,7 @@ const Heading = `h${level}` as "h2" | "h3";
   <div class="thumb">
     {
       cover ? (
-        <img src={cover} alt={coverAlt ?? ""} loading={lead ? "eager" : "lazy"} decoding="async" />
+        <MediaFrame src={cover} alt={coverAlt ?? ""} ratio={lead ? "16 / 10" : "4 / 3"} loading={lead ? "eager" : "lazy"} />
       ) : (
         <span class="placeholder" aria-hidden="true">FIRA</span>
       )
@@ -97,11 +100,16 @@ const Heading = `h${level}` as "h2" | "h3";
     background: var(--line);
   }
 
-  .thumb img {
-    width: 100%;
+  .thumb :global(.media) {
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
+  }
+
+  .thumb :global(.fill .image) {
+    transition: transform var(--duration-enter) var(--ease);
+  }
+
+  .card:hover .thumb :global(.fill .image) {
+    transform: scale(1.03);
   }
 
   .placeholder {
@@ -141,6 +149,7 @@ const Heading = `h${level}` as "h2" | "h3";
     line-height: var(--leading-snug);
     font-weight: 600;
     letter-spacing: 0;
+    overflow-wrap: break-word;
   }
 
   .title a {

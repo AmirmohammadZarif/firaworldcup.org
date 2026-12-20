@@ -8,6 +8,7 @@
  * outside the editor.
  */
 import Prose from "@fira/ui/Prose.astro";
+import MediaFrame from "@fira/ui/MediaFrame.astro";
 import site from "virtual:fira/site";
 
 import { strings } from "../i18n.ts";
@@ -31,14 +32,16 @@ const t = strings(site.locale);
 
   {
     cover && (
-      <img
-        class="cover"
-        src={cover}
-        alt=""
-        width="1200"
-        height="500"
-        data-tina-field={fields.cover}
-      />
+      <figure class="cover">
+        <MediaFrame
+          src={cover}
+          maxHeight="min(70svh, 34rem)"
+          loading="eager"
+          zoomable
+          zoomLabel={t.openFullSize}
+          field={fields.cover}
+        />
+      </figure>
     )
   }
 
@@ -72,14 +75,16 @@ const t = strings(site.locale);
 
   h1 {
     font-size: var(--step-4);
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .cover {
-    width: 100%;
-    max-height: 24rem;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunken);
+    margin: 0;
+  }
+
+  .cover :global(.media) {
+    border-radius: var(--radius);
   }
 
   .foot {

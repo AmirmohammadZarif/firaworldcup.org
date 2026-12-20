@@ -83,6 +83,27 @@ export type UIStrings = {
   kind: string;
   venue: string;
   dates: string;
+  /** Posters and covers that link to their full-size file. */
+  openFullSize: string;
+  /** League page: the rules panel. */
+  rulesLede: string;
+  officialRulebook: string;
+  googleDoc: string;
+  pdf: string;
+  webLink: string;
+  avisRules: (year: number) => string;
+  divisionRules: string;
+  ruleDocuments: (n: number) => string;
+  /** League page: the technical committee. */
+  technicalCommitteeLede: string;
+  chair: string;
+  coChair: string;
+  member: string;
+  categoryOversight: string;
+  committeeNotListed: string;
+  seeOrganization: string;
+  onThisPage: string;
+  about: string;
 };
 
 const en: UIStrings = {
@@ -158,7 +179,6 @@ const en: UIStrings = {
   generalChairs: (category) => `General chairs, ${category}`,
   leagueChair: "League chair",
   coChairs: "Co-chairs",
-  technicalCommittee: "Technical committee",
   atTheWorldCup: "At the RoboWorld Cup",
   editionsLede: "Each edition's rules, registration and teams, on AVIS Events.",
   latestEdition: (year) => `${year} rules and registration`,
@@ -170,6 +190,25 @@ const en: UIStrings = {
   kind: "Kind",
   venue: "Venue",
   dates: "Dates",
+  openFullSize: "Open full size",
+  rulesLede: "The documents teams compete under. Rules can change between editions, so always check the one for the event you are entering.",
+  officialRulebook: "Official rulebook",
+  googleDoc: "Google Doc",
+  pdf: "PDF",
+  webLink: "Web page",
+  avisRules: (year) => `${year} RoboWorld Cup rulebooks`,
+  divisionRules: "Per-division rulebooks published with this year's registration on AVIS Events.",
+  ruleDocuments: (n) => `${n} ${n === 1 ? "document" : "documents"}`,
+  technicalCommittee: "Technical committee",
+  technicalCommitteeLede: "The people who write this league's rules and referee it at FIRA events.",
+  chair: "Chair",
+  coChair: "Co-chair",
+  member: "Member",
+  categoryOversight: "Category general chairs",
+  committeeNotListed: "This league's technical committee has not been listed yet.",
+  seeOrganization: "See the whole organization",
+  onThisPage: "On this page",
+  about: "About",
 };
 
 const fa: UIStrings = {
@@ -255,6 +294,24 @@ const fa: UIStrings = {
   kind: "نوع",
   venue: "محل برگزاری",
   dates: "تاریخ",
+  openFullSize: "نمایش در اندازه کامل",
+  rulesLede: "اسنادی که تیم‌ها بر اساس آن رقابت می‌کنند. قوانین ممکن است در هر دوره تغییر کند؛ همیشه نسخه مربوط به رویداد خود را بررسی کنید.",
+  officialRulebook: "دفترچه قوانین رسمی",
+  googleDoc: "گوگل داکس",
+  pdf: "PDF",
+  webLink: "صفحه وب",
+  avisRules: (year) => `دفترچه‌های قوانین ${new Intl.NumberFormat("fa-IR", { useGrouping: false }).format(year)}`,
+  divisionRules: "دفترچه قوانین هر بخش، همراه با ثبت‌نام همین سال در AVIS Events.",
+  ruleDocuments: (n) => `${new Intl.NumberFormat("fa-IR").format(n)} سند`,
+  technicalCommitteeLede: "افرادی که قوانین این لیگ را می‌نویسند و در رویدادها داوری می‌کنند.",
+  chair: "رئیس",
+  coChair: "نایب‌رئیس",
+  member: "عضو",
+  categoryOversight: "رؤسای کل دسته",
+  committeeNotListed: "کمیته فنی این لیگ هنوز معرفی نشده است.",
+  seeOrganization: "مشاهده ساختار سازمانی",
+  onThisPage: "در این صفحه",
+  about: "درباره",
 };
 
 const TABLES: Record<string, UIStrings> = { en, fa };

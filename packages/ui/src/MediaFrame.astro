@@ -1,0 +1,209 @@
+---
+import { imageSize, shapeOf } from "./image-size.ts";
+
+/**
+ * An image that adapts to its own shape instead of being cropped into ours.
+ *
+ * Event posters are the reason this exists. They are designed artefacts —
+ * title at the top, dates and logos at the foot — and they arrive in every
+ * proportion: A-series portrait, square social graphics, wide banners. A fixed
+ * `object-fit: cover` frame cut the dates off the bottom of every one of them.
+ *
+ * Two modes:
+ *
+ * - `ratio` given (a card grid that must line up): when the image is close to
+ *   the frame's shape it fills it; otherwise the whole image is shown,
+ *   contained, over a blurred, enlarged copy of itself — the treatment
+ *   broadcast graphics use, so the frame is never empty bars.
+ * - no `ratio` (an article or hero): the frame takes the image's own
+ *   proportions, so nothing is cropped at all. `maxHeight` stops a tall poster
+ *   running off a phone screen; it is then contained over the same backdrop.
+ *
+ * The shape is read from the file at build time (see image-size.ts), so the
+ * layout is right on first paint. When it cannot be read — a remote image, the
+ * visual editor's live preview — the frame falls back to containing the image,
+ * which is safe for any shape.
+ */
+interface Props {
+  src: string;
+  alt?: string;
+  /** A fixed frame such as "4 / 3". Omit to use the image's own proportions. */
+  ratio?: string;
+  /** A CSS length capping the height of a natural-ratio frame. */
+  maxHeight?: string;
+  /** Where to anchor a filled image. Posters carry their title at the top. */
+  position?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  /** Make the image a link to the full-size file, for posters worth reading. */
+  zoomable?: boolean;
+  zoomLabel?: string;
+  class?: string;
+  /** TinaCMS click-to-edit marker. */
+  field?: string;
+}
+
+const {
+  src,
+  alt = "",
+  ratio,
+  maxHeight,
+  position = "top center",
+  loading = "lazy",
+  fetchpriority,
+  zoomable = false,
+  zoomLabel = "Open full size",
+  class: className,
+  field,
+} = Astro.props;
+
+const size = imageSize(src);
+const shape = shapeOf(size);
+const natural = size ? size.width / size.height : undefined;
+
+/** "4 / 3" → 1.333… */
+const parseRatio = (value: string) => {
+  const [w, h = "1"] = value.split("/").map((part) => Number.parseFloat(part));
+  return w > 0 && h > 0 ? w / h : undefined;
+};
+const frame = ratio ? parseRatio(ratio) : undefined;
+
+/*
+ * Fill the frame only when that loses almost nothing: within 12% of the
+ * frame's proportions. A 0.71 poster in a 0.75 frame fills; the same poster
+ * in a 4:3 news thumbnail is shown whole. Photographs are more forgiving than
+ * posters — trimming the sides of a 16:9 photo for a 4:3 card loses no words —
+ * so a landscape image in a landscape frame fills within 35%.
+ */
+const tolerance = frame !== undefined && frame > 1.2 && shape === "landscape" ? 0.35 : 0.12;
+const fills = frame !== undefined && natural !== undefined && Math.abs(natural - frame) / frame <= tolerance;
+
+/*
+ * Natural mode: the frame takes the image's ratio, clamped so a freak
+ * panorama or a full-page screenshot still lays out sensibly.
+ */
+const aspect = ratio ?? (natural ? `${Math.min(Math.max(natural, 0.5), 3).toFixed(4)}` : "4 / 3");
+
+const style = [`--frame-ratio: ${aspect}`, maxHeight ? `--frame-max: ${maxHeight}` : "", `--frame-position: ${position}`]
+  .filter(Boolean)
+  .join("; ");
+
+const Wrapper = zoomable ? "a" : "div";
+const wrapperProps = zoomable
+  ? { href: src, target: "_blank", rel: "noopener", "aria-label": alt ? `${alt} — ${zoomLabel}` : zoomLabel }
+  : {};
+---
+
+<Wrapper
+  class:list={["media", className, fills ? "fill" : "contain", shape && `is-${shape}`, { natural: !ratio, zoom: zoomable }]}
+  style={style}
+  data-tina-field={field}
+  {...wrapperProps}
+>
+  {!fills && <img class="backdrop" src={src} alt="" aria-hidden="true" loading={loading} decoding="async" />}
+  <img
+    class="image"
+    src={src}
+    alt={alt}
+    width={size?.width}
+    height={size?.height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+  />
+  {
+    zoomable && (
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14">
+          <path
+            d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    )
+  }
+</Wrapper>
+
+<style>
+  .media {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--frame-ratio);
+    overflow: hidden;
+    background: var(--surface-sunken);
+    color: inherit;
+  }
+
+  /* A natural-ratio frame keeps its proportions until it hits the cap, then
+     stops growing taller and contains the image inside. */
+  .natural {
+    max-height: var(--frame-max, none);
+  }
+
+  .image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fill .image {
+    object-fit: cover;
+    object-position: var(--frame-position);
+  }
+
+  .contain .image {
+    object-fit: contain;
+  }
+
+  /* The image itself, enlarged and blurred, behind the contained copy. */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) saturate(1.3);
+    transform: scale(1.25);
+    opacity: 0.85;
+  }
+
+  .contain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--surface-sunken) 35%, transparent);
+  }
+
+  .zoom {
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    inset-block-end: var(--space-s);
+    inset-inline-end: var(--space-s);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgb(11 16 32 / 0.72);
+    color: #fff;
+    opacity: 0.85;
+    transition: opacity var(--duration-feedback) var(--ease);
+  }
+
+  .zoom:hover .zoom-hint,
+  .zoom:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+</style>

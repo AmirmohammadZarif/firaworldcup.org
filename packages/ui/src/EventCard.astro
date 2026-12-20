@@ -1,5 +1,6 @@
 ---
 import Flag from "./Flag.astro";
+import MediaFrame from "./MediaFrame.astro";
 import { formatCompactRange, formatPlace } from "./dates.ts";
 
 /**
@@ -82,15 +83,7 @@ const statusColor = running
 >
   {
     poster && (
-      <img
-        class="poster"
-        src={poster}
-        alt={posterAlt ?? `${title} poster`}
-        width="300"
-        height="424"
-        loading="lazy"
-        decoding="async"
-      />
+      <MediaFrame class="poster" src={poster} alt={posterAlt ?? `${title} poster`} ratio="3 / 4" />
     )
   }
 
@@ -164,18 +157,43 @@ const statusColor = running
   }
 
   /*
-   * Posters are portrait and inconsistent in aspect — 0.71 through 0.80 across
-   * the set — so the card fixes a 3:4 frame and crops the difference rather
-   * than letting every card take a different height. Cropped from the top:
-   * that is where every one of these posters puts its title.
+   * Posters are mostly portrait but inconsistent in aspect — 0.71 through
+   * 0.80 across the set — so the card fixes a 3:4 frame to keep a row level.
+   * MediaFrame fills it when a poster is close to 3:4 (cropping from the top,
+   * where posters put their title) and shows a square or landscape one whole
+   * over a blurred copy of itself rather than cutting it in half.
    */
-  .poster {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: top center;
+  .event :global(.poster) {
     background: var(--line);
-    display: block;
+  }
+
+  /*
+   * On a phone a full-width 3:4 poster made every card taller than the
+   * screen. The poster moves beside the details instead, still at 3:4 and
+   * still shown whole, so a list of events reads as a list.
+   */
+  @media (max-width: 40rem) {
+    .with-poster {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .with-poster :global(.poster) {
+      border-end-end-radius: var(--radius);
+    }
+
+    .with-poster .body {
+      padding: var(--space-s);
+    }
+
+    .with-poster .dates {
+      font-size: var(--step-1);
+    }
+
+    .with-poster .kind {
+      margin-bottom: 0;
+    }
   }
 
   .kind {

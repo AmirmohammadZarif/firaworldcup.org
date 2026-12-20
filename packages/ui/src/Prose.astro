@@ -24,6 +24,14 @@ const { field } = Astro.props;
 <style>
   .prose {
     max-width: var(--prose-width);
+    min-width: 0;
+    /* Migrated posts paste bare URLs as link text; on a phone one of those is
+       wider than the screen. Break them rather than the layout. */
+    overflow-wrap: break-word;
+  }
+
+  .prose :global(a) {
+    overflow-wrap: anywhere;
   }
 
   .prose > :global(* + *) {

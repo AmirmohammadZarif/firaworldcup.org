@@ -219,7 +219,14 @@ collections:
               - name: markdown
                 label: متن در همین‌جا
                 fields:
-                  - { label: متن قوانین, name: content, widget: markdown }
+                  - label: متن قوانین
+                    name: content
+                    widget: markdown
+                    hint: >-
+                      هر سند در یک خط فهرست و فقط به صورت یک پیوند، مثلاً
+                      «- [قوانین عمومی](https://docs.google.com/…)». یک خط پررنگ
+                      («**بخش نوجوانان**») گروه تازه‌ای می‌سازد. صفحه لیگ هر پیوند
+                      را به صورت کارت سند نشان می‌دهد.
           - *draft_field
           - { label: درباره دسته, name: body, widget: markdown, required: false }
       - name: air

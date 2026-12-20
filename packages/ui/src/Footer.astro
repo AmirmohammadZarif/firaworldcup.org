@@ -110,17 +110,35 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
     color: var(--brand-on-surface);
   }
 
+  /*
+   * Phone first: the name and contact take the whole row, and the link groups
+   * flow two to a row beneath. The wide layout below puts everything on one
+   * line. (The old single template asked for 14rem + 9rem + a 3rem gap at any
+   * width, which pushed the page 80px sideways on a 360px phone.)
+   */
   .inner {
     display: grid;
-    grid-template-columns: minmax(14rem, 1.6fr) repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--space-l) var(--space-xl);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-m);
     align-items: start;
     padding-block: var(--space-xl);
   }
 
+  .identity,
   .social,
   .meta {
     grid-column: 1 / -1;
+  }
+
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: minmax(14rem, 1.6fr) repeat(auto-fit, minmax(9rem, 1fr));
+      gap: var(--space-l) var(--space-xl);
+    }
+
+    .identity {
+      grid-column: auto;
+    }
   }
 
   .name {
@@ -164,6 +182,9 @@ const t = { social: "Social", editOnGitHub: "Edit this site on GitHub", ...label
   }
 
   .group a {
+    display: inline-block;
+    padding-block: 0.2em;
+    overflow-wrap: anywhere;
     color: inherit;
     text-decoration: none;
     opacity: 0.85;

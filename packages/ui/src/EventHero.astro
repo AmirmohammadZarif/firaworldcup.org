@@ -1,5 +1,7 @@
 ---
 import Flag from "./Flag.astro";
+import MediaFrame from "./MediaFrame.astro";
+import { imageSize, shapeOf } from "./image-size.ts";
 import { formatDateRange, formatPlace, isoDate } from "./dates.ts";
 
 /**
@@ -46,10 +48,17 @@ const {
 } = Astro.props;
 
 const dateLine = formatDateRange(startDate, endDate, locale);
+
+/*
+ * The poster column adapts to the poster: a portrait sheet stands narrow
+ * beside the title, a square or landscape one gets the width it needs to stay
+ * legible.
+ */
+const posterShape = shapeOf(imageSize(poster)) ?? "portrait";
 const place = formatPlace([city, country], locale);
 ---
 
-<section class:list={["hero", { "has-image": Boolean(image) }]}>
+<section class:list={["hero", { "has-image": Boolean(image), "has-poster": Boolean(poster) }]}>
   {image && <img class="backdrop" src={image} alt="" fetchpriority="high" />}
 
   <div class="wrap inner">
@@ -89,13 +98,13 @@ const place = formatPlace([city, country], locale);
 
     {
       poster && (
-        <img
-          class="poster"
+        <MediaFrame
+          class={`poster poster-${posterShape}`}
           src={poster}
           alt={posterAlt ?? `${title} poster`}
-          width="520"
-          height="700"
+          loading="eager"
           fetchpriority="high"
+          zoomable
         />
       )
     }
@@ -245,11 +254,23 @@ const place = formatPlace([city, country], locale);
     scale: -1 1;
   }
 
-  .poster {
-    width: 13rem;
-    height: auto;
+  /*
+   * The poster, at its own proportions. Widths by shape keep a portrait sheet
+   * narrow and give a square or landscape one room to stay legible.
+   */
+  .inner :global(.poster) {
+    width: 14rem;
     border-radius: var(--radius);
     box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .inner :global(.poster-square) {
+    width: 18rem;
+  }
+
+  .inner :global(.poster-landscape) {
+    width: 24rem;
   }
 
   @media (max-width: 52rem) {
@@ -259,10 +280,35 @@ const place = formatPlace([city, country], locale);
 
     .inner {
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
     }
 
-    .poster {
-      display: none;
+    /*
+     * On a phone the poster used to be hidden — the one image that says what
+     * the event is. It now leads the hero, above the title, sized to its shape.
+     */
+    .inner :global(.poster) {
+      width: min(11rem, 48%);
+      order: -1;
+      margin-top: var(--space-l);
+    }
+
+    .inner :global(.poster-square) {
+      width: min(14rem, 62%);
+    }
+
+    .inner :global(.poster-landscape) {
+      width: 100%;
+      max-width: 24rem;
+    }
+
+    .title {
+      font-size: clamp(2.1rem, 1rem + 6vw, 3rem);
+      overflow-wrap: break-word;
+    }
+
+    .meta {
+      font-size: var(--step-0);
     }
   }
 </style>

@@ -50,7 +50,11 @@ collections:
         widget: text
         required: false
         hint: Shown in listings and used as the page description.
-      - { label: Cover image, name: cover, widget: image, required: false }
+      - label: Cover image
+        name: cover
+        widget: image
+        required: false
+        hint: A photo or an event poster, any shape. Posters are shown whole beside the headline, never cropped.
       - label: Cover description
         name: coverAlt
         widget: string
@@ -154,7 +158,7 @@ collections:
         name: poster
         widget: image
         required: false
-        hint: The event's own poster artwork, portrait. Not a photo of the city.
+        hint: The event's own poster artwork — any shape; it is always shown whole, never cropped. At least 1000px on the long side. Not a photo of the city.
       - { label: Poster description, name: posterAlt, widget: string, required: false }
       - label: Host city photograph
         name: heroImage
@@ -229,7 +233,15 @@ collections:
               - name: markdown
                 label: Written here
                 fields:
-                  - { label: Rules, name: content, widget: markdown }
+                  - label: Rules
+                    name: content
+                    widget: markdown
+                    hint: >-
+                      One document per bullet, each bullet a single link, e.g.
+                      “- [Archery](https://docs.google.com/…)”. A line in bold on
+                      its own (“**HuroCup Kid**”) starts a group. The league page
+                      shows each link as a document card; any other text is kept
+                      as written.
           - *draft_field
           - { label: Body, name: body, widget: markdown, required: false }
       - name: air
@@ -266,7 +278,11 @@ collections:
         hint: Which FIRA category this league is played under.
       - { label: Order, name: order, widget: number, value_type: int, default: 99 }
       - { label: Summary, name: summary, widget: text, required: false }
-      - { label: Cover image, name: cover, widget: image, required: false }
+      - label: Cover image
+        name: cover
+        widget: image
+        required: false
+        hint: A photo or an event poster, any shape. Posters are shown whole beside the headline, never cropped.
       - label: Cover description
         name: coverAlt
         widget: string
@@ -378,7 +394,11 @@ collections:
         required: false
         hint: Filename of the page this sits under, if any.
       - { label: Order, name: order, widget: number, value_type: int, required: false }
-      - { label: Cover image, name: cover, widget: image, required: false }
+      - label: Cover image
+        name: cover
+        widget: image
+        required: false
+        hint: A photo or an event poster, any shape. Posters are shown whole beside the headline, never cropped.
       - *draft_field
       - *source_field
       - { label: Body, name: body, widget: markdown }
@@ -400,7 +420,10 @@ collections:
       - label: Role
         name: role
         widget: string
-        hint: Their title on this body — President, General Chair, and so on.
+        hint: >-
+          Their title on this body — President, General Chair, and so on. For a
+          league's technical committee use Chair, Co-chair or Technical
+          committee: the league page orders and labels people by these.
       - label: Body
         name: group
         widget: select

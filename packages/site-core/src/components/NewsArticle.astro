@@ -11,6 +11,8 @@
  * article is being edited. Everywhere else it is empty and renders nothing.
  */
 import Prose from "@fira/ui/Prose.astro";
+import MediaFrame from "@fira/ui/MediaFrame.astro";
+import { imageSize, shapeOf } from "@fira/ui/image-size";
 import CategoryChip from "@fira/ui/CategoryChip.astro";
 import { formatDate, isoDate } from "@fira/ui/dates";
 import site from "virtual:fira/site";
@@ -42,37 +44,59 @@ const {
 } = Astro.props;
 
 const t = strings(site.locale);
+
+/*
+ * The cover decides the layout. Most covers here are event posters — portrait
+ * A-series sheets with the title at the top and the dates at the foot — and a
+ * wide crop cut off exactly the part a reader came for. So:
+ *
+ * - a portrait or square cover sits beside the headline on a wide screen, at
+ *   its own proportions, and is shown whole under it on a phone;
+ * - a landscape photograph runs the full width under the headline.
+ *
+ * When the shape cannot be read (the visual editor's live preview), the
+ * landscape treatment is the fallback — MediaFrame contains the image, so it
+ * is still never cropped.
+ */
+const shape = shapeOf(imageSize(cover));
+const posterLayout = Boolean(cover) && (shape === "portrait" || shape === "square");
 ---
 
-<article class="wrap page">
+<article class:list={["wrap page", { "poster-layout": posterLayout }]}>
   <nav class="crumb">
     <a href="/news">{t.allNews}</a>
   </nav>
 
-  <header class="head">
-    <div class="meta">
-      <time class="label" datetime={isoDate(date)} data-tina-field={fields.date}>
-        {formatDate(date, site.locale)}
-      </time>
-      {categories.map((id) => <CategoryChip category={id} href={`/categories/${id}`} />)}
-    </div>
+  <div class="top">
+    <header class="head">
+      <div class="meta">
+        <time class="label" datetime={isoDate(date)} data-tina-field={fields.date}>
+          {formatDate(date, site.locale)}
+        </time>
+        {categories.map((id) => <CategoryChip category={id} href={`/categories/${id}`} />)}
+      </div>
 
-    <h1 data-tina-field={fields.title}>{title}</h1>
-    {summary && <p class="lede" data-tina-field={fields.summary}>{summary}</p>}
-  </header>
+      <h1 data-tina-field={fields.title}>{title}</h1>
+      {summary && <p class="lede" data-tina-field={fields.summary}>{summary}</p>}
+    </header>
 
-  {
-    cover && (
-      <img
-        class="cover"
-        src={cover}
-        alt={coverAlt ?? ""}
-        width="1200"
-        height="630"
-        data-tina-field={fields.cover}
-      />
-    )
-  }
+    {
+      cover && (
+        <figure class="cover">
+          <MediaFrame
+            src={cover}
+            alt={coverAlt ?? ""}
+            maxHeight={posterLayout ? "min(82svh, 46rem)" : "34rem"}
+            loading="eager"
+            fetchpriority="high"
+            zoomable
+            zoomLabel={t.openFullSize}
+            field={fields.cover}
+          />
+        </figure>
+      )
+    }
+  </div>
 
   <Prose field={fields.body}>
     <slot />
@@ -136,6 +160,7 @@ const t = strings(site.locale);
 
   h1 {
     font-size: var(--step-3);
+    overflow-wrap: break-word;
   }
 
   .lede {
@@ -144,12 +169,53 @@ const t = strings(site.locale);
     line-height: 1.45;
   }
 
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
   .cover {
-    width: 100%;
-    max-height: 26rem;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunken);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .cover :global(.media) {
+    border-radius: var(--radius);
+  }
+
+  /*
+   * A poster beside the headline: text on the reading-start side, the poster
+   * at its own proportions on the other, both starting at the same line.
+   */
+  @media (min-width: 52rem) {
+    .poster-layout .top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .poster-layout .head {
+      padding-top: var(--space-s);
+    }
+
+    .poster-layout h1 {
+      font-size: var(--step-4);
+      line-height: 0.95;
+    }
+  }
+
+  /* On a phone a poster is the hero: edge to edge, no rounded corners to
+     waste the little width there is. */
+  @media (max-width: 40rem) {
+    .poster-layout .cover {
+      margin-inline: calc(var(--space-m) * -1);
+    }
+
+    .poster-layout .cover :global(.media) {
+      border-radius: 0;
+    }
   }
 
   .foot {

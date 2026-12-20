@@ -8,6 +8,8 @@ import Prose from "@fira/ui/Prose.astro";
 import NewsCard from "@fira/ui/NewsCard.astro";
 import Pictogram from "@fira/ui/Pictogram.astro";
 import SectionHead from "@fira/ui/SectionHead.astro";
+import MediaFrame from "@fira/ui/MediaFrame.astro";
+import Flag from "@fira/ui/Flag.astro";
 import site from "virtual:fira/site";
 
 import {
@@ -16,8 +18,10 @@ import {
   getLeagueEditions,
   getLeagues,
   getNewsForLeague,
+  hasPeople,
 } from "../../../content.ts";
 import { strings } from "../../../i18n.ts";
+import { countDocs, docKind, ruleGroups, type DocKind, type RuleGroup } from "../../../rules.ts";
 
 export const getStaticPaths = (async () => {
   const leagues = await getLeagues();
@@ -44,50 +48,120 @@ const t = strings(site.locale);
 const { entry, category, news, committee, chairs, editions } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, cover, coverAlt, rules } = entry.data;
+const hasBody = Boolean((entry.body ?? "").trim());
 
 const categoryId = category?.data.slug ?? entry.data.category.id;
 const categoryTitle = category?.data.title ?? categoryId;
 
-/**
+/* ---- Rules ----------------------------------------------------------------
+ *
+ * Rules are the first thing a team looks for on a league page, so they come
+ * first: straight under the title on a phone, at the top of the main column on
+ * a wide screen. Every source of rules becomes the same thing — a card naming
+ * the document and what it is — so a reader never has to know whether the
+ * editor used a PDF, a Google Docs link or a Markdown list.
+ *
  * A league publishes its own rulebook where it has one, and otherwise plays
- * under its category's. Showing the inherited one is more useful than an empty
- * section — but it is labelled, so nobody mistakes general rules for the
+ * under its category's. Showing the inherited one is more useful than an
+ * empty section, but it is labelled, so nobody mistakes general rules for the
  * specific ones for this game.
  */
 const own = rules.type !== "none";
-const effective = own ? rules : (category?.data.rules ?? { type: "none" });
+const effective = own ? rules : (category?.data.rules ?? { type: "none" as const });
 const inherited = !own && effective.type !== "none";
 
-const rulesText = effective.type === "markdown" ? await marked.parse(effective.content) : null;
+let groups: RuleGroup[] = [];
+if (effective.type === "pdf") {
+  groups = [{ docs: [{ label: t.officialRulebook, url: effective.file, kind: "pdf" }], notes: "" }];
+} else if (effective.type === "google_doc") {
+  groups = [{ docs: [{ label: t.officialRulebook, url: effective.url, kind: docKind(effective.url) }], notes: "" }];
+} else if (effective.type === "markdown") {
+  groups = ruleGroups(effective.content);
+}
 
-/**
- * Who runs the league, top down: the category's general chairs, then the
- * league's own chair, co-chairs and technical committee. Empty groups drop out.
+/** Notes are rendered as prose: explanation an editor wrote around the links. */
+const renderedGroups = await Promise.all(
+  groups.map(async (group) => ({
+    ...group,
+    notesHtml: group.notes.trim() ? await marked.parse(group.notes) : "",
+  })),
+);
+const docTotal = countDocs(groups);
+
+/*
+ * The latest RoboWorld Cup's per-division rulebooks, from AVIS Events. Shown
+ * alongside the league's own documents — the edition's rulebook is often the
+ * newer of the two — and as the whole rules section when the league has none
+ * of its own. Divisions that share one document are merged into one card.
  */
-const byRole = (pattern: RegExp) => committee.filter((person) => pattern.test(person.data.role));
-const people = [
-  { title: t.generalChairs(categoryTitle), members: chairs },
-  { title: t.leagueChair, members: byRole(/^chair$/i) },
-  { title: t.coChairs, members: byRole(/co-?chair/i) },
-  { title: t.technicalCommittee, members: byRole(/technical/i) },
-].filter((group) => group.members.length > 0);
-
-/** The newest edition this league was played at, for the call to action. */
 const latest = editions[0];
+const avisDocs = (() => {
+  const edition = editions.find((e) => e.divisions.some((d) => d.rules));
+  if (!edition) return undefined;
+  const byUrl = new Map<string, string[]>();
+  for (const d of edition.divisions) {
+    if (!d.rules) continue;
+    byUrl.set(d.rules, [...(byUrl.get(d.rules) ?? []), d.division || title]);
+  }
+  return {
+    year: edition.year,
+    docs: [...byUrl].map(([url, names]) => ({ label: names.join(" · "), url, kind: docKind(url) })),
+  };
+})();
 
-/**
- * With no rulebook of its own here, a league still usually has one on AVIS
- * for its latest edition. Pointing to that beats "not published".
+const kindLabel: Record<DocKind, string> = {
+  google_doc: t.googleDoc,
+  google_sheet: "Google Sheet",
+  google_drive: "Google Drive",
+  pdf: t.pdf,
+  link: t.webLink,
+};
+
+const hasRules = docTotal > 0 || renderedGroups.some((g) => g.notesHtml) || Boolean(avisDocs);
+
+/* ---- Technical committee --------------------------------------------------
+ *
+ * The league's own committee: its chair, co-chairs and members, in that
+ * order. Role is free text in the CMS, so it is matched loosely, and anyone
+ * whose role is neither chair nor co-chair is a member — a new title such as
+ * "Referee lead" still shows up rather than silently vanishing.
  */
-const avisRulebook = editions
-  .map((edition) => ({ year: edition.year, url: edition.divisions.find((d) => d.rules)?.rules }))
-  .find((r) => r.url);
+const roleRank = (role: string) => (/^chair$/i.test(role.trim()) ? 0 : /co-?chair/i.test(role) ? 1 : 2);
+const members = [...committee].sort(
+  (a, b) => roleRank(a.data.role) - roleRank(b.data.role) || a.data.order - b.data.order,
+);
+const roleLabel = (role: string) => [t.chair, t.coChair][roleRank(role)] ?? (/technical/i.test(role) ? t.member : role);
+
+/*
+ * A site with no people collection (a national committee that has not listed
+ * one) has no /organization page either, so the whole section is left out
+ * rather than promising a committee and linking to a 404.
+ */
+const showCommittee = hasPeople();
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+/* ---- On this page --------------------------------------------------------- */
+const sections = [
+  { id: "rules", label: t.rules },
+  showCommittee ? { id: "committee", label: t.technicalCommittee } : null,
+  hasBody ? { id: "about", label: t.about } : null,
+  editions.length ? { id: "editions", label: t.atTheWorldCup } : null,
+  news.length ? { id: "news", label: t.relatedNews } : null,
+].filter(Boolean) as { id: string; label: string }[];
 ---
 
 <Base title={title} section="/categories" description={summary}>
   <div class="wrap page" style={`--hue: var(--category-${categoryId})`}>
-    <nav class="crumb">
-      <a href="/categories">Categories</a>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/categories">{t.categories}</a>
       <span aria-hidden="true">/</span>
       <a href={`/categories/${categoryId}`}>{categoryTitle}</a>
     </nav>
@@ -96,8 +170,8 @@ const avisRulebook = editions
       <span class="badge">
         <Pictogram name={entry.id} category={categoryId} size="4.5rem" />
       </span>
-      <div>
-        <p class="label">League</p>
+      <div class="head-text">
+        <p class="label eyebrow">{t.league} · {categoryTitle}</p>
         <h1>{title}</h1>
         {summary && <p class="lede">{summary}</p>}
         {
@@ -110,118 +184,210 @@ const avisRulebook = editions
       </div>
     </header>
 
-    {cover && <img class="cover" src={cover} alt={coverAlt ?? ""} width="1200" height="520" />}
-
-    <div class="layout">
-      <div class="main">
-        <Prose>
-          <Content />
-        </Prose>
-
+    {/* Jump links: on a phone the sections are a long scroll apart. */}
+    <nav class="jump" aria-label={t.onThisPage}>
+      <ul>
         {
-          rulesText && (
-            <section id="rules-list" aria-labelledby="rules-list-head">
-              <h2 id="rules-list-head">{t.rules}</h2>
-              {inherited && <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>}
-              <Prose set:html={rulesText} />
-            </section>
-          )
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.label}</a>
+            </li>
+          ))
         }
+      </ul>
+    </nav>
 
-        {
-          editions.length > 0 && (
-            <section class="editions" aria-labelledby="editions-head">
-              <h2 id="editions-head">{t.atTheWorldCup}</h2>
-              <p class="note">{t.editionsLede}</p>
-              <ol class="edition-list">
-                {editions.map((edition) => {
-                  const rulebook = edition.divisions.find((d) => d.rules)?.rules;
-                  return (
-                    <li class="edition">
-                      <a class="year tabular" href={edition.url} rel="noopener" target="_blank">
-                        {edition.year}
-                      </a>
-                      <div class="edition-body">
-                        <p class="edition-title">{edition.title}</p>
-                        <ul class="divisions">
-                          {edition.divisions.map((d) => (
-                            <li>
-                              <a class="chip" href={d.url} rel="noopener" target="_blank">
-                                {d.division || t.singleDivision} <span aria-hidden="true">↗</span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                        {rulebook && (
-                          <a class="rulebook" href={rulebook} rel="noopener" target="_blank">
-                            {t.rulebookFor(edition.year)} <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          )
-        }
-      </div>
-
-      <aside class="side">
-        <section class="card" aria-labelledby="rules-head">
+    <div class:list={["layout", { solo: !showCommittee }]}>
+      <section id="rules" class="rules area-rules" aria-labelledby="rules-head">
+        <div class="section-head">
           <h2 id="rules-head">{t.rules}</h2>
-          {inherited && <p class="label inherited">{t.inheritedFrom(categoryTitle)}</p>}
-          {
-            effective.type === "pdf" && (
-              <a class="button" href={effective.file} download>
-                {t.downloadRulebook}
-              </a>
-            )
-          }
-          {
-            effective.type === "google_doc" && (
-              <a class="button" href={effective.url} rel="noopener" target="_blank">
-                {t.openInGoogleDocs}
-              </a>
-            )
-          }
-          {rulesText && <a href="#rules-list">{t.rules} ↓</a>}
-          {
-            effective.type === "none" && avisRulebook && (
-              <a class="button" href={avisRulebook.url} rel="noopener" target="_blank">
-                {t.rulebookFor(avisRulebook.year)} <span aria-hidden="true">↗</span>
-              </a>
-            )
-          }
-          {effective.type === "none" && !avisRulebook && <p class="empty">{t.rulesNotPublished}</p>}
-        </section>
+          {docTotal > 0 && <span class="count">{t.ruleDocuments(docTotal)}</span>}
+        </div>
+        {inherited && <p class="inherited">{t.inheritedFrom(categoryTitle)}</p>}
+        {hasRules && <p class="note">{t.rulesLede}</p>}
 
         {
-          people.length > 0 && (
-            <section class="card" aria-labelledby="people-head">
-              <h2 id="people-head">{t.people}</h2>
-              {people.map((group) => (
-                <div class="group">
-                  <h3 class="label">{group.title}</h3>
-                  <ul class="committee">
-                    {group.members.map((person) => (
-                      <li>
-                        <span class="person">{person.data.name}</span>
-                        {person.data.country && <span class="seat">{person.data.country}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
+          renderedGroups.map((group) => (
+            <div class="rule-group">
+              {group.title && <h3 class="group-title">{group.title}</h3>}
+              {group.notesHtml && <Prose set:html={group.notesHtml} />}
+              {group.docs.length > 0 && (
+                <ul class:list={["docs", { dense: group.docs.length > 4 }]}>
+                  {group.docs.map((doc) => (
+                    <li>
+                      <a
+                        class="doc"
+                        href={doc.url}
+                        rel="noopener"
+                        target={doc.kind === "pdf" && doc.url.startsWith("/") ? undefined : "_blank"}
+                        download={doc.kind === "pdf" && doc.url.startsWith("/") ? "" : undefined}
+                      >
+                        <span class={`doc-icon kind-${doc.kind}`} aria-hidden="true">
+                          {doc.kind === "pdf" ? "PDF" : doc.kind === "link" ? "↗" : ""}
+                        </span>
+                        <span class="doc-text">
+                          <span class="doc-label">{doc.label}</span>
+                          <span class="doc-kind">{kindLabel[doc.kind]}</span>
+                        </span>
+                        <span class="doc-arrow" aria-hidden="true">
+                          {doc.kind === "pdf" && doc.url.startsWith("/") ? "↓" : "↗"}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+
+        {
+          avisDocs && (
+            <div class="rule-group avis">
+              <h3 class="group-title">{t.avisRules(avisDocs.year)}</h3>
+              <p class="note small">{t.divisionRules}</p>
+              <ul class="docs">
+                {avisDocs.docs.map((doc) => (
+                  <li>
+                    <a class="doc" href={doc.url} rel="noopener" target="_blank">
+                      <span class={`doc-icon kind-${doc.kind}`} aria-hidden="true" />
+                      <span class="doc-text">
+                        <span class="doc-label">{doc.label}</span>
+                        <span class="doc-kind">
+                          {kindLabel[doc.kind]} · {avisDocs.year}
+                        </span>
+                      </span>
+                      <span class="doc-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )
         }
+
+        {!hasRules && <p class="empty">{t.rulesNotPublished}</p>}
+      </section>
+
+      {showCommittee && (
+        <aside id="committee" class="committee-card area-committee" aria-labelledby="committee-head">
+          <h2 id="committee-head">{t.technicalCommittee}</h2>
+          {
+            members.length > 0 ? (
+              <>
+                <p class="note small">{t.technicalCommitteeLede}</p>
+                <ul class="members">
+                  {members.map((person) => (
+                    <li class:list={["member", { lead: roleRank(person.data.role) === 0 }]}>
+                      <span class="avatar" aria-hidden="true">
+                        {person.data.photo ? (
+                          <img src={person.data.photo} alt="" loading="lazy" decoding="async" />
+                        ) : (
+                          initials(person.data.name)
+                      )}
+                    </span>
+                    <span class="who">
+                      <span class="name">{person.data.name}</span>
+                      {person.data.country && (
+                        <span class="country">
+                          <Flag country={person.data.country} base={site.flagBase} size={12} />
+                          {person.data.country}
+                        </span>
+                      )}
+                    </span>
+                    <span class="role">{roleLabel(person.data.role)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p class="empty">{t.committeeNotListed}</p>
+          )
+        }
+
+        {
+          chairs.length > 0 && (
+            <div class="oversight">
+              <h3 class="label">
+                {t.categoryOversight} · {categoryTitle}
+              </h3>
+              <ul>
+                {chairs.map((person) => (
+                  <li>
+                    <Flag country={person.data.country} base={site.flagBase} size={11} />
+                    {person.data.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <a class="more" href="/organization">
+          {t.seeOrganization} <span aria-hidden="true">→</span>
+        </a>
       </aside>
+      )}
+
+      {
+        (hasBody || cover) && (
+          <section id="about" class="area-about" aria-label={t.about}>
+            {cover && (
+              <MediaFrame class="cover" src={cover} alt={coverAlt ?? ""} maxHeight="26rem" position="center" />
+            )}
+            {hasBody && (
+              <Prose>
+                <Content />
+              </Prose>
+            )}
+          </section>
+        )
+      }
+
+      {
+        editions.length > 0 && (
+          <section id="editions" class="editions area-editions" aria-labelledby="editions-head">
+            <h2 id="editions-head">{t.atTheWorldCup}</h2>
+            <p class="note">{t.editionsLede}</p>
+            <ol class="edition-list">
+              {editions.map((edition) => {
+                const rulebook = edition.divisions.find((d) => d.rules)?.rules;
+                return (
+                  <li class="edition">
+                    <a class="year tabular" href={edition.url} rel="noopener" target="_blank">
+                      {edition.year}
+                    </a>
+                    <div class="edition-body">
+                      <p class="edition-title">{edition.title}</p>
+                      <ul class="divisions">
+                        {edition.divisions.map((d) => (
+                          <li>
+                            <a class="chip" href={d.url} rel="noopener" target="_blank">
+                              {d.division || t.singleDivision} <span aria-hidden="true">↗</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      {rulebook && (
+                        <a class="rulebook" href={rulebook} rel="noopener" target="_blank">
+                          {t.rulebookFor(edition.year)} <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )
+      }
     </div>
 
     {
       news.length > 0 && (
-        <section class="news">
+        <section id="news" class="news">
           <SectionHead eyebrow={title} title={t.relatedNews} />
           <div class="list">
             {news.map((item) => (
@@ -233,6 +399,7 @@ const avisRulebook = editions
                 cover={item.data.cover}
                 coverAlt={item.data.coverAlt}
                 categories={item.data.categories}
+                locale={site.locale}
               />
             ))}
           </div>
@@ -250,8 +417,14 @@ const avisRulebook = editions
     gap: var(--space-m);
   }
 
+  /* Anchored sections land below the sticky header and jump bar. */
+  .page :global([id]) {
+    scroll-margin-top: 7.5rem;
+  }
+
   .crumb {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-xs);
     font-family: var(--font-body);
     font-size: 0.864rem;
@@ -263,33 +436,11 @@ const avisRulebook = editions
     text-decoration: none;
   }
 
-  .committee {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .committee li {
-    display: flex;
-    flex-direction: column;
-    padding-block: var(--space-xs);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .committee .person {
-    font-weight: 600;
-  }
-
-  .committee .seat {
-    font-size: 0.864rem;
-    color: var(--ink-muted);
-  }
-
   .crumb a:hover {
     color: var(--brand-accent);
   }
+
+  /* ---- Header ----------------------------------------------------------- */
 
   .head {
     display: flex;
@@ -297,6 +448,10 @@ const avisRulebook = editions
     gap: var(--space-l);
     padding-bottom: var(--space-m);
     border-bottom: 1px solid var(--line);
+  }
+
+  .head-text {
+    min-width: 0;
   }
 
   /* The league's pictogram in a disc of its category's hue. */
@@ -311,32 +466,20 @@ const avisRulebook = editions
     color: var(--hue);
   }
 
-  @media (max-width: 40rem) {
-    .head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-s);
-    }
-
-    .badge {
-      width: 5.5rem;
-      height: 5.5rem;
-    }
-
-    .badge :global(svg) {
-      width: 3rem;
-      height: 3rem;
-    }
-  }
-
-  .head :global(.label) {
+  .eyebrow {
     color: var(--hue);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    font-size: 0.78rem;
   }
 
   h1 {
     font-size: var(--step-4);
     line-height: 0.92;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .lede {
@@ -345,71 +488,514 @@ const avisRulebook = editions
     max-width: var(--prose-width);
   }
 
-  .cover {
-    width: 100%;
-    max-height: 22rem;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    background: var(--surface-sunken);
+  .cta {
+    margin-top: var(--space-s);
   }
 
-  /* Description and editions on the left; rules and people beside them on a
-     wide screen, below them on a narrow one. */
+  @media (max-width: 40rem) {
+    .head {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-s);
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    .badge :global(svg) {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 1rem + 6vw, 2.6rem);
+    }
+
+    .cta {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  /* ---- Jump links --------------------------------------------------------
+     Scrolls sideways inside itself on a narrow screen rather than wrapping
+     into a block of pills or pushing the page wide. */
+
+  .jump {
+    position: sticky;
+    /* Under the site header, which is itself sticky (65px tall on a phone). */
+    top: 4.0625rem;
+    z-index: 5;
+    margin-inline: calc(var(--space-m) * -1);
+    padding: var(--space-xs) var(--space-m);
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jump ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jump a {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0.4em 0.9em;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--duration-feedback) var(--ease),
+      color var(--duration-feedback) var(--ease);
+  }
+
+  .jump a:hover {
+    border-color: var(--hue);
+    color: var(--hue);
+  }
+
+  @media (min-width: 60rem) {
+    .jump {
+      display: none;
+    }
+  }
+
+  /* ---- Layout ------------------------------------------------------------
+     Phone: rules, committee, about, editions — rules first because they are
+     what teams come for. Wide: the committee becomes a sticky column beside
+     the rest. The last row takes any spare height, so a tall committee never
+     opens gaps between the sections beside it. */
+
   .layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "rules" "committee" "about" "editions";
     gap: var(--space-xl);
     align-items: start;
   }
 
+  .area-rules {
+    grid-area: rules;
+  }
+
+  .area-committee {
+    grid-area: committee;
+  }
+
+  .area-about {
+    grid-area: about;
+  }
+
+  .area-editions {
+    grid-area: editions;
+  }
+
   @media (min-width: 60rem) {
     .layout {
-      grid-template-columns: minmax(0, 1fr) 20rem;
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        "rules committee"
+        "about committee"
+        "editions committee";
+    }
+
+    .area-committee {
+      position: sticky;
+      /* Clear of the sticky site header (73px on a wide screen). */
+      top: calc(4.6rem + var(--space-m));
     }
   }
 
-  .main {
+  /* No committee column on a site that lists no people. Two classes, so it
+     outranks the wide layout above at any width. */
+  .layout.solo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "rules" "about" "editions";
+  }
+
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  .section-head {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xs);
   }
 
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
-
-  .card {
-    padding: var(--space-m);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-  }
-
-  .card h2 {
-    font-size: var(--step-1);
-  }
-
-  .group + .group {
-    margin-top: var(--space-s);
-  }
-
-  .group h3 {
-    color: var(--hue);
-    margin-bottom: var(--space-2xs);
-  }
-
-  .cta {
-    margin-top: var(--space-s);
+  .count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-muted);
   }
 
   .note {
     color: var(--ink-muted);
     margin-bottom: var(--space-s);
+    max-width: var(--measure);
   }
 
-  /* Editions: a year column, then the divisions that ran that year. */
+  .note.small {
+    font-size: var(--step--1);
+  }
+
+  .inherited {
+    margin-bottom: var(--space-s);
+    padding: var(--space-xs) var(--space-s);
+    border-inline-start: var(--stripe) solid var(--hue);
+    background: color-mix(in srgb, var(--hue) 8%, var(--surface));
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .empty {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    max-width: var(--measure);
+  }
+
+  /* ---- Rules ------------------------------------------------------------ */
+
+  .rules {
+    min-width: 0;
+  }
+
+  .rule-group + .rule-group {
+    margin-top: var(--space-l);
+  }
+
+  .group-title {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--hue);
+    margin-bottom: var(--space-xs);
+  }
+
+  .rule-group :global(.prose) {
+    margin-bottom: var(--space-s);
+  }
+
+  .docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: var(--space-xs);
+  }
+
+  /* One document: what it is on the start side, where it goes on the end. */
+  .doc {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    height: 100%;
+    min-height: 3.5rem;
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-feedback) var(--ease),
+      box-shadow var(--duration-feedback) var(--ease);
+  }
+
+  .doc:hover {
+    border-color: var(--hue);
+    box-shadow: var(--shadow-raise);
+  }
+
+  .doc-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--hue) 12%, var(--surface));
+    color: var(--hue);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    /* A folded-corner sheet: the shape says "document" before the label does. */
+    clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%);
+  }
+
+  .doc-icon.kind-google_doc::before,
+  .doc-icon.kind-google_sheet::before,
+  .doc-icon.kind-google_drive::before {
+    content: "";
+    width: 1.1rem;
+    height: 0.8rem;
+    background: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 2px,
+      transparent 2px 5px
+    );
+  }
+
+  .doc-icon.kind-pdf {
+    background: color-mix(in srgb, #d1302a 14%, var(--surface));
+    color: #c62a24;
+  }
+
+  .doc-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .doc-label {
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .doc-kind {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .doc-arrow {
+    flex: none;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  .doc:hover .doc-arrow {
+    color: var(--hue);
+  }
+
+  :global([dir="rtl"]) .doc-arrow {
+    scale: -1 1;
+  }
+
+  /*
+   * A long set — HuroCup lists 24 documents — goes two to a row on a phone,
+   * with a slimmer card, so the rules do not become a scroll of their own.
+   */
+  .docs.dense {
+    grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+  }
+
+  .dense .doc {
+    min-height: 3rem;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
+  }
+
+  .dense .doc-icon {
+    width: 1.75rem;
+    height: 2.15rem;
+  }
+
+  .dense .doc-kind,
+  .dense .doc-arrow {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .docs.dense {
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    }
+
+    .dense .doc-kind {
+      display: block;
+    }
+  }
+
+  .rule-group + .avis {
+    padding-top: var(--space-m);
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  /* ---- Technical committee --------------------------------------------- */
+
+  .committee-card {
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--hue);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    min-width: 0;
+  }
+
+  .committee-card h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .members {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .member {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .member:last-child {
+    border-bottom: 0;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--hue) 14%, var(--surface));
+    color: var(--hue);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .lead .avatar {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--hue);
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .name {
+    font-weight: 600;
+    line-height: var(--leading-snug);
+  }
+
+  .country {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .role {
+    padding: 0.15em 0.6em;
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunken);
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .lead .role {
+    background: var(--hue);
+    color: var(--surface);
+  }
+
+  .oversight {
+    margin-top: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+  }
+
+  .oversight h3 {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .oversight ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    font-size: 0.9rem;
+  }
+
+  .oversight li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: var(--space-m);
+    font-size: 0.864rem;
+    font-weight: 600;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+
+  .more:hover {
+    text-decoration: underline;
+  }
+
+  :global([dir="rtl"]) .more span {
+    display: inline-block;
+    scale: -1 1;
+  }
+
+  /* ---- About ------------------------------------------------------------ */
+
+  .area-about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    min-width: 0;
+  }
+
+  .area-about :global(.cover) {
+    border-radius: var(--radius-lg);
+  }
+
+  /* ---- Editions --------------------------------------------------------- */
+
+  .editions {
+    min-width: 0;
+  }
+
+  .editions h2 {
+    margin-bottom: var(--space-xs);
+  }
+
   .edition-list {
     list-style: none;
     margin: 0;
@@ -419,7 +1005,7 @@ const avisRulebook = editions
 
   .edition {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: var(--space-s);
     padding-block: var(--space-s);
     border-bottom: 1px solid var(--line);
@@ -472,16 +1058,7 @@ const avisRulebook = editions
     color: var(--brand-accent);
   }
 
-  h2 {
-    font-size: var(--step-2);
-    margin-bottom: var(--space-s);
-  }
-
-  .inherited {
-    display: block;
-    margin-bottom: var(--space-s);
-    color: var(--hue);
-  }
+  /* ---- Shared ----------------------------------------------------------- */
 
   .button {
     display: inline-block;
@@ -493,20 +1070,11 @@ const avisRulebook = editions
     text-decoration: none;
     padding: 0.85em 1.5em;
     border-radius: var(--radius-pill);
-  }
-
-  .button {
     transition: background-color var(--duration-feedback) var(--ease);
   }
 
   .button:hover {
     background: color-mix(in srgb, var(--hue) 88%, #000);
-  }
-
-  .empty {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-    max-width: var(--measure);
   }
 
   .news {
