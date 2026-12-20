@@ -8,6 +8,28 @@ This repository replaces the WordPress site at
 that HQ members can publish content without touching code, and so that any
 country or event can stand up its own branded site from the same foundation.
 
+## Get involved
+
+| I want to… | Start here |
+|---|---|
+| Publish news, events, league rules or committee members | [Content guide](docs/content-guide.md) — no code needed, everything is a form at `/admin` |
+| Fix a bug, improve the design or add a feature | [Contributing](CONTRIBUTING.md) |
+| Understand the design language before changing a component | [Design guidelines](docs/design-guidelines.md) |
+| Start a site for my national committee | [Site template](sites/_template/README.md) |
+| Report a problem or suggest something | [Open an issue](../../issues/new/choose) |
+
+## Quick start
+
+Requires **Node 22.12+** (`nvm use` reads `.nvmrc`).
+
+```bash
+npm ci
+npm run dev -w @fira/site-global      # http://localhost:4321
+npm run dev -w @fira/site-iran        # the Persian, right-to-left site
+npm test                              # Worker unit tests
+npm run build -w @fira/site-global    # what CI and the deploy run
+```
+
 ## Status
 
 Phases 1–6 are built. The global site and the Iran national committee's site
@@ -36,6 +58,7 @@ sites/iran          iran.firaworldcup.org — Persian, right-to-left
 sites/_template     Notes for starting a new country or event site
 tools/wp-export     One-off WordPress → Markdown migration
 workers/            Cloudflare Workers: Telegram bot, trusted-email intake
+docs/               Content guide for editors, design guidelines
 ```
 
 Every site under `sites/` deploys as its own Cloudflare Pages project but
@@ -198,7 +221,15 @@ Challenge, HuroCup one within Sports. URLs mirror that:
 
 Rules exist at both levels: a category may publish general rules, and a league
 its own rulebook, as a PDF, a Google Docs link, or Markdown written inline. A
-league without its own falls back to its category's, labelled as inherited.
+league without its own falls back to its category's, labelled as inherited,
+and then to the latest RoboWorld Cup's per-division rulebooks from AVIS Events.
+Rules are the first section of a league page, shown as document cards — a
+Markdown list of links is read as groups of documents (see the
+[content guide](docs/content-guide.md#league-rules) for the format).
+
+Each league page also shows its **technical committee** — chair, co-chairs and
+members, from the `people` collection entries whose `league` is that league —
+with the category's general chairs beneath.
 
 Each **category** names an admin, who is authorised to post results and teams
 for any league inside it.
@@ -267,6 +298,12 @@ undiffable binaries that every clone would carry forever, and removing them
 later would mean rewriting history. `npm run wp:export` downloads them to the
 same directory, where `.gitignore` keeps them local; they will be served from
 object storage and linked from the site instead.
+
+## Contributing
+
+Contributions from across the FIRA community are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup, conventions and the pull request
+checklist.
 
 ## Licence
 

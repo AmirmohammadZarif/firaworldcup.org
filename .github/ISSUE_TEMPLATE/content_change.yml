@@ -1,0 +1,27 @@
+name: Content change
+description: Wrong or missing information — rules, a committee member, an event, a news item
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you have editor access, you can make this change yourself at `/admin` —
+        see the [content guide](https://github.com/AmirmohammadZarif/firaworldcup.org/blob/main/docs/content-guide.md).
+  - type: input
+    id: url
+    attributes:
+      label: Page address
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: The correct text, link or person. For rules, include the document links; for committee members, their name, role and country.
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Your role
+      description: So we know who to check with — e.g. "HuroCup chair", "Iran national committee".

@@ -1,0 +1,17 @@
+name: Question or idea
+description: Suggest a feature, ask how something works, or propose a new country site
+labels: [question]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What you are trying to do, and why it matters to you or your committee.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - label: I'd like to work on this myself

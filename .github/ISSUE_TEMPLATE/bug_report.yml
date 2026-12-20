@@ -1,0 +1,23 @@
+name: Bug report
+description: Something on the site is broken, looks wrong or is cut off
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page address
+      placeholder: https://firaworldcup.org/categories/sports/hurocup
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What you expected, and what happened instead. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 13, Safari — or Windows, Chrome

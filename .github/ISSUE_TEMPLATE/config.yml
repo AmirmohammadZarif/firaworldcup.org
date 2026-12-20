@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Content guide for editors
+    url: https://github.com/AmirmohammadZarif/firaworldcup.org/blob/main/docs/content-guide.md
+    about: How to publish news, events, rules and committees from /admin, without code.
