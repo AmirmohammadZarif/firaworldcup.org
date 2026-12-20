@@ -70,6 +70,24 @@ export class GitHubRepo {
     }
   }
 
+  /**
+   * The file names in a directory on the branch, or [] when it does not
+   * exist. One request however many files there are — used to check a league
+   * id is real before an entry references it, since a reference to a missing
+   * league fails the schema and stops the whole site building.
+   */
+  async listDir(path) {
+    try {
+      const data = await this.#call(
+        `/contents/${encodeURI(path)}?ref=${encodeURIComponent(this.branch)}`,
+      );
+      return Array.isArray(data) ? data.filter((item) => item.type === "file").map((item) => item.name) : [];
+    } catch (error) {
+      if (String(error.message).includes("→ 404")) return [];
+      throw error;
+    }
+  }
+
   /** True when a path already exists on the branch. */
   async exists(path) {
     return (await this.readFile(path)) !== null;
@@ -81,12 +99,13 @@ export class GitHubRepo {
    * @param {object} options
    * @param {{path: string, content: string|Uint8Array}[]} options.files
    * @param {string} options.message  Commit message
+   * @param {string} [options.branch]  Defaults to the repo's branch
    * @returns {Promise<{sha: string, url: string}>}
    */
-  async commitFiles({ files, message }) {
+  async commitFiles({ files, message, branch = this.branch }) {
     if (!files?.length) throw new Error("commitFiles: nothing to commit");
 
-    const ref = await this.#call(`/git/ref/heads/${encodeURIComponent(this.branch)}`);
+    const ref = await this.#call(`/git/ref/heads/${encodeURIComponent(branch)}`);
     const headSha = ref.object.sha;
     const head = await this.#call(`/git/commits/${headSha}`);
 
@@ -124,12 +143,37 @@ export class GitHubRepo {
       },
     });
 
-    await this.#call(`/git/refs/heads/${encodeURIComponent(this.branch)}`, {
+    await this.#call(`/git/refs/heads/${encodeURIComponent(branch)}`, {
       method: "PATCH",
       body: { sha: commit.sha },
     });
 
     return { sha: commit.sha, url: commit.html_url };
+  }
+
+  /**
+   * Commit the files to a new branch and open a pull request against this
+   * one — for posts someone should look at before they go live. The hosting's
+   * preview deployment builds the branch, so the reviewer sees the real page
+   * before merging.
+   *
+   * Needs the token's "Pull requests: read and write" permission as well as
+   * "Contents".
+   *
+   * @returns {Promise<{number: number, url: string}>}
+   */
+  async openPullRequest({ files, message, branch, title, body }) {
+    const base = await this.#call(`/git/ref/heads/${encodeURIComponent(this.branch)}`);
+    await this.#call("/git/refs", {
+      method: "POST",
+      body: { ref: `refs/heads/${branch}`, sha: base.object.sha },
+    });
+    await this.commitFiles({ files, message, branch });
+    const pull = await this.#call("/pulls", {
+      method: "POST",
+      body: { title, body, head: branch, base: this.branch },
+    });
+    return { number: pull.number, url: pull.html_url };
   }
 }
 

@@ -3,13 +3,26 @@ main = "src/index.mjs"
 compatibility_date = "2026-01-01"
 
 # Secrets are set with `wrangler secret put`, never in this file:
-#   GITHUB_TOKEN      fine-grained token, Contents: read and write
-#   TRUSTED_SENDERS   comma-separated addresses allowed to publish
+#   GITHUB_TOKEN      fine-grained token on this repository:
+#                     Contents: read and write, Pull requests: read and write
+#   TRUSTED_SENDERS   comma-separated addresses whose posts publish directly
+#   REVIEW_SENDERS    comma-separated addresses whose posts open a pull
+#                     request for HQ to review (optional)
 #
-# The allowlist is matched against the authenticated envelope sender, so an
+# Both lists are matched against the authenticated envelope sender, so an
 # address here is only as safe as the account behind it.
 
 [vars]
 GITHUB_REPO = "AmirmohammadZarif/firaworldcup.org"
 GITHUB_BRANCH = "main"
 COMMIT_EMAIL = "bot@firaworldcup.org"
+
+# Which site an email is for, by the local part of the address it was sent to
+# (news@intake.firaworldcup.org → "news"). Unknown addresses go to the first.
+# `categories: false` for a site whose news is not filed under categories.
+ROUTES = '''
+{
+  "news": { "site": "global", "url": "https://firaworldcup.org" },
+  "iran": { "site": "iran", "url": "https://iran.firaworldcup.org", "categories": false }
+}
+'''

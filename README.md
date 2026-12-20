@@ -131,11 +131,14 @@ rather than believing what the message says.
   events; a category admin posts results and teams for the leagues inside their
   category, keyed on `admin.telegram_id` in that category's file.
 - [`workers/email-intake`](workers/email-intake/README.md) — mail to an intake
-  address becomes a news entry.
+  address becomes a news entry on the site that address belongs to, filed by
+  `[Category] [League]` tags in the subject, and the sender gets a reply with
+  the link. HQ addresses publish directly; others (league chairs, committees)
+  open a pull request for HQ to review.
 
-Only news publishes immediately. Events, results and teams arrive as drafts,
-because a message cannot carry a date range or a squad list; someone finishes
-them at `/admin`.
+Only news publishes immediately (and from email, only for HQ's own senders).
+Events, results and teams arrive as drafts, because a message cannot carry a
+date range or a squad list; someone finishes them at `/admin`.
 
 > Read the email worker's README before adding an address to its allowlist. It
 > matches the *envelope* sender rather than the `From:` header, and the reason

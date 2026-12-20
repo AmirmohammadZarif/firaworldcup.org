@@ -16,7 +16,8 @@ the site rebuilds by itself within a couple of minutes.
 - [Technical committees](#technical-committees)
 - [Categories](#categories)
 - [The menu and site settings](#the-menu-and-site-settings)
-- [Posting from Telegram or email](#posting-from-telegram-or-email)
+- [Posting by email](#posting-by-email)
+- [Posting from Telegram](#posting-from-telegram)
 
 ## Getting access
 
@@ -186,10 +187,48 @@ categories inside them, the leagues inside those), the footer links, social
 media, contact lines and brand colours. Every menu link is checked on each
 build, so a typo in an address will be caught before it goes live.
 
-## Posting from Telegram or email
+## Posting by email
 
-Trusted people can post news by Telegram message or email, without opening
-the editor. News published that way goes live straight away; events, results
-and teams arrive as drafts for someone to finish in `/admin`. Ask FIRA HQ to
-be added — see the [Telegram bot](../workers/telegram-bot/README.md) and
-[email intake](../workers/email-intake/README.md) guides.
+Registered senders can post news by email, from any mail app, without opening
+the editor. Ask FIRA HQ to register your address.
+
+Send to **news@intake.firaworldcup.org** (the Iran committee:
+**iran@intake.firaworldcup.org**):
+
+- **Subject** → the headline
+- **Body** → the article. Write normally; links work. Quoted replies and
+  everything after a `-- ` signature line are left out.
+- **Images** → the first is the cover, the rest are added at the end of the
+  article (up to six). Posters are shown whole.
+
+**File it** with tags in square brackets at the start of the subject — a
+category, a league, or both:
+
+```
+[Sports] [HuroCup] Results from the 2026 RoboWorld Cup
+[Challenge, Autonomous Cars] Call for teams
+```
+
+Two more tags:
+
+- `[draft]` — saved but not published; finish it in `/admin`.
+- `[review]` — sent to HQ to check before it goes live.
+
+**You always get a reply**, usually within a minute: the link to the published
+page, the editor link for a draft, or the review link — plus a note if a tag
+was not recognised or an image was left out.
+
+**To fix a mistake**, send the post again with **the same subject on the same
+day**: it replaces the earlier version. Or use the editor link in the reply.
+
+Some senders (league chairs and committee members, usually) are registered
+for **review**: their posts always go to HQ first, and the reply says so.
+
+Send an email with the subject **help** to get these instructions by reply.
+
+## Posting from Telegram
+
+Trusted people can also post news from Telegram. News published that way goes
+live straight away; events, results and teams arrive as drafts for someone to
+finish in `/admin`. Ask FIRA HQ to be added — see the
+[Telegram bot guide](../workers/telegram-bot/README.md).
