@@ -7,7 +7,7 @@ this page is about how to use them.
 ## The idea: a sports federation, not a conference
 
 FIRA is a sports federation, and the reference point is the way the
-**Olympic Games** present sport: big, condensed, uppercase headlines; one
+**Olympic Games** present sport: big, condensed headlines; one
 clear colour per discipline; photography and event artwork treated as the
 hero rather than decoration; and information — dates, venues, rules, results —
 laid out so it can be found in seconds on a phone in a stadium.
@@ -17,7 +17,7 @@ In practice that means:
 | Principle | How it shows up |
 |---|---|
 | **Disciplines have colours** | Each category owns a hue (`--category-challenge`, `-air`, `-sports`, `-youth`), the way each Olympic sport has its pictogram and colour. A league inherits its category's hue as `--hue`: badges, eyebrows, buttons, rule cards, the committee card's top border. |
-| **Display type for names, body type for reading** | Barlow Condensed, uppercase, tight leading for event and league names (`h1`, hero titles, section heads). Barlow for anything read at length. |
+| **Display type for names, body type for reading** | Barlow Condensed for event and league names (`h1`, hero titles, section heads), in sentence case. Barlow for anything read at length. No all-caps: no `text-transform: uppercase`, and no capitals typed for emphasis; acronyms like FIRA stay as they are. |
 | **Pictograms** | Each league has a line pictogram (`Pictogram.astro`) in a disc of its hue. |
 | **Artwork is shown whole** | An event poster is a designed object. It is never cropped — see [images and posters](#images-and-posters). |
 | **Facts first** | Dates in large display type on event cards; rules as the first section of a league page; status words (*Upcoming*, *Live now*, *Concluded*) with an icon, not colour alone. |
