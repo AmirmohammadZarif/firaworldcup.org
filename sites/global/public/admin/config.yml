@@ -276,7 +276,7 @@ collections:
         widget: select
         options: *category_options
         hint: Which FIRA category this league is played under.
-      - { label: Order, name: order, widget: number, value_type: int, default: 99 }
+      - { label: Order, name: order, widget: number, value_type: int, default: 99, required: false, hint: "Position in lists. Lower comes first; empty means last." }
       - { label: Summary, name: summary, widget: text, required: false }
       - label: Cover image
         name: cover

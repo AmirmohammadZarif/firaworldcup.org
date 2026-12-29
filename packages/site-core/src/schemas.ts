@@ -15,7 +15,12 @@ import { glob } from "astro/loaders";
 export const markdown = (dir: string) =>
   glob({ pattern: "**/*.md", base: `./src/content/${dir}` });
 
-/** Where a piece of content came from, for traceability after the migration. */
+/**
+ * Where a piece of content came from, for traceability after the migration.
+ *
+ * Nullish, not just optional: the CMS writes `source: null` for an entry it
+ * creates, and `optional()` alone would reject it and fail the build.
+ */
 export const provenance = z
   .object({
     origin: z.enum(["wordpress", "cms", "telegram", "email"]),
@@ -23,7 +28,7 @@ export const provenance = z
     url: z.string().optional(),
     author: z.string().optional(),
   })
-  .optional();
+  .nullish();
 
 /**
  * A rulebook, in whichever form it is already kept.
@@ -80,7 +85,14 @@ export const categoryBase = {
  */
 export const leagueBase = {
   title: z.string(),
-  order: z.number().default(99),
+  /**
+   * The CMS writes `order: null` when an editor leaves the field empty; read
+   * that as "last", like a missing value.
+   */
+  order: z
+    .number()
+    .nullish()
+    .transform((v) => v ?? 99),
   summary: z.string().optional(),
   cover: z.string().optional(),
   coverAlt: z.string().optional(),

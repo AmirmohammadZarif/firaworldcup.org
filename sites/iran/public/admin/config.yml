@@ -263,7 +263,7 @@ collections:
           - { label: ربات‌های پرنده فیرا, value: air }
           - { label: ربات‌های ورزشی فیرا, value: sports }
           - { label: ربات‌های دانش‌آموزی فیرا, value: youth }
-      - { label: ترتیب, name: order, widget: number, value_type: int, default: 99 }
+      - { label: ترتیب, name: order, widget: number, value_type: int, default: 99, required: false, hint: "جایگاه در فهرست‌ها. عدد کمتر بالاتر؛ خالی یعنی آخر." }
       - { label: توضیح کوتاه, name: summary, widget: text, required: false }
       - { label: تصویر, name: cover, widget: image, required: false }
       - { label: توضیح تصویر, name: coverAlt, widget: string, required: false }
