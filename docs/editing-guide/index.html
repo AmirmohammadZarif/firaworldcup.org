@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing the FIRA website</title>
+<meta name="claude:search" content="A how-to guide with a video walkthrough for editing a federation website through its content editor at /admin. It shows how to sign in, publish a news story, update an event, publish league rules, add a technical committee member and change the menu. A dark blue header with a video player and chapter buttons, followed by numbered steps, field tables and a troubleshooting table. Also called an editor handbook, CMS tutorial or content guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1526);--sunken:light-dark(#f1f3f8,#131c31);--ink:light-dark(#0b1020,#e8edf8);
+  --muted:light-dark(#55627f,#96a3c0);--line:light-dark(#dfe4ee,#243049);--navy:#001351;--accent:light-dark(#0e4de3,#7ea2ff);
+  --challenge:#d1502a;--air:#0a9fa8;--sports:#0e4de3;--youth:#7248c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,40px)}h3{font-size:24px;font-weight:600}
+a{color:var(--accent)}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sunken);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--sunken);padding:14px 16px;border-radius:10px;margin:0}
+pre code{background:none;padding:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.hero{background:var(--navy);color:#fff}
+.hero .in{display:grid;gap:28px}
+.hero p{color:#c9d6f5;max-width:62ch;margin:10px 0 0;font-size:19px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chapters button{font:600 15px Barlow,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chapters button:hover,.chapters button[aria-current=true]{background:#fff;color:var(--navy)}
+.chapters button span{opacity:.7;margin-right:6px;font-variant-numeric:tabular-nums}
+.chapters button:focus-visible{outline:3px solid #7ea2ff;outline-offset:2px}
+.note{font-size:15px;color:#9fb0d6;margin-top:10px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:10px max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto;overflow-x:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
+nav.toc a:hover{background:var(--sunken);color:var(--ink)}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.start div{background:var(--sunken);border-radius:14px;padding:20px}
+.start b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;color:var(--accent)}
+.start h3{margin:10px 0 6px}
+.start p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;margin-top:22px;border-radius:14px;overflow:hidden}
+.flow div{background:var(--navy);color:#fff;padding:18px 18px 18px 20px;position:relative}
+.flow div:nth-child(2){background:#0a2a8a}.flow div:nth-child(3){background:#0e3fc0}.flow div:nth-child(4){background:var(--sports)}
+.flow strong{display:block;font:600 22px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.flow span{color:#d6e0fb;font-size:15px}
+.lede{color:var(--muted);max-width:68ch;margin:10px 0 0}
+section.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+section.task:first-of-type{border-top:0}
+section.task h2{color:var(--hue,var(--ink))}
+section.task .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+section.task .meta button{font:600 14px Barlow,sans-serif;background:var(--sunken);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+section.task .meta button:hover{background:var(--hue,var(--accent));color:#fff}
+ol{padding-left:22px;margin:0}ol li{margin-bottom:8px}ol li::marker{font-weight:700;color:var(--hue,var(--accent))}
+ul{padding-left:20px}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.tip{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--sunken);font-size:16px}
+.copyrow{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:15px;color:var(--muted)}
+.copyrow button{font:600 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.rules{background:var(--sunken)}
+footer{background:var(--navy);color:#c9d6f5}
+footer h2{color:#fff}
+footer p{max-width:70ch}
+@media(max-width:820px){section.task{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <h1>Editing the FIRA website</h1>
+      <p>For FIRA HQ and the executive committees. Everything on firaworldcup.org, from news and events to league rules, committees and the menu, is a form at <strong>firaworldcup.org/admin</strong>. Save, and the site updates itself about two minutes later.</p>
+    </div>
+    <div>
+      <video id="vid" controls preload="metadata" poster="poster.jpg" playsinline>
+        <source src="editing-the-fira-website.mp4" type="video/mp4">
+      </video>
+      <div class="chapters" id="chapters" aria-label="Video chapters"></div>
+      <p class="note">5 minute walkthrough. It was recorded on a practice copy of the site, so the story and person in it are examples.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page"><div class="scroll">
+  <a href="#start">Getting started</a><a href="#news">News</a><a href="#events">Events</a><a href="#rules">League rules</a>
+  <a href="#committee">Committees</a><a href="#images">Images</a><a href="#settings">Menu and settings</a><a href="#problems">If something goes wrong</a>
+</div></nav>
+
+<main>
+<section class="band" id="start">
+  <div class="in">
+    <h2>Getting started takes one email to HQ</h2>
+    <div class="start">
+      <div><b>1</b><h3>Make a GitHub account</h3><p>It's free at github.com/signup. The editor uses it to sign you in and to keep a record of every change.</p></div>
+      <div><b>2</b><h3>Ask HQ for editor access</h3><p>Send your GitHub username to FIRA HQ. You'll get an invitation by email; accept it.</p></div>
+      <div><b>3</b><h3>Open the editor</h3><p>Go to <a href="https://www.firaworldcup.org/admin/">firaworldcup.org/admin</a> and choose <strong>Sign in with GitHub</strong>. The Iran committee's is at iran.firaworldcup.org/admin.</p></div>
+    </div>
+
+    <h2 style="margin-top:44px">Saving publishes</h2>
+    <p class="lede">There's no separate publish step. Every save is recorded, so nothing is lost and any change can be undone.</p>
+    <div class="flow">
+      <div><strong>Edit in /admin</strong><span>Fill in the form; the preview updates as you type</span></div>
+      <div><strong>Save</strong><span>Turn on <em>Draft</em> first if it isn't ready</span></div>
+      <div><strong>Site rebuilds</strong><span>Every link and field is checked automatically</span></div>
+      <div><strong>Live</strong><span>About two minutes after saving</span></div>
+    </div>
+    <p class="tip">Editor access covers the whole site, not just your league or country. Please change only what you're responsible for, and ask HQ about anything else.</p>
+  </div>
+</section>
+
+<div class="band" style="padding-block:0">
+<div class="in">
+
+<section class="task" id="news" style="--hue:var(--challenge)">
+  <div>
+    <h2>Publish a news story</h2>
+    <p class="lede">Results, announcements, calls for papers. A story can be filed under categories and leagues so it also appears on their pages.</p>
+    <div class="meta"><button data-t="44.75">Watch this part</button></div>
+  </div>
+  <div>
+    <ol>
+      <li>Click <strong>News</strong> in the left column, then <strong>New</strong>.</li>
+      <li>Fill in the fields below. Only the title and date are required.</li>
+      <li>Leave <strong>Draft</strong> off to publish, or turn it on to save without publishing.</li>
+      <li>Click <strong>Save</strong>. The story is on the site about two minutes later.</li>
+    </ol>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Field</th><th>What to put</th></tr></thead>
+      <tbody>
+        <tr><td>Title</td><td>The headline, in sentence case: "FIRA World Summit 2026: call for papers"</td></tr>
+        <tr><td>Date</td><td>The publication date; <em>Now</em> sets today. News is ordered by it.</td></tr>
+        <tr><td>Summary</td><td>One or two sentences, shown on news cards and in search results</td></tr>
+        <tr><td>Cover image</td><td>A photo or the event poster, any shape (see <a href="#images">images</a>)</td></tr>
+        <tr><td>Cover description</td><td>What the image shows, for people who can't see it</td></tr>
+        <tr><td>Categories, leagues</td><td>Lists the story on those category and league pages too</td></tr>
+        <tr><td>Body</td><td>The article. Headings, lists, links and images work like a word processor.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip">To fix a typo later, open the story from the News list, correct it and save again.</p>
+  </div>
+</section>
+
+<section class="task" id="events" style="--hue:var(--air)">
+  <div>
+    <h2>Add or update an event</h2>
+    <p class="lede">World cups, summits, regional cups and camps. The next world cup or summit leads the front page.</p>
+    <div class="meta"><button data-t="260.75">Watch this part</button></div>
+  </div>
+  <div>
+    <ol>
+      <li>Click <strong>Events</strong>, then the event, or <strong>New</strong> for a new one.</li>
+      <li>An event needs a title, a kind and a start date. Fill in the rest as soon as you have it.</li>
+      <li>Click <strong>Save</strong>.</li>
+    </ol>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Kind</td><td><em>World cup</em> and <em>Summit</em> lead the front page while they're next; <em>Regional event</em> and <em>Camp</em> are listed separately</td></tr>
+        <tr><td>Dates, city, country</td><td>Shown on every event card. Leave the end date empty for a one-day event.</td></tr>
+        <tr><td>Event website</td><td>The event's own site</td></tr>
+        <tr><td>Registration link</td><td>Where teams sign up. The page shows a Register button until the event is over.</td></tr>
+        <tr><td>Poster</td><td>The event's artwork, shown whole in the event header and lists</td></tr>
+        <tr><td>Host city photograph</td><td>A wide landscape photo behind the title. Keep the bottom left plain; the text sits there.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+</div></div>
+
+<div class="band rules" id="rules">
+<div class="in">
+<section class="task" style="--hue:var(--sports);padding-block:0">
+  <div>
+    <h2>Publish league rules</h2>
+    <p class="lede">Rules are the first thing on every league page, because they're what teams look for first.</p>
+    <div class="meta"><button data-t="209.25">Watch this part</button></div>
+  </div>
+  <div>
+    <ol>
+      <li>Click <strong>Leagues</strong>, then the league.</li>
+      <li>In the <strong>Rules</strong> field, click the <strong>×</strong> to clear the current type, then <strong>Add Rules</strong> and choose one:</li>
+    </ol>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Type</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Not published yet</td><td>There's no rulebook. The page shows the category's rules, then the latest RoboWorld Cup rulebooks.</td></tr>
+        <tr><td>PDF rulebook</td><td>You have one PDF. Upload it; readers get a download card.</td></tr>
+        <tr><td>Google Doc</td><td>You keep one rulebook in Google Docs. Paste its link.</td></tr>
+        <tr><td>Written here</td><td>There are several documents, for example one per division.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For <em>Written here</em>, put one document per bullet, each bullet a single link. A bold line on its own starts a group:</p>
+    <div class="copyrow"><span>Example</span><button type="button" id="copy">Copy</button></div>
+<pre><code id="rulesEx">**General**
+
+- [General laws](https://docs.google.com/document/d/…)
+- [Organization laws](https://docs.google.com/document/d/…)
+
+**HuroCup Kid**
+
+- [Archery](https://docs.google.com/document/d/…)
+- [Sprint](https://docs.google.com/document/d/…)</code></pre>
+    <p class="tip">Share every Google Doc as <strong>Anyone with the link can view</strong>. A link that asks for access is the most common complaint from teams. When a new edition comes out, replace the links rather than adding more.</p>
+  </div>
+</section>
+</div></div>
+
+<div class="band" style="padding-block:0">
+<div class="in">
+
+<section class="task" id="committee" style="--hue:var(--youth)">
+  <div>
+    <h2>Update a technical committee</h2>
+    <p class="lede">Each league page lists its chair, co-chairs and members, with their flags. The same people appear on the organization page.</p>
+    <div class="meta"><button data-t="151">Watch this part</button></div>
+  </div>
+  <div>
+    <ol>
+      <li>Click <strong>People</strong>, then <strong>New</strong>.</li>
+      <li>Fill in the fields below and click <strong>Save</strong>.</li>
+    </ol>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Field</th><th>What to put</th></tr></thead>
+      <tbody>
+        <tr><td>Name</td><td>As they want it shown</td></tr>
+        <tr><td>Role</td><td><em>Chair</em>, <em>Co-chair</em> or <em>Technical committee</em>. The chair is always listed first.</td></tr>
+        <tr><td>Body</td><td><em>League committees</em></td></tr>
+        <tr><td>Category, league</td><td>The league's category, then the league</td></tr>
+        <tr><td>Country</td><td>In English, such as "South Korea". It shows their flag.</td></tr>
+        <tr><td>Portrait</td><td>Optional: a square photo, at least 300×300. Without one, their initials are shown.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip">Someone serving two leagues needs one entry per league: open their entry, click <strong>Duplicate</strong> and change the league. When someone steps down, turn on <strong>Draft</strong> rather than deleting them, so the history stays.</p>
+  </div>
+</section>
+
+<section class="task" id="images" style="--hue:var(--challenge)">
+  <div>
+    <h2>Images and posters can be any shape</h2>
+    <p class="lede">The site reads each image's shape and lays the page out around it. Posters are shown whole: dates and logos are never cropped off.</p>
+  </div>
+  <div>
+    <ul>
+      <li>Upload at least <strong>1000 pixels</strong> on the long side, or it will look blurry on phones.</li>
+      <li>Use <strong>JPEG</strong> for photos and posters, PNG only for flat graphics. Keep files under 1 MB where you can.</li>
+      <li>Upload the <strong>real poster</strong>, not a screenshot of a social media post; its borders will show.</li>
+      <li>Always fill in the <strong>description</strong>. For a poster, give its key facts: "Poster: FIRA RoboWorld Cup 2026, Markham, Canada, 16–21 July".</li>
+    </ul>
+  </div>
+</section>
+
+<section class="task" id="settings" style="--hue:var(--air)">
+  <div>
+    <h2>Menu and site settings</h2>
+    <p class="lede">Usually HQ's job. Change these only when you've agreed it with HQ.</p>
+    <div class="meta"><button data-t="294.5">Watch this part</button></div>
+  </div>
+  <div>
+    <p style="margin-top:0"><strong>Site settings → Site and menu</strong> holds the menu, footer links, social media, contact lines and brand colours. The menu has three levels: sections, the categories inside them, and the leagues inside those.</p>
+    <p>Every menu link is checked when the site rebuilds. A typo in an address stops the update and leaves the current site online, so a mistake never breaks the live menu.</p>
+    <p><strong>Categories</strong> holds each category's admin and its general rules. A league with no rules of its own shows its category's.</p>
+  </div>
+</section>
+
+</div></div>
+
+<section class="band rules" id="problems">
+  <div class="in">
+    <h2>If something goes wrong</h2>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>What happened</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Can't sign in</td><td>Check you've accepted the invitation from GitHub, then try again. If Sign in with GitHub shows an error, tell HQ.</td></tr>
+        <tr><td>Save shows "One field has an error"</td><td>Scroll the form to the field outlined in red; it says what's missing.</td></tr>
+        <tr><td>The site hasn't changed after 5 minutes</td><td>The automatic check found a problem and kept the previous version online. Tell HQ which entry you saved.</td></tr>
+        <tr><td>You changed or deleted the wrong thing</td><td>Every save is kept in the site's history. Ask HQ and they can put it back.</td></tr>
+        <tr><td>You don't have access but something is wrong</td><td>Email HQ, or open a <em>Content change</em> issue on the website's GitHub page.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <h2>Questions go to FIRA HQ</h2>
+    <p>The full content guide, covering every field, lives with the website's code at docs/content-guide.md in the firaworldcup.org repository on GitHub.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const chapters = [
+    [4.75, "Signing in"], [44.75, "News"], [151, "Committees"],
+    [209.25, "League rules"], [260.75, "Events"], [294.5, "Menu and settings"],
+  ];
+  const v = document.getElementById("vid");
+  const box = document.getElementById("chapters");
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  box.innerHTML = chapters.map(([t, name]) => `<button type="button" data-t="${t}"><span>${fmt(t)}</span>${name}</button>`).join("");
+  const seek = (t) => {
+    v.currentTime = t;
+    v.play().catch(() => {});
+    if (!box.contains(document.activeElement)) v.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-t]");
+    if (b) seek(Number(b.dataset.t));
+  });
+  const mark = () => {
+    let cur = -1;
+    chapters.forEach(([t], i) => { if (v.currentTime >= t - 0.2) cur = i; });
+    box.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
+  };
+  v.addEventListener("timeupdate", mark);
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("rulesEx").textContent);
+      e.target.textContent = "Copied";
+    } catch {
+      e.target.textContent = "Select and copy";
+    }
+    setTimeout(() => (e.target.textContent = "Copy"), 2000);
+  });
+}
+</script>
+</body>
+</html>

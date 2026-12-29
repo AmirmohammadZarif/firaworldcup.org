@@ -8,6 +8,10 @@ is a form in the editor at **[firaworldcup.org/admin](https://www.firaworldcup.o
 (the Iran committee's is at iran.firaworldcup.org/admin). Saving publishes:
 the site rebuilds by itself within a couple of minutes.
 
+New to the editor? Start with the [video walkthrough and illustrated guide](editing-guide/index.html):
+a 5½-minute recording of every task below. Download the repo, or open
+`docs/editing-guide/index.html` in a browser, to watch it.
+
 - [Getting access](#getting-access)
 - [News](#news)
 - [Events](#events)
