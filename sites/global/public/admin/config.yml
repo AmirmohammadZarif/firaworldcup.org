@@ -433,6 +433,7 @@ collections:
           - { label: General chairs, value: general-chairs }
           - { label: Advisory committee, value: advisory }
           - { label: League committees, value: league-committees }
+          - { label: Regional chapters, value: regional-chapters }
       - label: Category
         name: category
         widget: select

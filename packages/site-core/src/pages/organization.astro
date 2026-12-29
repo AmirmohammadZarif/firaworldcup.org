@@ -35,7 +35,7 @@ const committees = (await getCategoriesWithLeagues()).flatMap(({ category, leagu
 );
 
 /** Fixed order for the bodies we know; anything else follows, alphabetically. */
-const KNOWN = ["headquarters", "general-chairs", "advisory"];
+const KNOWN = ["headquarters", "general-chairs", "advisory", "regional-chapters"];
 const ordered = [...groups.keys()].sort((a, b) => {
   const ai = KNOWN.indexOf(a);
   const bi = KNOWN.indexOf(b);
