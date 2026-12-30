@@ -6,6 +6,8 @@ kind: world
 city: Kuala Lumpur
 country: Malaysia
 venue: World Trade Center Kuala Lumpur
+poster: /uploads/fira-2027-malaysia-poster.jpg
+posterAlt: "FIRA 2027 poster: the 32nd RoboWorld Cup and Summit, 26–30 July 2027, World Trade Centre, Kuala Lumpur. Empowering future TVET talent in AI and robotics."
 summary: The 32nd RoboWorld Cup and Summit, at the World Trade Center Kuala Lumpur.
 draft: false
 ---
