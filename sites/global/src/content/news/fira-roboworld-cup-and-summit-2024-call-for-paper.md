@@ -20,10 +20,10 @@ The Federation of International RoboSports Association (FIRA) invites new and ol
 
 The FIRA RoboWorld Cup includes competitions in the following leagues: 
 
--   [FIRA AIR](/leagues/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
--   [FIRA Sports](/leagues/sports) was the goal of developing robot athletes that can compete against humans in Olympic events 
--   [FIRA Challenges](/leagues/challenge) focuses on complex challenges in industrial, rescue, and service robot settings
--   [FIRA Youth](/leagues/youth) are competitions for our younger participants such as the mission impossible events
+-   [FIRA AIR](/categories/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
+-   [FIRA Sports](/categories/sports) was the goal of developing robot athletes that can compete against humans in Olympic events 
+-   [FIRA Challenges](/categories/challenge) focuses on complex challenges in industrial, rescue, and service robot settings
+-   [FIRA Youth](/categories/youth) are competitions for our younger participants such as the mission impossible events
 
 FIRA has experienced rapid growth in recent years. Before COVID-19 pandemic, the FIRA RoboWorld Cup 2019 in Changwon, South Korea attracted more than 1,500 participants.  During the heavy influence from COVID-19, FIRA still organized an on-line event, SimulCup in 2020 – 2022.  Making the FIRA RoboWorld Cup results in over 20 participating countries in 2023.
 
