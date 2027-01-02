@@ -1,6 +1,6 @@
 ---
 name: Mikhail Granatov
-role: Technical committee
+role: Co-chair
 country: Russia
 group: league-committees
 category: challenge

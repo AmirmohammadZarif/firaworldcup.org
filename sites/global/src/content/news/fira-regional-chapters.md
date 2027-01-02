@@ -12,80 +12,67 @@ source:
   url: https://firaworldcup.org/organization/fira-regional-chapters/
 ---
 
-## FIRA Regional Chapters
+A sufficiently large number of teams, researchers and teachers from any nation, group of nations, or nation-sized region (henceforth “region”) with significant past and current FIRA participation is invited to form a FIRA Regional Chapter.
 
-# A sufficiently large number of teams, researchers and teachers from any nation, group of nations, or nation-sized region (henceforth “region”) with significant past and current FIRA participation is invited to form a “FIRA Regional Chapters.”
+The purposes of regional chapters are to:
 
-The purposes of Regional chapters are to
+1. Act as the communication link between FIRA participants in their region and the FIRA Executive Committee. This includes passing information from the Executive Committee to FIRA participants in their area, and bringing concerns and issues in their area to the Executive Committee's attention.
+2. Promote FIRA and its associated events in their area.
+3. Support existing participants and recruit new ones.
+4. Organise local FIRA events in their region.
+5. Select teams for participation at the FIRA RoboWorld Cup.
+6. Deal with organisational matters (for example travel, registration, payment of fees and accommodation) for the participants from their region.
+7. Maintain an English website, linked from the main FIRA website, describing the FIRA activities in their region.
 
-1\. Act as communication link between FIRA participants in their region and FIRA Executive Committee. This includes distributing information from FIRA Executive Committee to the FIRA participants in their area of influence as well as bringing concerns and issues in their area to the attention of the FIRA Executive Committee,
+For details, see the [FIRA Regional Chapters document](https://docs.google.com/document/d/1TCr4akjyPEI2ds6wOPtEVBnE3N8_Ic-ytnsLVWU7Ax0/edit?usp=sharing). The chapter representatives are listed on the [organization page](/organization).
 
-2\. Promote FIRA and its associated events in their area,
-
-3\. Support existing participants and recruit new ones,
-
-4\. Organize local FIRA events in their region
-
-5\. Select teams for participation at the FIRA Robot World Cup,
-
-6\. Deal with organizational matters (e.g., travel, registration, payment of fees, and accommodation) for the participants from their region)
-
-7\. Maintain an English website to be linked to the main FIRA website describing the FIRA activities in your region.
-
-For details, please refer to [FIRA Regional Chapters](https://docs.google.com/document/d/1TCr4akjyPEI2ds6wOPtEVBnE3N8_Ic-ytnsLVWU7Ax0/edit?usp=sharing)
-
-Current FIRA Regional Chapters are listed below.
+The current FIRA Regional Chapters are listed below.
 
 ## European FIRA Regional Chapter
 
-* * *
-
-**Involved countries:**
-
--   **Germany**
--   **Russia**
--   **Turkey**
--   **Bulgaria**
--   **Czechia**
--   **Hungary**
--   **Poland**
--   **Romania**
--   **Slovakia**
--   **Slovenia**
+- Germany
+- [Russia](https://events.avisengine.com/org/fira-russia)
+- Turkey
+- Bulgaria
+- Czechia
+- Hungary
+- Poland
+- Romania
+- Slovakia
+- Slovenia
+- Italy
+- France
 
 ## Asian FIRA Regional Chapter
 
-* * *
-
-**Involved countries:**
-
--   **China**
--   **India**
--   **Indonesia**
--   **Japan**
--   **South Korea**
--   **Philippines**
--   **Singapore**
--   **Taiwan**
--   [**Islamic Republic of Iran**](https://iran.firaworldcup.org/)
--   **Malaysia**
--   **Thailand**
+- China
+- India
+- Indonesia
+- Japan
+- [South Korea](https://events.avisengine.com/org/fira-korea)
+- Philippines
+- Singapore
+- [Taiwan](http://humanoid.nkfust.edu.tw/)
+- [Islamic Republic of Iran](https://iran.firaworldcup.org/)
+- [Malaysia](https://events.avisengine.com/org/fira-malaysia)
+- Thailand
+- [Oman](https://events.avisengine.com/org/fira-oman)
+- [UAE](https://events.avisengine.com/org/fira-uae)
 
 ## America FIRA Regional Chapter
 
-* * *
-
-**Involved countries:**
-
--   **Canada**
--   **Mexico**
--   [**Brazil**](http://firabrasil.com/)
--   **US**
+- [Canada](https://canada.firaworldcup.org/)
+- Mexico
+- [Brazil](http://firabrasil.com/)
+- US
 
 ## Oceania FIRA Regional Chapter
 
-* * *
+- Australia
 
-**Involved countries:**
+## FIRA Super Regional Chapters
 
--   **Australia**
+- [Eurasia](https://eurasia.firaworldcup.org/)
+- Asia
+- America
+- MENA

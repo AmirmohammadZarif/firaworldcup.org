@@ -1,6 +1,6 @@
 ---
 name: AmirMohammad Zarif
-role: Co-chair
+role: Chair
 country: Iran
 group: league-committees
 category: challenge

@@ -4,7 +4,7 @@ role: General Chair
 country: Germany
 group: general-chairs
 category: youth
-order: 10
+order: 4
 draft: false
 source:
   origin: wordpress

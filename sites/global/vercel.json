@@ -860,6 +860,28 @@
       "statusCode": 301
     },
     {
+      "source": "/uncategorized/https-docs-google-com-document-d-1xlotvgj3vtuyz4qvfg5woyabh-g2oqb-20j4_up5bws-edituspsharing",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?firaworldcup\\.org"
+        }
+      ],
+      "destination": "/bylaws",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/https-docs-google-com-document-d-1xlotvgj3vtuyz4qvfg5woyabh-g2oqb-20j4_up5bws-edituspsharing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?firaworldcup\\.org"
+        }
+      ],
+      "destination": "/bylaws",
+      "statusCode": 301
+    },
+    {
       "source": "/fira_2022_announcement",
       "has": [
         {

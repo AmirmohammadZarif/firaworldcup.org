@@ -4,7 +4,7 @@ role: General Chair
 country: Canada
 group: general-chairs
 category: sports
-order: 5
+order: 3
 draft: false
 source:
   origin: wordpress

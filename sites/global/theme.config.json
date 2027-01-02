@@ -269,6 +269,14 @@
           "href": "/organization"
         },
         {
+          "label": "Regional chapters",
+          "href": "/news/fira-regional-chapters"
+        },
+        {
+          "label": "Bylaws",
+          "href": "/bylaws"
+        },
+        {
           "label": "Past events",
           "href": "/past-events"
         },
