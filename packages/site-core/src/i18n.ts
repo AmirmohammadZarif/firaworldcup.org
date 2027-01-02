@@ -39,8 +39,6 @@ export type UIStrings = {
   upcomingStatus: string;
   allNews: string;
   filedUnder: string;
-  originallyPublished: string;
-  previousSite: string;
   categories: string;
   categoriesDescription: string;
   categoriesLede: string;
@@ -135,8 +133,6 @@ const en: UIStrings = {
   upcomingStatus: "Upcoming",
   allNews: "All news",
   filedUnder: "Filed under",
-  originallyPublished: "Originally published at",
-  previousSite: "the previous site",
   categories: "Categories",
   categoriesDescription:
     "The four FIRA competition categories — Challenge, Air, Sports and Youth — and the leagues played under each.",
@@ -243,8 +239,6 @@ const fa: UIStrings = {
   upcomingStatus: "پیش‌رو",
   allNews: "همه اخبار",
   filedUnder: "موضوع‌ها",
-  originallyPublished: "نخستین‌بار منتشر شده در",
-  previousSite: "سایت پیشین",
   categories: "لیگ‌ها",
   categoriesDescription: "چهار دسته مسابقات فیرا — چالشی، پرنده، ورزشی و دانش‌آموزی — و لیگ‌های هر دسته.",
   categoriesLede: "مسابقات در چهار دسته برگزار می‌شود. هر دسته چند لیگ دارد و هر لیگ قوانین و نتایج خود را.",

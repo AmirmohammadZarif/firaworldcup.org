@@ -26,7 +26,6 @@ const { data } = Astro.props;
       coverAlt={data.coverAlt ?? undefined}
       categories={(data.categories ?? []).filter((id): id is string => !!id)}
       topics={(data.topics ?? []).filter((id): id is string => !!id)}
-      source={{ origin: data.source?.origin ?? undefined, url: data.source?.url ?? undefined }}
       fields={{
         title: tinaField(data, "title"),
         date: tinaField(data, "date"),

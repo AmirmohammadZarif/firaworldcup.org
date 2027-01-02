@@ -12,40 +12,35 @@ source:
   url: https://firaworldcup.org/research/fira-world-summit-2021/submission/
 ---
 
-#### FIRA 2021 World Summit
+Papers must be written in English and be at least two pages long, in single-column format. All papers will be peer-reviewed and evaluated by members of the senior FIRA Summit program committee.
 
-#### Submission
+Papers must be formatted following the [Springer LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submitted through the [FIRA Summit 2021 EasyChair submission system](https://easychair.org/conferences/?conf=firasummit2021).
 
-Papers submitted should be written in English and at least two pages in single-column formats. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program committee.
+Selected papers will be recommended for submission to the Special Issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.
 
-Papers should be formatted following the LNAI author guidelines ([https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines)) and must be electronically submitted through the EasyChair electronic submission system ([https://easychair.org/conferences/?conf=firasummit2021](https://easychair.org/conferences/?conf=firasummit2021)).
+## Summit topics
 
-Selected papers will be recommended to submit to the Special Issue of the Knowledge Engineering Review, indexed in Science Citation Index (SCI) of Web of Science.
+Topics of interest include, but are not limited to:
 
-#### **FIRA World Summit Topics**
-
-Topics of interest include but are not limited to:
-
--   Robot Hardware and Software Design of intelligent robots
--   Perception, Reasoning and Action
--   Robot Cognition and Learning
--   High speed walking gaits and running robots
--   Guidance and Navigation of Autonomous Vehicles
--   Path Planning and Collision Avoidance in Autonomous Vehicles
--   Communication and Connectivity
--   Multi Agent Systems (MAS)
--   Cooperative Guidance and Navigation
--   Aerial Manipulation
--   Active balancing, posture generators, and push recovery
--   Energy-efficient walking gaits for long-distance running robots High accuracy control of motions and kinematics
--   Complex motion planning
--   Human-robot interaction
--   High-speed object tracking
--   Robot personalities (Marvin, the depressed robot magician)
--   Labeled vision data and ground truth for localization
--   Team play and role assignment
--   Attention in perception and reasoning
--   Efficient architectures for intelligent sports and entertainment robots
--   Education, Entertainment and Edutainment
-
-## The latest online version of CFP
+- Robot hardware and software design of intelligent robots
+- Perception, reasoning and action
+- Robot cognition and learning
+- High-speed walking gaits and running robots
+- Guidance and navigation of autonomous vehicles
+- Path planning and collision avoidance in autonomous vehicles
+- Communication and connectivity
+- Multi-agent systems (MAS)
+- Cooperative guidance and navigation
+- Aerial manipulation
+- Active balancing, posture generators and push recovery
+- Energy-efficient walking gaits for long-distance running robots
+- High-accuracy control of motions and kinematics
+- Complex motion planning
+- Human-robot interaction
+- High-speed object tracking
+- Robot personalities (Marvin, the depressed robot magician)
+- Labeled vision data and ground truth for localization
+- Team play and role assignment
+- Attention in perception and reasoning
+- Efficient architectures for intelligent sports and entertainment robots
+- Education, entertainment and edutainment

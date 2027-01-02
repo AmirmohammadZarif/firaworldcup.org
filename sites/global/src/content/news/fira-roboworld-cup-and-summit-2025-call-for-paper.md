@@ -1,5 +1,5 @@
 ---
-title: FIRA RoboWorld Cup and Summit 2025 Call for Paper
+title: "FIRA RoboWorld Cup and Summit 2025: Call for papers"
 date: 2025-04-26T14:30:00
 draft: false
 summary: "Teams and researchers are invited to EXCO, Daegu, South Korea, for the 30th RoboWorld Cup and Summit, 11–15 August 2025."
@@ -12,10 +12,6 @@ source:
   id: 6146
   url: https://firaworldcup.org/news/fira-roboworld-cup-and-summit-2025-call-for-paper/
 ---
-
-## FIRA RoboWorld Cup and Summit 2025
-
-**11–15 August 2025, EXCO, Daegu, Republic of Korea**
 
 The Federation of International RoboSports Association (FIRA) is pleased to invite both new and returning participants to the FIRA RoboWorld Cup and Summit 2025 in Daegu, South Korea. The competition will be held from 11 to 15 August 2025 at EXCO, Daegu.
 
@@ -51,9 +47,13 @@ Teams that are interested in participating must submit their qualification mater
 
 Qualification consists of two parts: (1) a video of at most 5 minutes showing the performance of your robot, and (2) a research paper for the FIRA World Summit (up to 12 pages in Springer LNCS format).
 
-**Videos.** Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA registration website.
+### Videos
 
-**Team Description Paper (TDP).** All teams should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions. The TDP must follow the [Springer LNCS format](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0); pay special attention to the author guidelines there. Teams that do not follow the LNCS formatting and style guidelines will not be qualified.
+Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA registration website.
+
+### Team Description Paper (TDP)
+
+All teams should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions. The TDP must follow the [Springer LNCS format](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0); pay special attention to the author guidelines there. Teams that do not follow the LNCS formatting and style guidelines will not be qualified.
 
 ### FIRA Youth
 
@@ -133,9 +133,13 @@ Team leaders submit the applications, and each may nominate one male and one fem
 
 The [FIRA World Summit](https://docs.google.com/document/d/1llUqfFuB59nm5ZASHzyp_F9a7w6mM9ysWOaiwl0gh7I/edit?usp=sharing) is held with the FIRA RoboWorld Cup from 11 to 15 August 2025, to share ideas and research results in AI and robotics. It solicits novel research on advanced robotics, intelligent systems, and simulations for robots and systems. See the Summit 2025 call for papers for details.
 
-**Best Student Paper Award.** The Summit awards one best student paper prize to a paper whose first author is a student and which a student presents at the Summit. A jury drawn from the FIRA community judges it.
+### Best student paper award
 
-**Submission.** Papers are written in English, at least two pages, in single-column format, and are peer reviewed by the senior FIRA Summit program committee. Format them following the [LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submit them through EasyChair. Selected papers will be recommended for a special issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.
+The Summit awards one best student paper prize to a paper whose first author is a student and which a student presents at the Summit. A jury drawn from the FIRA community judges it.
+
+### Submission
+
+Papers are written in English, at least two pages, in single-column format, and are peer reviewed by the senior FIRA Summit program committee. Format them following the [LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submit them through EasyChair. Selected papers will be recommended for a special issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.
 
 ## FIRA Frontier Camp (tentative)
 

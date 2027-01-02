@@ -8,18 +8,10 @@ source:
   url: https://firaworldcup.org/about/
 ---
 
-About FIRA
+*Enjoy robots, enjoy life!*
 
-# The Federation of International Robot Sports Association (FIRA)
+The Federation of International Robot Sports Association (FIRA), founded by Prof. Jong-Hwan Kim of KAIST, Korea, in 1996, is the oldest robot soccer competition in the world. From humble beginnings, FIRA has grown into a major robotics competition with the goal of using sports as benchmark problems for state-of-the-art research in robotics and related areas. FIRA also includes the [FIRA Air](/categories/air) competition for autonomous flying robots, [FIRA Challenge](/categories/challenge) for robotics research with great societal benefits such as urban search and rescue robots, and [FIRA Youth](/categories/youth) for the next generation of researchers.
 
-## Enjoy Robots, Enjoy Life!
+In 2018, the FIRA RoboWorld Cup was held in Taichung, Taiwan, and attracted more than 1,200 participants. In 2019 the FIRA RoboWorld Cup was held in Changwon, South Korea, and the year after, because of the COVID-19 situation in the world, the FIRA RoboWorld Cup held multiple events online.
 
-The Federation of International Robot Sports Association (FIRA) – founded by Prof. Jong-Hwan Kim, KAIST, Korea in 1996 – is the oldest robot soccer competition in the world. From humble beginnings, FIRA has grown to a major robotics competition with the goal using sports as benchmark problems for state of the art research in robotics and other related areas. FIRA also includes the FIRA Air competition for autonomous flying robots, FIRA Challenge for robotics research with great societal benefits such as urban search and rescue robots, and FIRA Youth for the next generation of researchers. In 2018, FIRA RoboWorld Cup was held in Tai Chung, Taiwan and attracted more than 1,200 participants. And in 2019 The FIRA RoboWorld Cup was held in Changwon, South Korea and the year after, due to the covid-19 situation in the world, FIRA RoboWorld Cup had multiple events online.
-
-## \- Jacky Baltes, President of FIRA
-
-# A Video of FIRA RoboWorld Cup 2019
-
-# SEE
-
-# ALSO
+— Jacky Baltes, President of FIRA

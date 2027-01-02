@@ -7,24 +7,22 @@ source:
   url: https://firaworldcup.org/fira-education/
 ---
 
-FIRA Course standards are taught in an interactive manner, ensuring all over the world students develop in a holistic approach.
+FIRA course standards are taught in an interactive way, so that students all over the world develop through a holistic approach.
 
-Teaching carefully curated courses following current trends and future needs
+- **Curated courses:** carefully curated courses that follow current trends and future needs.
+- **Hands-on modules:** FIRA course standards propose modules built on practical applications, giving students hands-on experience.
+- **Expert community:** FIRA experts live all over the world and have taught for many hours, so students learn directly from them.
 
-FIRA Course Standards will propose modules through practical applications, allowing our students getting a hands-on experience.
+## FIRA Education Academy
 
-FIRA Expert community who are living all over the world having taught over many hours in the past, the involved students get to expertise from the experts.
+One of FIRA's important considerations for the existing ecosystem is recruiting and training native talent in the regional partners, alongside the international specialists in the FIRA community. The aim is to train world-class elite forces, establish a more active federation and expand its activities at national and international levels.
 
-# FIRA Education Academy
+FIRA will contribute to sustainable development, innovation and a higher rate of adoption of new technologies in industry by focusing on training and on filling gaps in business knowledge in startups. It will support startup teams in this field and provide the grounds they need to grow.
 
-One of the important considerations of FIRA for the existing ecosystem is the recruitment and training of native talents in the regional partners alongside the international specialists involved in the FIRA community with the aim of training world-class elite forces in order to establish a more active federation and to expand its relevant activities at a national and international levels.
+FIRA also aims to promote an entrepreneurial culture among the FIRA partners and other FIRA members worldwide by launching startup events and workshops.
 
-FIRA will participate in having sustainable development, innovation, and increased penetration rate of new technologies into industries by focusing on training and responding to business knowledge deficiencies in startup businesses, and it will support startup teams in this field and provide the necessary grounds for their growth.
-
-The FIRA’s goal, also aims to promote entrepreneurship culture in the FIRA partners, as well as other members of the FIRA in worldwide, by launching startup events and workshops.
-
-Holding robotics & AI events around specific technology topics and also inviting activists and beneficiaries around the world and companies, as well as producers and economic activists of a country, so that in addition to developing the country’s brand and linking it to world technology and encouraging domestic and foreign investors, it can be able to introduce the host country as a global center of new technologies in the field of artificial intelligence.
+FIRA holds robotics and AI events around specific technology topics, inviting activists and beneficiaries from around the world, companies, and a country's producers and economic actors. Beyond developing the host country's brand, linking it to world technology and encouraging domestic and foreign investors, these events can introduce the host country as a global centre of new technologies in artificial intelligence.
 
 ## FIRA Education Academies
 
- Standard FIRA education, in different countries, is running!
+Standard FIRA education is running in different countries.

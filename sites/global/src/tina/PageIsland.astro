@@ -18,7 +18,6 @@ const { data } = Astro.props;
     <PageArticle
       title={data.title}
       cover={data.cover ?? undefined}
-      source={{ origin: data.source?.origin ?? undefined, url: data.source?.url ?? undefined }}
       fields={{
         title: tinaField(data, "title"),
         cover: tinaField(data, "cover"),

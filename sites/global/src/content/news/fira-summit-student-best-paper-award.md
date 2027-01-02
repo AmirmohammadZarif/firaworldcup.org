@@ -1,5 +1,5 @@
 ---
-title: FIRA Summit Best Student Paper Award
+title: FIRA Summit best student paper award
 date: 2023-03-26T16:21:24
 draft: false
 summary: "The 2021 award goes to “AVIS Engine”, simulation software for autonomous vehicles."
@@ -10,10 +10,6 @@ source:
   url: https://firaworldcup.org/uncategorized/fira-summit-student-best-paper-award/
 ---
 
-# FIRA Summit Best Student Paper Award
+The best student paper award of the 2021 FIRA World Summit goes to:
 
-###### 2021 FIRA World Summit
-
- **AVIS Engine: A high-performance Simulation Software for Autonomous Vehicles**
-
-Amir Mohammad Zarif, Amir Mahdi Zarif, Mohammad Hossein Tayebzadeh and Soroush Sadeghnejad
+**AVIS Engine: A high-performance Simulation Software for Autonomous Vehicles**, by Amir Mohammad Zarif, Amir Mahdi Zarif, Mohammad Hossein Tayebzadeh and Soroush Sadeghnejad.

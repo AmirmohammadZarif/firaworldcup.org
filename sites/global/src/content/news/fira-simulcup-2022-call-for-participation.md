@@ -1,5 +1,5 @@
 ---
-title: FIRA SimulCup 2022 Call for Participation
+title: "FIRA SimulCup 2022: Call for participation"
 date: 2022-04-17T21:36:34
 draft: false
 summary: "Real-robot events run and judged at the same time in hubs worldwide, for teams who cannot travel."
@@ -13,212 +13,126 @@ source:
   url: https://firaworldcup.org/news/fira-simulcup-2022-call-for-participation/
 ---
 
-### FIRA SimulCup 2022
+Many places in the world are still under various COVID-related restrictions, so many of our participants cannot travel internationally. FIRA 2022 will therefore be organized as a SimulCup: real-robot events are organized and judged simultaneously in several hubs around the world.
 
-Introduction
+## Important dates
 
-Many places in the world are still under various COVID-related restrictions. Therefore, it is impossible for many of our participants to travel internationally. Therefore, FIRA 2022 will be organized as a SimulCup, that is, real robot events will be organized and judged simultaneously in several hubs world-wide.
+| Date | Milestone |
+| --- | --- |
+| 5 July 2022 | Submission of papers to the FIRA Summit; deadline for regular registration for the FIRA SimulCup |
+| 15 July 2022 | Deadline for late registration for the FIRA SimulCup and FIRA Summit |
+| 18 August 2022, 10:00 am (TW) | Opening ceremony, join live or online on Discord |
+| 23 August 2022, 10:00 am (TW) | Closing ceremony, join live or online on Discord |
 
-#### Important Dates
+## Hub venues and contact information
 
-5th July 2022
+Because international travel is difficult at the moment, the FIRA SimulCup will host several larger local events around the world.
 
-Submissions of papers to FIRA Summit
+| Hub | Venue | Contact |
+| --- | --- | --- |
+| Canada | | [mengcheng.lau@gmail.com](mailto:mengcheng.lau@gmail.com) |
+| South Korea | To be announced | [office.arclab@gmail.com](mailto:office.arclab@gmail.com) |
+| Taiwan | To be announced | [tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw) |
+| Iran | To be announced | [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) |
 
-Deadline for regular registration for FIRA SimulCup
+## Competitions
 
-15th July 2022
+The FIRA RoboWorld Cup 2022 SimulCup includes the following competitions.
 
-Deadline for late registration for FIRA SimulCup and FIRA Summit
+### FIRA Pro
 
-18th August 2022, 10:00 am (TW)
+| Competition | Chair | Format |
+| --- | --- | --- |
+| HuroCup: Sprint, Basketball, Weight-lifting, Archery, Triple Jump and United relay | Meng Cheng Lau, [mclaubee@gmail.com](mailto:mclaubee@gmail.com) | Physical |
+| [Autonomous Cars Race Simulation Competition](https://docs.google.com/document/d/1JlDED3eSy1eIq4Jrc4L8M0LGSziAxxGFpkfxNDrqXAQ/edit#) | Soroush Sadeghnejad, [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) | Virtual, physical |
+| Business & Innovation | Soroush Sadeghnejad, [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) | Virtual |
+| Air Simulation Competition (Pro) | Amirali Setayeshi, [setayeshi.amirali@gmail.com](mailto:setayeshi.amirali@gmail.com) | Virtual, physical, tele-op |
+| Tele-Op Robot Arm (U14/U19) | Kuo-Yang Tu, [tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw) | Tele-op: participants operate a real robot arm over the internet |
 
-**Opening Ceremony** join live or online on discord
+### FIRA Youth
 
-23rd August 2022, 10:00 am (TW)
+| Competition | Chair | Format |
+| --- | --- | --- |
+| HuroCup-Jr (U19): Sprint, Weight-lifting, Triple jump and United relay | Meng Cheng Lau, [mclaubee@gmail.com](mailto:mclaubee@gmail.com) | Physical |
+| [Autonomous Cars Race Simulation Competition](https://docs.google.com/document/d/1JlDED3eSy1eIq4Jrc4L8M0LGSziAxxGFpkfxNDrqXAQ/edit#) (U19) | Soroush Sadeghnejad, [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) | Virtual, physical |
+| Business & Innovation | Soroush Sadeghnejad, [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) | Virtual |
+| Air Simulation Competition | Amirali Setayeshi, [setayeshi.amirali@gmail.com](mailto:setayeshi.amirali@gmail.com) | Virtual, physical, tele-op |
+| Mission Impossible (U14/U19) | Jacky Baltes, [jacky.baltes@ntnu.edu.tw](mailto:jacky.baltes@ntnu.edu.tw) | Physical |
+| FIRA Youth Sports Robot Simulation | Hossein Mahdipour, [hmahdipour@yahoo.com](mailto:hmahdipour@yahoo.com) | Virtual |
+| Tele-Op Robot Arm (U14/U19) | Kuo-Yang Tu, [tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw) | Tele-op: participants operate a real robot arm over the internet |
 
-**Closing Ceremony**: join live or online on discord
+## FIRA 2022 World Summit
 
-#### Hub Venues & Contact information
+The FIRA World Summit will be held in conjunction with the FIRA RoboWorld SimulCup, from 26 to 30 August 2022. The FIRA RoboWorld Cup and Summit are organized to share ideas and research results in AI and robotics. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
 
-The FIRA SimulCup will host several larger local events around the world because of the difficulties of international travel at the moment.
+The FIRA Summit will be an online conference hosted on the official FIRA [Discord](https://discord.gg/ypsK2cRwqw) channel.
 
-Hub Venues
+### Best student paper award
 
--   Canada: ([mengcheng.lau@gmail.com](mailto:mengcheng.lau@gmail.com))
--   South Korea: TBA ([office.arclab@gmail.com](mailto:office.arclab@gmail.com))
--   Taiwan: TBA ([tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw))
--   Iran: TBA ([s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir))
+The FIRA Summit will present one best student paper award to a paper whose first author is a student and which a student presents during the Summit. A jury drawn from the FIRA community judges the award.
 
-Competitions
+### Submission
 
-The FIRA RoboWorld Cup 2022 SimulCup includes the following competitions:
+Papers must be written in English and be at least two pages long in single-column format. All papers will be peer reviewed and evaluated by members of the senior FIRA Summit program committee.
 
-##### FIRA Pro
+Format papers following the [Springer LNCS/LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submit them electronically through the [EasyChair submission system](https://easychair.org/conferences/?conf=firasummit2021).
 
--   HuroCup (Chair: Meng Cheng Lau [mclaubee@gmail.com](mailto:mclaubee@gmail.com)) – Events: Sprint, Basketball, Weight-lifting, Archery, Triple Jump, and United relay Physical
--   [Autonomous Cars Race Simulation Competition](https://docs.google.com/document/d/1JlDED3eSy1eIq4Jrc4L8M0LGSziAxxGFpkfxNDrqXAQ/edit#)(Chair: Soroush Sadeghnejad [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir)) Virtual Physical
--   Business & Innovation – (Chair: Soroush Sadeghnejad [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir)) Virtual
--   Air Simulation Competition – Pro (Chair: Amirali Setayeshi [setayeshi.amirali@gmail.com](mailto:setayeshi.amirali@gmail.com)) Virtual Physical Tele-Op
--   Tele-OP Robot Arm U14/U19 (Chair: Kuo-Yang Tu [tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw)) Tele-Op (Participants operate real robot arm via internet)
+Selected papers will be recommended for submission to the **special issue of the Knowledge Engineering Review**, indexed in the Science Citation Index (SCI) of Web of Science.
 
-##### FIRA Youth
+### Program chair
 
--   HuroCup-Jr U19 (Chair: Meng Cheng Lau [mclaubee@gmail.com](mailto:mclaubee@gmail.com)) Events: Sprint, Weight-lifting, Triple jump, and United relay Physical
--   [Autonomous Cars Race Simulation Competition](https://docs.google.com/document/d/1JlDED3eSy1eIq4Jrc4L8M0LGSziAxxGFpkfxNDrqXAQ/edit#) U19 (Chair: Soroush Sadeghnejad [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir)) Virtual Physical
--   Business & Innovation – (Chair: Soroush Sadeghnejad [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir)) Virtual
--   Air Simulation Competition – (Chair: Amirali Setayeshi [setayeshi.amirali@gmail.com](mailto:setayeshi.amirali@gmail.com)) Virtual Physical Tele-Op
--   Mission Impossible – U14/ U19 (Chair: Jacky Baltes [jacky.baltes@ntnu.edu.tw](mailto:jacky.baltes@ntnu.edu.tw)) Physical
--   FIRA Youth Sports Robot Simulation (Chair: Hossein Mahdipour [hmahdipour@yahoo.com](mailto:hmahdipour@yahoo.com)) Virtual
--   Tele-OP Robot Arm U14/U19 (Chair: Kuo-Yang Tu [tuky@nkust.edu.tw](mailto:tuky@nkust.edu.tw)) Tele-Op (Participants operate real robot arm via internet)
+| Name | Role | Affiliation | Email |
+| --- | --- | --- | --- |
+| Prof. Soroush Sadeghnejad | Chair | Amirkabir University of Technology (Tehran Polytechnic) | [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir) |
 
-### **
-FIRA 2022 World Summit**
+## Dr. Cheng Memorial Scholarship
 
-The FIRA World Summit will be held in conjunction with FIRA Robot World SimulCup, from 26th to 30th August, 2022. The purposes of organizing FIRA RoboWorld Cup and Summit are to share many ideas and research results in AI and robotics areas. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
+FIRA headquarters will award two scholarships ($500 travel support for FIRA 2023) to one male and one female student participating in FIRA 2022. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015.
 
-#### **Best Student Paper Award**
+Team leaders submit the applications, and each may nominate one male and one female student from their team. The students prepare a 2–3 page application showing their technical skills, awareness of social issues, leadership potential and extracurricular activities. The application must clearly state their name, team name and previous involvement in robotics and FIRA competitions. The deadline is the end of the second day of each year's FIRA RoboWorld Cup competition. Send applications by email to [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com).
 
-FIRA Summit will award one best student paper award to the paper with a student as first author and that was presented by a student during the summit. The award will be judged by a jury whose members were selected from the FIRA community.
-FIRA Summit will be an online conference hosted on the official FIRA [Discord](https://discord.gg/ypsK2cRwqw) channel.
+## FIRA Band and closing ceremony
 
-#### **Submission**
+Unfortunately, the COVID pandemic makes it impossible for many of us to meet our FIRA friends, and we all miss the great performances of our participants at previous FIRA Band events.
 
-Papers submitted should be written **in English** and at **least two pages in single-column formats**. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program committee.
+To give you a chance to have some fun together and blow off some steam, FIRA SimulCup 2021 will also organize a virtual FIRA farewell party and band event. If you want to showcase your or your team's singing, dancing, comedy or other artistic talents, send a video (3 minutes at most) to the FIRA Band Chair, Meng Cheng Lau ([mclaubee@gmail.com](mailto:mclaubee@gmail.com)).
 
-Papers should be formatted following the LNAI author guidelines ([https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines)) and must be electronically submitted through the EasyChair electronic submission system ([https://easychair.org/conferences/?conf=firasummit2021](https://easychair.org/conferences/?conf=firasummit2021)).
+## Schedule
 
-**Selected papers will be recommended to be submitted to the Special Issue of the Knowledge Engineering Review, indexed in Science Citation Index (SCI) of Web of Science.**
+All dates and times are in Taiwan time (GMT+8).
 
-#### **
-Program Chairs and Co-Chair**
+| Event | Date and time |
+| --- | --- |
+| Opening ceremony | 13 August 2022, 10:00am Taiwan time |
+| Closing ceremony | 18 August 2022, 10:00am Taiwan time |
 
--   **Prof. Soroush Sadeghnejad**, [s.sadeghnejad@aut.ac.ir](mailto:s.sadeghnejad@aut.ac.ir), Amirkabir University of Technology (Tehran Polytechnic), Chair
+Time zone reminder:
 
-#### **
-Dr. Cheng Memorial Scholarship**
+| GMT | Taiwan (GMT+8) | Iran (GMT+4:30) | Canada (GMT−5) | Brazil (GMT−3) | Korea (GMT+9) |
+| --- | --- | --- | --- | --- | --- |
+| 04:00 | 12:00pm | 08:30 | 23:00 | 01:00 | 13:00 |
 
-The FIRA headquarter will award two scholarships ($500 travel support for FIRA 2023) for the one male and one female student participating in FIRA 2022. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015.
+## Registration
 
-The applications for the scholarship must be submitted by the team leaders. Each team leader is allowed to nominate one male and one female student from their team for this award. The students must prepare a 2 – 3-page application showing their technical skills, awareness of social issues, leadership potential, and extracurricular activities. The report also must clearly indicate their name, team name and their previous involvement in robotics and the FIRA competitions. The deadline for submission is the end of the second day of every year’s FIRA Robot World Cup competition. The application should be submitted via email to <[hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com)\>.
+Registration fees for teams (1 coach and 4 team members) and additional members:
 
-#### **FIRA Band and Closing Ceremony**
+| Category | Regular fee, by 15 November | Late fee, by 22 November | Additional member | Condition |
+| --- | --- | --- | --- | --- |
+| Sports/Challenge/Air | 650 | 850 | 150 | 1 coach and 4 members |
+| Youth | 160 | 250 | – | Up to 2 games |
+| Youth coach | 100 | 200 | – | |
+| Additional FIRA Summit participant | 150 | 170 | – | Included for team members |
 
-Unfortunately, the current COVID pandemic makes it impossible for many of us to meet our FIRA friends. And we all miss the great performances of our FIRA participants during previous FIRA band events.
+All team members with a regular team registration are automatically registered for the FIRA Summit, and no extra fee is needed to present a paper at the Summit.
 
-To give you a chance to have some fun together and to blow off some steam, FIRA SimulCup 2021 will also organize a virtual FIRA farewell party and band event. If you want to showcase your or your team’s singing, dancing, comedy or other artistic talents, then send a video (max duration 3 min) to the FIRA Band Chair Meng Cheng Lau ([mclaubee@gmail.com](mailto:mclaubee@gmail.com)).
+Registration took place on the FIRA registration website, which has since closed.
 
-#### **Schedule**
+## More information
 
-All dates and times are in Taiwan time (GMT +8).
-**Opening Ceremony**: 13rd August 2022, 10:00am Taiwan Time
-**Closing Ceremony**: 18th August 2022, 10:00am Taiwan Time
-Time zone reminders:
+- [FIRA website](/)
+- [FIRA on Facebook](https://www.facebook.com/groups/firarobot/)
 
-GMT
+## Contact
 
-Taiwan
-(GMT+8)
-
-Iran (GMT+4:30)
-
-Canada
-(GMT-5)
-
-Brazil
-(GMT-3)
-
-Korea
-(GMT+9)
-
-04:00
-
-12:00pm
-
-08:30
-
-23:00
-
-01:00
-
-13:00
-
-#### **
-Registration**
-
-The fees for registration of teams (1 coach and 4 team members) and/or additional members are shown below.
-
-**Category**
-
-**Regular registration fee**
-**by 15th November**
-
-**Late**
-**registration fee**
-**by 22nd November**
-
-**Additional member**
-
-**Condition**
-
-Sport/
-Challenge/ Air
-
-650
-
-850
-
-150
-
-1 coach/ 4 members
-
-Youth
-
-160
-
-250
-
-–
-
-up to 2 games
-
-Youth coach
-
-100
-
-200
-
-–
-
-Additional FIRA Summit participant
-
-150
-
-170
-
-–
-
-Included for team members
-
-**
-Note** that all team members with regular team registration will automatically be registered for the FIRA summit and no extra registration fee needs to be paid for presenting a paper at the FIRA Summit.
-
-Participants can register via the following URL:
-
-[Registration Link](https://firaworldcup.org/register)
-
-**
-More information on**
-
-[**www.firaworldcup.org**](/)
-[**https://www.facebook.com/groups/firarobot/**](https://www.facebook.com/groups/firarobot/)
-
-#### **
-Contact**
-
-FIRA HQ Executive Secretary: Christine Kim [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmai.com)/ +82-10-5208-4354
-FIRA World Summit Chair: Prof. Soroush Sadeghnejad [summit@firaworldcup.org](mailto:summit@firaworldcup.org)
-
-#### The latest online version of CFP
-
-#### Registration Link
+- FIRA HQ Executive Secretary: Christine Kim, [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com), +82-10-5208-4354
+- FIRA World Summit Chair: Prof. Soroush Sadeghnejad, [summit@firaworldcup.org](mailto:summit@firaworldcup.org)

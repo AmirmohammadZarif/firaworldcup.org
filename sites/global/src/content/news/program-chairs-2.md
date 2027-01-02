@@ -13,10 +13,8 @@ source:
   url: https://firaworldcup.org/research/fira-world-summit-2022/program-chairs-2/
 ---
 
-#### **Program Chairs**
+The program chair of the FIRA World Summit 2022 is Soroush Sadeghnejad, Amirkabir University of Technology (Tehran Polytechnic).
 
-Soroush Sadeghnejad, Amirkabir University of Technology (Tehran Polytechnic)
+## Contact
 
-#### **Contact**
-
-[summit@firaworldcup.org](mailto:summit@firaworldcup.org)
+Send questions about the Summit program to [summit@firaworldcup.org](mailto:summit@firaworldcup.org).

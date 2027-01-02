@@ -10,14 +10,10 @@ source:
   url: https://firaworldcup.org/uncategorized/call-for-paper-3/
 ---
 
-#### FIRA 2023 World Summit
+The FIRA World Summit 2023 will be held together with [the FIRA RoboWorld Cup](https://docs.google.com/document/d/1EFnni41EyOkD1wdtK11VBX5hsIUtWGL38Juuxk4bcUw/edit#) from 17–21 July 2023. The FIRA RoboWorld Cup and Summit are organised to share ideas and research results in AI and robotics. The Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
 
-#### Call for paper
+The organizing committee of the FIRA 2023 World Summit is preparing to hold this year's conference as a hybrid event.
 
-The FIRA World Summit 2023 will be held in conjunction with [the FIRA Robot World Cup](https://docs.google.com/document/d/1EFnni41EyOkD1wdtK11VBX5hsIUtWGL38Juuxk4bcUw/edit#), from 17th to 21st of July 2023. The purposes of organizing FIRA RoboWorldCup and Summit are to share many ideas and research results in AI and robotics areas. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
+## Call for papers
 
-The organizing committee of the FIRA 2023 World Summit is preparing to hold this year’s conference, as a hybrid event.
-
-We call for submissions of short papers, reporting innovative, original research with relevance to areas of intelligent robotics and artificial intelligence. A detailed list of topics is given below. Within the described scope of topics we also encourage submissions of high-quality overview short articles, papers describing the real-world. We invite researchers to submit their work independently of whether they participate in the FIRA competitions or have a FIRA team.
-
-## The latest online version of CFP
+We call for short papers reporting innovative, original research relevant to intelligent robotics and artificial intelligence. Within the scope of the [Summit topics](/news/submission-3), we also encourage high-quality short overview articles and papers describing real-world applications. We invite researchers to submit their work whether or not they take part in the FIRA competitions or have a FIRA team.

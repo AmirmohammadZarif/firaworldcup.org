@@ -1,5 +1,5 @@
 ---
-title: FIRA Regional Chapters
+title: FIRA regional chapters
 date: 2021-09-23T07:10:43
 draft: false
 summary: "How a country or region with strong FIRA participation can form a chapter, and what chapters do."

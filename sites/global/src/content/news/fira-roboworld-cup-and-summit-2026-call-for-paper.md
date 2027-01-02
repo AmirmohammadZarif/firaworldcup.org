@@ -1,5 +1,5 @@
 ---
-title: FIRA RoboWorld Cup and Summit 2026 Call for Paper
+title: "FIRA RoboWorld Cup and Summit 2026: Call for papers"
 date: 2026-03-06T14:43:00
 draft: false
 summary: "Teams and researchers are invited to Markham, Ontario, Canada, for the 31st RoboWorld Cup and Summit, 17–21 July 2026."
@@ -12,10 +12,6 @@ source:
   id: 6154
   url: https://firaworldcup.org/news/fira-roboworld-cup-and-summit-2026-call-for-paper/
 ---
-
-## FIRA RoboWorld Cup and Summit 2026
-
-**17–21 July 2026, Markham, Ontario, Canada**
 
 The Federation of International RoboSports Association (FIRA) and the Canadian National Robotic Society (CNRS) are pleased to invite both new and returning participants to the FIRA RoboWorld Cup and Summit 2026 in Markham, Ontario, Canada. The competition will be held from 17 to 21 July 2026 at the Markham Pan Am Centre and York University Markham Campus.
 
@@ -43,9 +39,13 @@ Teams that are interested in participating must submit their qualification mater
 
 Qualification consists of two parts: (1) a video of at most 5 minutes showing the performance of your robot, and (2) a research paper for the FIRA World Summit (up to 12 pages in Springer LNCS format).
 
-**Videos.** Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA registration website.
+### Videos
 
-**Team Description Paper (TDP).** All teams should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions.
+Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA registration website.
+
+### Team Description Paper (TDP)
+
+All teams should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions.
 
 ### U19 and U14
 
@@ -120,11 +120,17 @@ FIRA Summit fees:
 | Full registration | 350 | 250 | Included for FIRA participants |
 | Student registration | 250 | 200 | Included for FIRA participants |
 
-**Team composition.** Each team designates one coach. The number of student members depends on the category, as set out in the registration guidelines, and additional members may be registered under the category rules.
+### Team composition
 
-**Access to competition areas and social events.** Team work areas are open only to registered team members. U19 and U14 coaches, parents and guardians may not enter team work areas at any time. Social events and restricted areas require registration as a team member, coach, parent or guardian.
+Each team designates one coach. The number of student members depends on the category, as set out in the registration guidelines, and additional members may be registered under the category rules.
 
-**FIRA Summit.** All registered team members are automatically admitted to the Summit and do not register separately. Official invitation letters for the Summit, for visa purposes, are issued only to authors of accepted Summit papers; select "FIRA Summit Event" during registration to be considered.
+### Access to competition areas and social events
+
+Team work areas are open only to registered team members. U19 and U14 coaches, parents and guardians may not enter team work areas at any time. Social events and restricted areas require registration as a team member, coach, parent or guardian.
+
+### FIRA Summit registration
+
+All registered team members are automatically admitted to the Summit and do not register separately. Official invitation letters for the Summit, for visa purposes, are issued only to authors of accepted Summit papers; select "FIRA Summit Event" during registration to be considered.
 
 ## Payment
 
@@ -145,9 +151,11 @@ Team leaders submit the applications, and each may nominate one male and one fem
 
 The [FIRA World Summit 2026](https://docs.google.com/document/d/1GJ5am956VJDencZ8vrid6WJyDiO8HUd14riJdUI3ZiI/edit?usp=sharing) is held with the FIRA RoboWorld Cup from 17 to 21 July 2026 in Markham, to share ideas and research results in AI and robotics. It solicits novel research on advanced robotics, intelligent systems, and simulations for robots and systems. Original research papers are peer reviewed and presented at the Summit, which runs as a hybrid event. The organising committee has applied for IEEE Xplore to index the presented papers.
 
-**Best Student Paper Award.** The Summit awards one best student paper prize to a paper whose first author is a student and which a student presents at the Summit. A jury drawn from the FIRA community judges it.
+### Best student paper award
 
-**Submission.**
+The Summit awards one best student paper prize to a paper whose first author is a student and which a student presents at the Summit. A jury drawn from the FIRA community judges it.
+
+### Submission
 
 1. Read the IEEE [plagiarism awareness](https://www.ieee.org.ir/plagiarism-awareness/) guidance.
 2. Prepare your paper on A4 with the [IEEE manuscript templates for conference proceedings](http://www.ieee.org/conferences_events/conferences/publishing/templates.html).

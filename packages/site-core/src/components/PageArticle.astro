@@ -1,6 +1,6 @@
 ---
 /**
- * A standalone page: title, cover, body and source line.
+ * A standalone page: title, cover and body.
  *
  * A component for the same reason as NewsArticle: the built page and
  * TinaCMS's live preview render the same markup, with the body in the
@@ -16,11 +16,10 @@ import { strings } from "../i18n.ts";
 interface Props {
   title: string;
   cover?: string;
-  source?: { origin?: string; url?: string };
   fields?: Partial<Record<"title" | "cover" | "body", string>>;
 }
 
-const { title, cover, source, fields = {} } = Astro.props;
+const { title, cover, fields = {} } = Astro.props;
 
 const t = strings(site.locale);
 ---
@@ -48,16 +47,6 @@ const t = strings(site.locale);
   <Prose field={fields.body}>
     <slot />
   </Prose>
-
-  {
-    source?.origin === "wordpress" && source.url && (
-      <footer class="foot">
-        <p class="label">
-          {t.originallyPublished} <a href={source.url}>{t.previousSite}</a>.
-        </p>
-      </footer>
-    )
-  }
 </article>
 
 <style>
@@ -85,16 +74,5 @@ const t = strings(site.locale);
 
   .cover :global(.media) {
     border-radius: var(--radius);
-  }
-
-  .foot {
-    max-width: var(--prose-width);
-    margin-top: var(--space-l);
-    padding-top: var(--space-m);
-    border-top: 1px solid var(--line);
-  }
-
-  .foot a {
-    color: var(--brand-accent);
   }
 </style>

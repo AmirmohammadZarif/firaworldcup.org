@@ -10,48 +10,40 @@ source:
   url: https://firaworldcup.org/uncategorized/submission-3/
 ---
 
-#### FIRA 2023 World Summit
+Papers must be written in English and be at least two pages long, in single-column format. All papers will be peer-reviewed and evaluated by members of the senior FIRA Summit program committee. For more information, see the [FIRA World Summit 2023 call for papers on EasyChair](https://easychair.org/cfp/FIRAWorldSummit2023).
 
-#### Submission
+Papers must be formatted following the [Springer LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submitted through the [FIRA Summit 2023 EasyChair submission system](https://easychair.org/conferences/?conf=firasummit2023).
 
-Papers submitted should be written in English and at least two pages in single-column formats. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program committee. Please go through the Summit 2023 CfP for more information
+Selected papers will be recommended for submission to the Special Issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.
 
- [https://easychair.org/cfp/FIRAWorldSummit2023](https://easychair.org/cfp/FIRAWorldSummit2023)
+The Summit will be a hybrid conference, hosted simultaneously on the official [FIRA Discord channel](https://discord.gg/ypsK2cRwqw).
 
-Papers should be formatted following the LNAI author guidelines ([https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines)) and must be electronically submitted through the EasyChair electronic submission system ([https://easychair.org/conferences/?conf=firasummit2023](https://easychair.org/conferences/?conf=firasummit2023)).
+## Best student paper award
 
-Selected papers will be recommended to submit to the Special Issue of the Knowledge Engineering Review, indexed in Science Citation Index (SCI) of Web of Science.  
+The FIRA Summit will give one best student paper award, to a paper whose first author is a student and which is presented by a student during the Summit. The award will be judged by a jury whose members are selected from the FIRA community.
 
-#### **Best Student Paper Award**
+## Summit topics
 
-FIRA Summit will award one best student paper award to the paper with a student as first author and that was presented by a student during the summit. The award will be judged by a jury whose members were selected from the FIRA community.
+Topics of interest include, but are not limited to:
 
-FIRA Summit will be a hybrid conference hosted simultaneously on the official FIRA [Discord](https://discord.gg/ypsK2cRwqw) channel.
-
-#### **FIRA World Summit Topics**
-
-Topics of interest include but are not limited to:
-
--   Robot Hardware and Software Design of intelligent robots
--   Perception, Reasoning and Action
--   Robot Cognition and Learning
--   High speed walking gaits and running robots
--   Guidance and Navigation of Autonomous Vehicles
--   Path Planning and Collision Avoidance in Autonomous Vehicles
--   Communication and Connectivity
--   Multi Agent Systems (MAS)
--   Cooperative Guidance and Navigation
--   Aerial Manipulation
--   Active balancing, posture generators, and push recovery
--   High Accuracy Motion Control
--   Complex motion planning
--   Human-robot interaction
--   High-speed object tracking
--   Robot personalities (Marvin, the depressed robot magician)
--   Labeled vision data and ground truth for localization
--   Team play and role assignment 
--   Attention to perception and reasoning 
--   Efficient architectures for intelligent sports and entertainment robots
--   Education, Entertainment and Edutainment
-
-## The latest online version of CFP
+- Robot hardware and software design of intelligent robots
+- Perception, reasoning and action
+- Robot cognition and learning
+- High-speed walking gaits and running robots
+- Guidance and navigation of autonomous vehicles
+- Path planning and collision avoidance in autonomous vehicles
+- Communication and connectivity
+- Multi-agent systems (MAS)
+- Cooperative guidance and navigation
+- Aerial manipulation
+- Active balancing, posture generators and push recovery
+- High-accuracy motion control
+- Complex motion planning
+- Human-robot interaction
+- High-speed object tracking
+- Robot personalities (Marvin, the depressed robot magician)
+- Labeled vision data and ground truth for localization
+- Team play and role assignment
+- Attention to perception and reasoning
+- Efficient architectures for intelligent sports and entertainment robots
+- Education, entertainment and edutainment

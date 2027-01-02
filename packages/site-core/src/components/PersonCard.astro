@@ -1,0 +1,110 @@
+---
+/**
+ * One committee seat: portrait, name, role and country.
+ *
+ * Used for every body on the organization page, league committees included,
+ * so a league co-chair looks like a vice president: a face, or their
+ * initials when no portrait is on file.
+ */
+import Flag from "@fira/ui/Flag.astro";
+import site from "virtual:fira/site";
+
+interface Props {
+  name: string;
+  role: string;
+  country?: string;
+  photo?: string;
+  photoAlt?: string;
+  /** A category id; tints the portrait's edge in that category's hue. */
+  category?: string;
+}
+
+const { name, role, country, photo, photoAlt, category } = Astro.props;
+
+/** Initials, for the people who have no portrait on file. */
+const initials = name
+  .replace(/^(Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.)\s+/, "")
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((part) => part[0])
+  .join("");
+---
+
+<li class="person" style={category ? `--hue: var(--category-${category})` : undefined}>
+  {
+    photo ? (
+      <img
+        class="portrait"
+        src={photo}
+        alt={photoAlt ?? name}
+        width="200"
+        height="200"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      /* A blank square reads as a broken image rather than an absence, so
+         the person's initials hold the space instead. */
+      <span class="portrait placeholder" aria-hidden="true">
+        {initials}
+      </span>
+    )
+  }
+
+  <p class="name">{name}</p>
+  <p class="role label">{role}</p>
+  {
+    country && (
+      <p class="country">
+        <Flag country={country} base={site.flagBase} />
+        {country}
+      </p>
+    )
+  }
+</li>
+
+<style>
+  .person {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+
+  .portrait {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    margin-bottom: var(--space-2xs);
+    /* A chair's category, as the same hue the rest of the site uses for it. */
+    border-block-end: 3px solid var(--hue, transparent);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-3);
+    color: var(--ink-muted);
+  }
+
+  .name {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .role {
+    color: var(--ink-muted);
+  }
+
+  .country {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+</style>

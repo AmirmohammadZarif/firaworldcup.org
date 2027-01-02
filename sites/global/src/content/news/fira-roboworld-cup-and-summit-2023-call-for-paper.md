@@ -1,5 +1,5 @@
 ---
-title: FIRA RoboWorld Cup and Summit 2023 Call for Paper
+title: "FIRA RoboWorld Cup and Summit 2023: Call for papers"
 date: 2023-03-25T17:22:47
 draft: false
 summary: "Teams and researchers are invited to Lindenhalle, Wolfenbüttel, Germany, for 17–21 July 2023."
@@ -12,280 +12,176 @@ source:
   url: https://firaworldcup.org/news/fira-roboworld-cup-and-summit-2023-call-for-paper/
 ---
 
-## **FIRA RoboWorld Cup and Summit 2023**
+The Federation of International RoboSports Association (FIRA) invites new and returning participants to the FIRA RoboWorld Cup and Summit 2023 at the Lindenhalle in Wolfenbüttel, Germany. The competition will be held from 17 to 21 July 2023.
 
-##### **17th – 21st July 2023, Lindenhalle, Wolfenbüttel, Germany**
+FIRA is the oldest intelligent robot soccer competition, founded by Prof. Jong-Hwan Kim, KAIST, Korea, in 1996. It focuses on three goals: (a) to provide challenging and motivating benchmark problems for state-of-the-art research in intelligent robotics, (b) to give senior students valuable skills and experience that allow them to be productive and develop their careers in the new economy, and (c) to introduce junior students to the fundamentals of STEAM topics (science, technology, engineering, art and math).
 
-The Federation of International RoboSports Association (FIRA) invites new and old participants to the FIRA 2023 RoboWorld Cup and Summit in Wolfenbüttel, Germany.  The competition is to be held from 17th to 21st July 2023. FIRA is the oldest intelligent robot soccer competition and was founded by Prof. Jong-Hwan Kim, KAIST, Korea in 1996. FIRA focuses on three goals: (a) to provide challenging and motivating benchmark problems for state of the art research in intelligent robotics, (b) to give senior students with valuable skills and experiences that allow them to be productive and develop their careers in the new economy, and (c) to introduce junior students to the fundamentals of STEAM topics (Science, Technology, Engineering, Art, and Math).
+## Leagues
 
-The FIRA RoboWorld Cup includes competitions in the following leagues: 
+The FIRA RoboWorld Cup includes competitions in the following leagues:
 
--   [FIRA AIR](/categories/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
--   [FIRA Sports](/categories/sports) was the goal of developing robot athletes that can compete against humans in Olympic events 
--   [FIRA Challenges](/categories/challenge) focuses on complex challenges in industrial, rescue, and service robot settings
--   [FIRA Youth](/categories/youth) are competitions for our younger participants such as the mission impossible events
+- [FIRA Air](/categories/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
+- [FIRA Sports](/categories/sports) has the goal of developing robot athletes that can compete against humans in Olympic events.
+- [FIRA Challenge](/categories/challenge) focuses on complex challenges in industrial, rescue, and service robot settings.
+- [FIRA Youth](/categories/youth) holds competitions for younger participants, such as the Mission Impossible events.
 
-FIRA has experienced rapid growth in recent years. Before Covid-19 pandemic, the FIRA RoboWorld Cup 2019 in Changwon, South Korea attracted more than 1,500 participants.
+FIRA has experienced rapid growth in recent years. Before the COVID-19 pandemic, the FIRA RoboWorld Cup 2019 in Changwon, South Korea, attracted more than 1,500 participants. Friendly competitions in the FIRA RoboWorld Cup give all participants a chance to make new friends and learn from each other.
 
-Friendly competitions in the FIRA RoboWorld Cup give all participants a chance to make new friends and learn from each other. 
+## Important dates
 
-#### **Important Dates**
+| Date | Milestone |
+| --- | --- |
+| 14 April 2023 | Deadline for submission of qualification material |
+| 15 May 2023 | Notification to qualified teams |
+| 30 May 2023 | Deadline for early-bird registration |
+| 14 June 2023 | Deadline for regular registration |
+| 14–17 July 2023 | FIRA Frontiers Camp |
+| 17–21 July 2023 | FIRA RoboWorld Cup and FIRA Summit |
 
-**14 April 2023**
+## Qualification
 
-Deadline for submission of qualification material
+Teams that are interested in participating must submit their qualification material before the deadline. The qualification procedure depends on the division and league. Please contact the chairs and co-chairs of the event if you have any further questions.
 
-**15 May 2023**
+### FIRA Sports, FIRA Challenge and FIRA Air
 
-Notification to qualified teams
+Qualification consists of two parts: (1) a video of at most 5 minutes showing the performance of your robot, and (2) a research paper for the FIRA World Summit (up to 12 pages in Springer LNCS format).
 
-**30 May 2023**
+### Videos
 
-Deadline for early-bird registration
+Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA official registration website, available on the [FIRA website](/).
 
-**14 June 2023**
+### Team Description Paper (TDP)
 
-Deadline for regular registration
+All teams this year should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions.
 
-**14th – 17th July 2023**
+The TDP must follow the LNCS format, which can be downloaded from [Springer's LNCS page](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0). Please pay special attention to the "Author guidelines" you will find there. Teams that do not follow the LNCS formatting and style guidelines will not be qualified.
 
-FIRA Frontiers Camp
+### FIRA Youth
 
-**17th – 21st July 2023**
+Teams that are represented by a FIRA Chapter must qualify and register via their FIRA Chapter.
 
-FIRA RoboWorld Cup and FIRA Summit
+Teams that do not yet have a chapter may contact FIRA HQ directly for qualification. In this case, they should submit a two-page write-up in English describing their previous experience in robotics and their motivation for joining the FIRA competition.
 
-#### **Qualification**
+Participants who would like to take part in the United Nations Mission must also submit a two-page write-up in English describing their previous experience in robotics and their motivation for joining the United Nations Mission.
 
-Teams that are interested in participating must submit their qualification material before the deadline. The qualification procedure is dependent on the division and league. Please contact the chairs and co-chairs of the event if you have any further questions.
+Each participant can register for at most three events.
 
-##### **FIRA Sports, FIRA Challenge, and FIRA Air**
+Mission Impossible consists of three events this year: (1) Mission Impossible H (Hardware), (2) Mission Impossible S (Software) and (3) Mission Impossible U (United), with a prize for the best team over all three events, Mission Impossible Allround.
 
-Qualification consists of two parts: (1) A max. 5 min long video showing the performance of your robot, and (2) a research paper for FIRA World Summit (max. 12 pages in Springer LNCS format). 
+## Venue and schedule
 
-##### **Videos**
+The event takes place at the [Lindenhalle Wolfenbüttel](https://veranstaltungsstaetten.wolfenbuettel.de/Lindenhalle/).
 
-Videos must be uploaded to a publicly accessible video sharing site such as Youtube or Vimeo. Post a link into the FIRA official registration website, available in [/](/)  
+### Tentative schedule
 
-##### **Team description paper (TDP)**
+| Date | Programme |
+| --- | --- |
+| 14–16 July | FIRA Frontiers Camp (FFC) |
+| 17 July | Set-up and registration for the FIRA RoboWorld Cup |
+| 18 July | Opening ceremony, competition |
+| 18–21 July | Competition (the detailed schedule will be announced) |
+| 21 July | Closing (victory) ceremony and banquet |
 
-All teams from this year should submit a team description paper (TDP).  The TDP is limited to 6 pages maximum and must be submitted in PDF format. This report fully describes the scientific aspects of your robot system and your research interests, includes a summary of previous relevant achievements in research and development as well as publications, and mentions prior performance in FIRA competitions.
+[Download the FIRA 2023 poster](https://drive.google.com/file/d/18AzQqr7Q4PpzKARLQMyBcfC9iaWJ-eOg/view).
 
-The TDP must follow the LNCS format which can be downloaded from  [http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0). Please pay special attention to the “Author guidelines” that you’ll be able to find there. Teams that do to follow the LNCS formatting and style guidelines will not be qualified. 
+## Travel
 
-##### **FIRA Youth**
+Wolfenbüttel is a historic small Renaissance city in the north of Germany, with over 600 timber-framed houses. It was the residence of Duke August, a supporter of arts and science, and attracted many famous researchers in its heyday: Leibniz and Lessing were librarians of the Duke August Library. The history of the city gives it a unique charm, with its cafés and shops. Braunschweig, Salzgitter and Wolfsburg are other cities close by. The Harz mountains south of Wolfenbüttel are famous for their beauty and attract many hikers.
 
-Teams that are represented by a FIRA Chapter must qualify and register via their FIRA Chapter. 
+Hannover airport is the closest international airport to Wolfenbüttel, but the city can also easily be reached by high-speed train (ICE). For example, it takes 3.5 hours from Frankfurt International Airport, a convenient option since the train station is in the basement of the airport. Wolfenbüttel can also be reached from Hamburg and Berlin by ICE train in about 2 hours.
 
-Teams that do not yet have a chapter may contact FIRA HQ directly for qualification. In this case, they should submit a two page write-up in English describing their previous experience in robotics and their motivation for joining the FIRA competition.
+## Accommodation
 
-In addition, participants that would like to take part in the United Nations Mission must submit a two page write-up in English describing their previous experience in robotics and their motivation for joining the United Nations Mission. 
+There are many hotels near the venue, but there is no dormitory in the area. The hotels below offer special rates to FIRA participants, and most of them are 3 minutes from the venue by car.
 
-Please note that each participant can only register in a maximum of three events.
+Groups of participants can stay in a school gymnasium or sports hall. The school will provide gym or yoga mats, and participants must bring their own bedding (sleeping bag, sheets, pillows and so on). The schools have sanitary facilities. This accommodation costs approximately 10 USD per person per night.
 
-Mission Impossible consists of three events this year, (1) Mission Impossible\_H (Hardware) (2) Mission Impossible\_S (Software) (3) Mission Impossible\_U (United), and a prize for best team over all three events Mission Impossible Allround. 
+Block bookings have been arranged at the following hotels:
 
-#### **FIRA 2023 World Summit**
+- Jugendgästehaus Hotel
+- Parkhotel Hotel
+- [Rilano Hotel](https://www.rilano-247-hotel-wolfenbuettel.de/)
+- Hotel Forsthaus Hotel
+- Bundesakademie (Gästehaus) Hotel
+- Landhaus Dürkop Hotel
+- Hotel Gästehaus Linden
 
-The [FIRA World Summit](https://docs.google.com/document/d/1CpID2LZM6jaI3_Up4uCpK9tyiC8LIQbO6CqFL_0KPPs/edit#heading=h.xgmwylz4czfj) will be held in conjunction with FIRA Robot World SimulCup, from 17th to 21st July, 2023. The purposes of organizing FIRA RoboWorld Cup and Summit are to share many ideas and research results in AI and robotics areas. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems. Please go through the Summit 2023 CfP for more information [https://easychair.org/cfp/FIRAWorldSummit2023](https://easychair.org/cfp/FIRAWorldSummit2023).
+Make sure you use the FIRA code for your reservation: see the [special room rates for FIRA 2023 participants and reservation form](https://www.rilano-247-hotel-wolfenbuettel.de/).
 
-##### **Best Student Paper Award** 
+## Registration fees (USD)
 
-FIRA Summit will award one best student paper award to the paper with a student as first author and that was presented by a student during the summit. The award will be judged by a jury whose members were selected from the FIRA community.
+| Category | Early bird, by 18 May | Regular, by 6 June | Late, by 15 June | Additional member | Condition |
+| --- | --- | --- | --- | --- | --- |
+| Sports, Challenge, Air | 680 | 750 | 850 | 250 | 1 coach and 4 members |
+| Youth | 160 | 200 | 250 | – | Up to 3 games |
+| Youth coach | 100 | 150 | 200 | – | |
+| FIRA Frontiers Camp participant | – | 250 | 350 | – | Includes registration and teaching material |
+| FIRA Summit | – | 250 | 350 | – | |
 
-FIRA Summit will be held as an hybrid event hosted on the official FIRA [Discord https://discord.gg/ypsK2cRwqw](https://discord.gg/ypsK2cRwqw) channel .
+A registration for Sports, Challenge, Air, Youth, Youth coach or Frontiers Camp participant includes complimentary registration to the FIRA Summit.
 
-##### **Submission**
+## FIRA World Summit 2023
 
-Papers submitted should be written **in English** and at least two pages in **single-column formats**. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program committee.
+The [FIRA World Summit](https://docs.google.com/document/d/1CpID2LZM6jaI3_Up4uCpK9tyiC8LIQbO6CqFL_0KPPs/edit#heading=h.xgmwylz4czfj) will be held in conjunction with the FIRA Robot World SimulCup, from 17 to 21 July 2023, to share ideas and research results in AI and robotics. The Summit solicits novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems. For more information, see the [Summit 2023 call for papers on EasyChair](https://easychair.org/cfp/FIRAWorldSummit2023).
 
-Papers should be formatted following the LNAI author guidelines ([https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines)) and must be electronically submitted through the EasyChair electronic submission system.
+The FIRA Summit will be held as a hybrid event, hosted on the official [FIRA Discord](https://discord.gg/ypsK2cRwqw) channel.
 
-**Selected papers will be recommended to be submitted to the Special Issue of the Knowledge Engineering Review, indexed in Science Citation Index (SCI) of Web of Science.**  
+### Best student paper award
 
-#### **Dr. Cheng Memorial Scholarship**
+The FIRA Summit will give one best student paper award to a paper whose first author is a student and which a student presents during the Summit. A jury drawn from the FIRA community judges the award.
 
-The FIRA headquarter will award two scholarships ($500 travel support for FIRA 2024) for the one male and one female student participating in FIRA 2023. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015. 
+### Submission
 
-The applications for the scholarship must be submitted by the team leaders. Each team leader is allowed to nominate one male and one female student from their team for this award. The students must prepare a 2 – 3-page application showing their technical skills, awareness of social issues, leadership potential, and extracurricular activities. The report also must clearly indicate their name, team name and their previous involvement in robotics and the FIRA competitions. The deadline for submission is the end of the second day of every year’s FIRA Robot World Cup competition. The application should be submitted via email to <[hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com)\>.
+Papers must be written in English and be at least two pages long in single-column format. All papers are peer reviewed and evaluated by members of the senior FIRA Summit programme committee.
 
-### **FIRA Frontiers Camp \[FFC\]**
+Format papers following the [LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submit them electronically through the EasyChair submission system.
 
-##### **14th – 16th July 2023, Wolfenbüttel, Germany** 
+**Selected papers will be recommended for submission to the special issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.**
 
-The FIRA Frontiers Camp (FFC), to be held just prior to the FIRA RoboWorld Cup, provides a unique opportunity to learn the fundamentals of robotics. The focus is on basic problem-solving strategies, system development, testing, and debugging. This year, our FIRA Frontiers students will learn physics, coding, controlling, and software design in the domain of **autonomous drones**. It also teaches students how to apply their robotics skills in other subjects such as physics and biology. 
+## Dr. Cheng Memorial Scholarship
 
-It must be stressed that the goal of the school is not to directly improve the chances of winning the following FIRA competitions. In fact, the lecturers and coaches will not be directly involved in the following FIRA competition as much as possible and will be told not to provide tricks and hints for the coming competition. 
+FIRA headquarters will award two scholarships ($500 travel support for FIRA 2024) to one male and one female student participating in FIRA 2023. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015.
 
-The FIRA Frontiers Camp is agnostic to the specific robot development kit and uses open-source software and hardware as much as possible. 
+Team leaders submit the applications, and each may nominate one male and one female student from their team. Students prepare a 2–3 page application showing their technical skills, awareness of social issues, leadership potential and extracurricular activities, clearly stating their name, team name and previous involvement in robotics and FIRA competitions. The deadline is the end of the second day of each year's FIRA RoboWorld Cup. Send applications by email to [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com).
 
-#### **Important Dates**
+## FIRA Frontiers Camp (FFC)
 
-**18 May 2023**
+The FIRA Frontiers Camp runs from 14 to 16 July 2023 in Wolfenbüttel, Germany, just before the FIRA RoboWorld Cup, and provides a unique opportunity to learn the fundamentals of robotics. The focus is on basic problem-solving strategies, system development, testing and debugging. This year, FIRA Frontiers students will learn physics, coding, control and software design in the domain of **autonomous drones**. The camp also teaches students how to apply their robotics skills in other subjects such as physics and biology.
 
-Deadline for submission of qualification material
+The goal of the camp is not to directly improve the chances of winning the FIRA competitions that follow. The lecturers and coaches will, as far as possible, not be directly involved in the following competition and will be told not to provide tricks and hints for it.
 
-**25 May 2023**
+The FIRA Frontiers Camp is agnostic to the specific robot development kit and uses open-source software and hardware as much as possible.
 
-Notification to qualified teams
+### Important dates for the camp
 
-**10 June 2023**
+| Date | Milestone |
+| --- | --- |
+| 18 May 2023 | Deadline for submission of qualification material |
+| 25 May 2023 | Notification to qualified teams |
+| 10 June 2023 | Deadline for early-bird registration |
+| 24 June 2023 | Deadline for regular registration |
 
-Deadline for early-bird registration
+### Qualification for the camp
 
-**24 June 2023**
+Each participant must submit their own qualification material in English: a 1–2 page description of your previous experience, your current robot system and development environment, and your interest in robotics, together with your personal details (name, school, address, phone, email and so on).
 
-Deadline for regular registration
+Submit your material as a PDF file to Christine Kim ([hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com)).
 
-#### **Qualification** 
+The camp fees in the registration table include the registration fee, tuition and teaching materials.
 
-Each participant must submit their own qualification material in English. Please provide a 1 – 2 page description of your previous experience, your current robot system and development environment, and your interest in robotics.  In addition, participant personal data, such as name, school, address, phone, email, etc, is also included.
+### Camp venue
 
-Submit your material as a pdf file to the Christine Kim ([hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com)) 
+The University of Applied Sciences has operated under the name [Ostfalia](https://www.ostfalia.de/cms/en/) since 2009, reflecting its continuous growth and its regional identity: all four of its sites are in Eastphalia (Ostfalen), a region of Old Saxony between the Weser and Elbe rivers, the Lüneburg Heath and the Harz range. Metropolitan centres such as Hamburg or Berlin are only a two-hour drive away.
 
-The following fees include registration fee, tuition costs, teaching materials. 
+## More information
 
-##### **FIRA Frontiers Camp** **Venue:** 
+- [FIRA website](/)
+- [FIRA on Facebook](https://www.facebook.com/groups/firarobot/)
+- [FIRA on Instagram](https://www.instagram.com/firaworldcup/?hl=en)
+- [FIRA on LinkedIn](https://www.linkedin.com/company/fira-roboworldcup/)
+- [The latest online version of the call for papers](https://docs.google.com/document/d/1EFnni41EyOkD1wdtK11VBX5hsIUtWGL38Juuxk4bcUw/edit)
 
-The University of Applied Sciences has been operating under the name of “[Ostfalia](https://www.ostfalia.de/cms/en/)“ since 2009, giving consideration to its continuous growth and its regional identity, as all four sites are located in Eastphalia (Ostfalen), a region of Old Saxony extending between the Weser and Elbe rivers, the Lüneburg Heath, and the Harz range. Metropolitan centers such as Hamburg or Berlin are only a two-hour drive away. The following illustration shows where each of the university‘s faculties are located.
+## Contact
 
-#### **Venue and Competition Schedule** 
-
-##### **Tentative Schedule**
-
--   14th – 16th July: FIRA Frontier Camp \[FFC\] 
--   17th July: Set-up & registration for FIRA RoboWorld Cup 
--   18th July: Opening ceremony, Competition 
--   18th – 21st  July: Competition _\*detailed schedule will be announced_ 
--   21st July: Closing (Victory) Ceremony 
--   21st July: Banquet
-
-[To download poster click here](https://drive.google.com/file/d/18AzQqr7Q4PpzKARLQMyBcfC9iaWJ-eOg/view) 
-
-Click to find out more about [Lindenhalle Wolfenbüttel](https://veranstaltungsstaetten.wolfenbuettel.de/Lindenhalle/)    
-
-#### **Travel**
-
-Wolfenbüttel is a historic small renaissance city in the northern part of Germany. There are over 600 timber framed houses. It was the residence of Duke August, a supporter of arts and science and has attracted many famous researchers in its heyday. Leibniz and Lessing were librarians of the Duke August library. The history of the city provides a unique charm with its cafes and shops. Braunschweig, Salzgitter, and Wolfsburg are other cities close by. The Harz mountains south of Wolfenbüttel are famous for their beauty and attract many hikers.
-
-Hannover airport is the closest international airport to Wolfenbüttel, but the city can also easily be reached via high speed train (ICE). For example, it takes 3.5 hrs from Frankfurt International airport. This is also a convenient option, since the train station is in the basement of the international airport. Wolfenbüttel can also be reached from Hamburg and Berlin via ICE train in about 2 hrs.
-
-#### **Accommodation** 
-
-There are many hotels near the venue however, there is no dormitory in the area. Please check out hotels below, hotels provide special rates from FIRA participants. Most of them are 3 minutes by car. 
-
-Groups of participants can stay in a school gymnasium/sports hall. The school will provide gym/yoga mats. Participants must bring their own bedding (sleeping bag, sheets, pillows, …). The schools have sanitary facilities. The cost of this accommodation will be approximately $10 USD per person per night.
-
-We also have arranged for block bookings at the following hotels: 
-
--   Jugendgästehaus Hotel,
--   Parkhotel Hotel,
--   [Rilano Hotel](https://www.rilano-247-hotel-wolfenbuettel.de/),
--   Hotel Forsthaus Hotel,
--   Bundesakademie (Gaestehaus) Hotel,
--   Landhaus Dürkop Hotel, 
--   Hotel Gästehaus Linden. 
-
-Make sure that you use the FIRA code for your reservation. [Special room rates for FIRA 2023 participants and reservation form](https://www.rilano-247-hotel-wolfenbuettel.de/)
-
-#### **Registration fee**
-
-**Category**
-
-**Early bird**
-
-**registration fee** **by 18th May**
-
-**Regular**
-
-**registration fee by 6th June**
-
-**Late** 
-
-**registration fee** **by 15th June**
-
-**Additional member**
-
-**Condition**
-
-Sport/ 
-
-Challenge/ Air
-
-680
-
-750
-
-850
-
-250
-
-1 coach/ 4 members
-
-Youth
-
-160
-
-200
-
-250
-
-–
-
-up to 3 games
-
-Youth coach
-
-100
-
-150
-
-200
-
-–
-
-FIRA Frontiers Camp Participant
-
-–
-
-250
-
-350
-
-–
-
-Includes registration, teaching material, and  
-
-FIRA Summit
-
-–
-
-250
-
-350
-
-–
-
-A registration for Sports/Challenge/Air/Youth/Youth Coach/ and Frontiers Camp Participant includes complementary registration to FIRA summit
-
-##### **More information on the FIRA official website** 
-
-[**www.firaworldcup.org**](/) 
-
-##### **More information on the FIRA social medias**
-
-[**https://www.facebook.com/groups/firarobot/**](https://www.facebook.com/groups/firarobot/) 
-
-[**https://www.instagram.com/firaworldcup/?hl=en**](https://www.instagram.com/firaworldcup/?hl=en) 
-
-[**https://www.linkedin.com/company/fira-roboworldcup/**](https://www.linkedin.com/company/fira-roboworldcup/) 
-
-**Contact**    
-
-FIRA HQ Executive Secretary:  Christine Kim [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmai.com)/ +82-10-5208-4354
-
-FIRA World Summit Chair: Prof. Soroush Sadeghnejad [summit@firaworldcup.org](mailto:summit@firaworldcup.org)/ +98-21-64545952
-
-#### The latest online version of CFP
-
-#### Registration Link
+- **FIRA HQ Executive Secretary:** Christine Kim, [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com), +82-10-5208-4354
+- **FIRA World Summit Chair:** Prof. Soroush Sadeghnejad, [summit@firaworldcup.org](mailto:summit@firaworldcup.org), +98-21-64545952

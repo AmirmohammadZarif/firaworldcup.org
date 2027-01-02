@@ -12,16 +12,11 @@ source:
   url: https://firaworldcup.org/research/fira-world-summit-2021/important-dates/
 ---
 
-#### FIRA 2021 World Summit
+The key dates for the FIRA World Summit 2021 are below.
 
-#### Important Dates
-
-Submission of short papers: 25 October 2021
-
-Notification to authors: 15 November 2021
-
-Submission of camera-ready copies: 30 November 2021
-
-FIRA World Summit 2021: 1-7 December 2021
-
-## The latest online version of CFP
+| Milestone | Date |
+| --- | --- |
+| Submission of short papers | 25 October 2021 |
+| Notification to authors | 15 November 2021 |
+| Submission of camera-ready copies | 30 November 2021 |
+| FIRA World Summit 2021 | 1–7 December 2021 |

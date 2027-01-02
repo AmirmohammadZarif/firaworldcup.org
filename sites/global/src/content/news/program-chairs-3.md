@@ -10,19 +10,26 @@ source:
   url: https://firaworldcup.org/uncategorized/program-chairs-3/
 ---
 
-## Program Committee
+The FIRA World Summit 2023 is run by a program committee and an organizing committee.
 
--   [Prof. Soroush Sadeghnejad](mailto:s.sadeghnejad@aut.ac.ir), Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran
--   [Prof. Reinhard Gerndt](mailto:r.gerndt@ostfalia.de), Ostfalia University of Applied Sciences, Wolfenbüttel, Deutschland.
+## Program committee
+
+| Name | Affiliation |
+| --- | --- |
+| [Prof. Soroush Sadeghnejad](mailto:s.sadeghnejad@aut.ac.ir) | Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran |
+| [Prof. Reinhard Gerndt](mailto:r.gerndt@ostfalia.de) | Ostfalia University of Applied Sciences, Wolfenbüttel, Germany |
 
 ## Organizing committee
 
--   [Prof. Jacky Baltes](http://jacky.baltes@ntnu.edu.tw), National Taiwan Normal University, Taipei, Taiwan
--   [Prof. Kuo-Yang Tu](mailto:tukyforeign@gmail.com), National Kaohsiung University of Science and Technology (NKUST), Kaohsiung, Taiwan
--   [Prof. Soroush Sadeghnejad](mailto:s.sadeghnejad@aut.ac.ir), Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran
+| Name | Affiliation |
+| --- | --- |
+| [Prof. Jacky Baltes](mailto:jacky.baltes@ntnu.edu.tw) | National Taiwan Normal University, Taipei, Taiwan |
+| [Prof. Kuo-Yang Tu](mailto:tukyforeign@gmail.com) | National Kaohsiung University of Science and Technology (NKUST), Kaohsiung, Taiwan |
+| [Prof. Soroush Sadeghnejad](mailto:s.sadeghnejad@aut.ac.ir) | Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran |
 
-**Contact**    
+## Contact
 
-FIRA HQ Executive Secretary:  Christine Kim [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmai.com)/ +82-10-5208-4354
-
-FIRA World Summit Chair: Prof. Soroush Sadeghnejad [summit@firaworldcup.org](mailto:summit@firaworldcup.org)/ +98-21-64545952
+| Role | Name | Email | Phone |
+| --- | --- | --- | --- |
+| FIRA HQ Executive Secretary | Christine Kim | [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com) | +82-10-5208-4354 |
+| FIRA World Summit Chair | Prof. Soroush Sadeghnejad | [summit@firaworldcup.org](mailto:summit@firaworldcup.org) | +98-21-64545952 |

@@ -1,6 +1,6 @@
 ---
 /**
- * A news article: crumb, title block, cover, body and source line.
+ * A news article: crumb, title block, cover and body.
  *
  * Its own component so the same markup renders in two places: the built
  * page, where the body is Astro's rendered Markdown, and TinaCMS's live
@@ -27,7 +27,6 @@ interface Props {
   coverAlt?: string;
   categories?: string[];
   topics?: string[];
-  source?: { origin?: string; url?: string };
   fields?: Partial<Record<"title" | "date" | "summary" | "cover" | "body", string>>;
 }
 
@@ -39,7 +38,6 @@ const {
   coverAlt,
   categories = [],
   topics = [],
-  source,
   fields = {},
 } = Astro.props;
 
@@ -102,16 +100,13 @@ const posterLayout = Boolean(cover) && (shape === "portrait" || shape === "squar
     <slot />
   </Prose>
 
-  <footer class="foot">
-    {topics.length > 0 && <p class="label">{t.filedUnder}: {topics.join(", ")}</p>}
-    {
-      source?.origin === "wordpress" && source.url && (
-        <p class="label">
-          {t.originallyPublished} <a href={source.url}>{t.previousSite}</a>.
-        </p>
-      )
-    }
-  </footer>
+  {
+    topics.length > 0 && (
+      <footer class="foot">
+        <p class="label">{t.filedUnder}: {topics.join(", ")}</p>
+      </footer>
+    )
+  }
 </article>
 
 <style>
@@ -223,12 +218,5 @@ const posterLayout = Boolean(cover) && (shape === "portrait" || shape === "squar
     margin-top: var(--space-l);
     padding-top: var(--space-m);
     border-top: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-  }
-
-  .foot a {
-    color: var(--brand-accent);
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-title: FIRA RoboWorld Cup and Summit 2024 Call for Paper
+title: "FIRA RoboWorld Cup and Summit 2024: Call for papers"
 date: 2024-05-04T17:38:13
 draft: false
 summary: "Teams and researchers are invited to São Luís, Maranhão, Brazil, for the 2024 cup and summit, 5–9 August."
@@ -12,236 +12,139 @@ source:
   url: https://firaworldcup.org/news/fira-roboworld-cup-and-summit-2024-call-for-paper/
 ---
 
-## **FIRA RoboWorld Cup and Summit 2024**
+The Federation of International RoboSports Association (FIRA) invites new and returning participants to the FIRA RoboWorld Cup and Summit 2024 in São Luís, State of Maranhão, Brazil. The competition will be held from 5 to 9 August 2024.
 
-##### **5-9 August, 2024, Sao Luis, State of Maranhão, Brasil**
+FIRA is the oldest intelligent robot soccer competition, founded by Prof. Jong-Hwan Kim, KAIST, Korea, in 1996. It focuses on three goals: (a) to provide challenging and motivating benchmark problems for state-of-the-art research in intelligent robotics, (b) to give senior students valuable skills and experience that allow them to be productive and develop their careers in the new economy, and (c) to introduce junior students to the fundamentals of STEAM topics (science, technology, engineering, art and math).
 
-The Federation of International RoboSports Association (FIRA) invites new and old participants to the FIRA 2024 RoboWorld Cup and Summit in Sao Luis, Brazil.  The competition is to be held from 5th to 9th August 2024. FIRA is the oldest intelligent robot soccer competition and was founded by Prof. Jong-Hwan Kim, KAIST, Korea in 1996. FIRA focuses on three goals: (a) to provide challenging and motivating benchmark problems for state of the art research in intelligent robotics, (b) to give senior students with valuable skills and experiences that allow them to be productive and develop their careers in the new economy, and (c) to introduce junior students to the fundamentals of STEAM topics (Science, Technology, Engineering, Art, and Math).
+## Leagues
 
-The FIRA RoboWorld Cup includes competitions in the following leagues: 
+The FIRA RoboWorld Cup includes competitions in the following leagues:
 
--   [FIRA AIR](/categories/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
--   [FIRA Sports](/categories/sports) was the goal of developing robot athletes that can compete against humans in Olympic events 
--   [FIRA Challenges](/categories/challenge) focuses on complex challenges in industrial, rescue, and service robot settings
--   [FIRA Youth](/categories/youth) are competitions for our younger participants such as the mission impossible events
+- [FIRA Air](/categories/air) includes the use of autonomous flying vehicles in urban and disaster scenarios.
+- [FIRA Sports](/categories/sports) has the goal of developing robot athletes that can compete against humans in Olympic events.
+- [FIRA Challenge](/categories/challenge) focuses on complex challenges in industrial, rescue, and service robot settings.
+- [FIRA Youth](/categories/youth) holds competitions for younger participants, such as the Mission Impossible events.
 
-FIRA has experienced rapid growth in recent years. Before COVID-19 pandemic, the FIRA RoboWorld Cup 2019 in Changwon, South Korea attracted more than 1,500 participants.  During the heavy influence from COVID-19, FIRA still organized an on-line event, SimulCup in 2020 – 2022.  Making the FIRA RoboWorld Cup results in over 20 participating countries in 2023.
+FIRA has experienced rapid growth in recent years. Before the COVID-19 pandemic, the FIRA RoboWorld Cup 2019 in Changwon, South Korea, attracted more than 1,500 participants. During the pandemic, FIRA still organised an online event, the SimulCup, from 2020 to 2022, and the FIRA RoboWorld Cup 2023 drew over 20 participating countries. Friendly competitions in the FIRA RoboWorld Cup give all participants a chance to make new friends and learn from each other.
 
-Friendly competitions in the FIRA RoboWorld Cup give all participants a chance to make new friends and learn from each other.
+## Important dates
 
-**Important Dates**
+| Date | Milestone |
+| --- | --- |
+| 22 May 2024 | Deadline for submission of qualification material |
+| 31 May 2024 | Notification to qualified teams |
+| 15 June 2024 | Deadline for early-bird registration |
+| 15 July 2024 | Deadline for regular registration |
+| 2–4 August 2024 | FIRA Frontiers Camp |
+| 5–9 August 2024 | FIRA RoboWorld Cup and FIRA Summit |
 
-**22nd May 2024**
+## Qualification
 
-Deadline for submission of qualification material
+Teams that are interested in participating must submit their qualification material before the deadline. The qualification procedure depends on the division and league. Please contact the chairs and co-chairs of the event if you have any further questions.
 
-**31st May, 2024**
+### FIRA Sports, FIRA Challenge and FIRA Air
 
-Notification to qualified teams
+Qualification consists of two parts: (1) a video of at most 5 minutes showing the performance of your robot, and (2) a research paper for the FIRA World Summit (up to 12 pages in Springer LNCS format).
 
-**15th June, 2024**
+### Videos
 
-Deadline for early-bird registration
+Videos must be uploaded to a publicly accessible video-sharing site such as YouTube or Vimeo, with a link posted on the FIRA official registration website, available on the [FIRA website](/).
 
-**15 July 2024**
+### Team Description Paper (TDP)
 
-Deadline for regular registration
+All teams this year should submit a Team Description Paper of at most 6 pages, in PDF format. It fully describes the scientific aspects of your robot system and your research interests, summarises previous achievements in research and development and publications, and mentions prior performance in FIRA competitions.
 
-**2nd – 4th August 2024**
+The TDP must follow the LNCS format, which can be downloaded from [Springer's LNCS page](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0). Please pay special attention to the "Author guidelines" you will find there. Teams that do not follow the LNCS formatting and style guidelines will not be qualified.
 
-FIRA Frontiers Camp
+### FIRA Youth
 
-**5th – 9th August 2024**
+Teams that are represented by a FIRA Chapter must qualify and register via their FIRA Chapter.
 
-FIRA RoboWorld Cup and FIRA Summit
+Teams that do not yet have a chapter may contact FIRA HQ directly for qualification. In this case, they should submit a two-page write-up in English describing their previous experience in robotics and their motivation for joining the FIRA competition.
 
-#### **Qualification**
+Participants who would like to take part in the United Nations Mission must also submit a two-page write-up in English describing their previous experience in robotics and their motivation for joining the United Nations Mission.
 
-Teams that are interested in participating must submit their qualification material before the deadline. The qualification procedure is dependent on the division and league. Please contact the chairs and co-chairs of the event if you have any further questions.
+Each participant can register for at most three events.
 
-##### **FIRA Sports, FIRA Challenge, and FIRA Air**
+Mission Impossible consists of three events this year: (1) Mission Impossible H (Hardware), (2) Mission Impossible S (Software) and (3) Mission Impossible U (United), with a prize for the best team over all three events, Mission Impossible Allround.
 
-Qualification consists of two parts: (1) A max. 5 min long video showing the performance of your robot, and (2) a research paper for FIRA World Summit (max. 12 pages in Springer LNCS format). 
+## Travel
 
-##### **Videos**
+São Luís (Brazilian Portuguese: [sɐ̃w luˈis], Saint Louis) is the capital and largest city of the Brazilian state of Maranhão. The city lies on Upaon-açu Island (Big Island, in the Tupi language), or Ilha de São Luís (Saint Louis' Island), in the Baía de São Marcos (Saint Mark's Bay), an extension of the Atlantic Ocean that forms the estuary of the Pindaré, Mearim, Itapecuru and other rivers.
 
-Videos must be uploaded to a publicly accessible video sharing site such as Youtube or Vimeo. Post a link into the FIRA official registration website, available in [/](/)  
+August is the sunniest month of the year, with average temperatures between 25 °C and 32 °C.
 
-##### **Team description paper (TDP)**
+The nearest airport is São Luís–Marechal Cunha Machado International Airport, 15 km (9 mi) from downtown São Luís.
 
-All teams from this year should submit a team description paper (TDP).  The TDP is limited to 6 pages maximum and must be submitted in PDF format. This report fully describes the scientific aspects of your robot system and your research interests, includes a summary of previous relevant achievements in research and development as well as publications, and mentions prior performance in FIRA competitions.
+## Accommodation
 
-The TDP must follow the LNCS format which can be downloaded from  [http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0](http://www.springer.com/computer/lncs?SGWID=0-164-6-793341-0). Please pay special attention to the “Author guidelines” that you’ll be able to find there. Teams that do to follow the LNCS formatting and style guidelines will not be qualified. 
+There are many hotels near the venue, but there is no dormitory in the area. The hotels listed below offer special rates to FIRA participants: see the [hotel information for FIRA participants](https://docs.google.com/document/d/1x0wFNtoK0DzdmHhCNxhJApLJ9BpmhkvAdT6Oz779WvY/edit?usp=sharing).
 
-##### **FIRA Youth**
+## Registration fees (USD)
 
-Teams that are represented by a FIRA Chapter must qualify and register via their FIRA Chapter. 
+| Category | Early bird, by 15 June | Regular, by 15 July | Late, by 25 July | Additional member | Condition |
+| --- | --- | --- | --- | --- | --- |
+| Sports, Challenge, Air | 680 | 750 | 850 | 250 | 1 coach and 4 members |
+| Youth | 420 | 550 | 700 | – | 2 members and 1 coach |
+| Youth additional member | 180 | 220 | 270 | – | Up to 2 members can be added per team |
+| Parents and chaperones | 180 | 220 | 270 | – | |
+| FIRA Summit | – | 250 | 350 | – | |
 
-Teams that do not yet have a chapter may contact FIRA HQ directly for qualification. In this case, they should submit a two page write-up in English describing their previous experience in robotics and their motivation for joining the FIRA competition.
+A registration for Sports, Challenge, Air, Youth, Youth coach or Frontiers Camp participant includes complimentary registration to the FIRA Summit.
 
-In addition, participants that would like to take part in the United Nations Mission must submit a two page write-up in English describing their previous experience in robotics and their motivation for joining the United Nations Mission. 
+- Youth teams must have at most one coach and two student members to register. We strongly recommend that teams register all their students at once.
+- Parents or additional coaches need to register as Youth parents or chaperones to enter the site at any time, be admitted to certain restricted areas and take part in social events.
+- The team work area is not accessible at any time. Parents who want to visit the site only during public hours, and only in areas open to the public, do not need to register but must buy a visitor ticket.
+- Invitation letters for Summit-only participants are issued only to those with accepted publications. On the registration website, choose "Summit 2024 Event" for your registration.
+- All registered team members are automatically admitted to the FIRA Summit and do not need to register separately.
 
-Please note that each participant can only register in a maximum of three events.
+## Payment
 
-Mission Impossible consists of three events this year, (1) Mission Impossible\_H (Hardware) (2) Mission Impossible\_S (Software) (3) Mission Impossible\_U (United), and a prize for best team over all three events Mission Impossible Allround. 
+The registration website offers the following payment options:
 
-#### **FIRA 2024 World Summit**
+- **PayPal**, the preferred method.
+- **Wire transfer (USD)**, available only until **25 July 2024**, for exceptional cases where credit card payment is not possible.
 
-The [FIRA World Summit](https://docs.google.com/document/d/1CpID2LZM6jaI3_Up4uCpK9tyiC8LIQbO6CqFL_0KPPs/edit#heading=h.xgmwylz4czfj) will be held in conjunction with FIRA Robot World,  from 5th to 9th August, 2024. The purposes of organizing FIRA RoboWorld Cup and Summit are to share many ideas and research results in AI and robotics areas. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems. Please go through the Summit 2024 CfP for more information 
+Registration is complete only once the full amount due, in US dollars, has been received in the bank account on or before the relevant date (for example, 15 June for early registration). It is your responsibility to make sure this happens. To help speed up the payment process, please send your wire transfer details to [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com). Wire transfer payments will be deactivated after 25 July 2024.
 
-#### **Best Student Paper Award** 
+## Visas and cancellation
 
-FIRA Summit will award one best student paper award to the paper with a student as first author and that was presented by a student during the summit. The award will be judged by a jury whose members were selected from the FIRA community.
+Participants from some countries need a visa for Brazil. Once team and member registration is complete (received and paid in full), an invitation letter will be sent to those who requested one.
 
-**Submission**
+If your visa application is unsuccessful, your registration was completed (that is, payment received) by **16 June 2024**, and you request cancellation before **16 July 2024**, the full registration amount will be refunded, less a handling charge of $100 per person if the team is also cancelled. Otherwise, there is no refund.
 
-Papers submitted should be written **in English** and at least two pages in **single-column formats**. All papers will be peer-reviewed, and evaluated by members of the senior FIRA Summit program committee.
+## FIRA World Summit 2024
 
-Papers should be formatted following the LNAI author guidelines ([https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines)) and must be electronically submitted through the EasyChair electronic submission system.
+The [FIRA World Summit](https://docs.google.com/document/d/1CpID2LZM6jaI3_Up4uCpK9tyiC8LIQbO6CqFL_0KPPs/edit#heading=h.xgmwylz4czfj) will be held in conjunction with the FIRA RoboWorld Cup, from 5 to 9 August 2024, to share ideas and research results in AI and robotics. The Summit solicits novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems. See the Summit 2024 call for papers for more information.
 
-**Selected papers will be recommended to be submitted to the Special Issue of the Knowledge Engineering Review, indexed in Science Citation Index (SCI) of Web of Science.**  
+### Best student paper award
 
-**Dr. Cheng Memorial Scholarship**
+The FIRA Summit will give one best student paper award to a paper whose first author is a student and which a student presents during the Summit. A jury drawn from the FIRA community judges the award.
 
-The FIRA headquarter will award two scholarships ($500 travel support for FIRA 2024) for the one male and one female student participating in FIRA 2025. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015. 
+### Submission
 
-The applications for the scholarship must be submitted by the team leaders. Each team leader is allowed to nominate one male and one female student from their team for this award. The students must prepare a 2 – 3-page application showing their technical skills, awareness of social issues, leadership potential, and extracurricular activities. The report also must clearly indicate their name, team name and their previous involvement in robotics and the FIRA competitions. The deadline for submission is the end of the second day of every year’s FIRA RoboWorld Cup competition. The application should be submitted via email to <[hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com)\>.   
+Papers must be written in English and be at least two pages long in single-column format. All papers are peer reviewed and evaluated by members of the senior FIRA Summit programme committee.
 
-**Travel**
+Format papers following the [LNAI author guidelines](https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines) and submit them electronically through the EasyChair submission system.
 
-São Luís (Brazilian Portuguese: \[sɐ̃w luˈis\], Saint Louis) is the capital and largest city of the Brazilian state of Maranhão. The city is located on Upaon-açu Island (Big Island, in Tupi Language) or Ilha de São Luís (Saint Louis’ Island), in the Baía de São Marcos (Saint Mark’s Bay), an extension of the Atlantic Ocean which forms the estuary of Pindaré, Mearim, Itapecuru and other rivers. 
+**Selected papers will be recommended for submission to the special issue of the Knowledge Engineering Review, indexed in the Science Citation Index (SCI) of Web of Science.**
 
-August is the sunniest month of the year with a monthly average temperature between 25 °C to 32 °C. 
+## Dr. Cheng Memorial Scholarship
 
-You can fly in to **“São Luís–Marechal Cunha Machado International Airport”** which is located 15 km (9 mi) from downtown São Luís.
+FIRA headquarters will award two scholarships ($500 travel support for FIRA 2024) to one male and one female student participating in FIRA 2025. The scholarships are in memory of Dr. Chi Tai Cheng, a very active and influential member of the FIRA community who sadly passed away from cancer in 2015.
 
-**Accommodation** 
+Team leaders submit the applications, and each may nominate one male and one female student from their team. Students prepare a 2–3 page application showing their technical skills, awareness of social issues, leadership potential and extracurricular activities, clearly stating their name, team name and previous involvement in robotics and FIRA competitions. The deadline is the end of the second day of each year's FIRA RoboWorld Cup. Send applications by email to [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com).
 
-There are many hotels near the venue however, there is no dormitory in the area. Please check out hotels below, hotels provide special rates from FIRA participants. 
+## More information
 
-[Hotel information for FIRA participants](https://docs.google.com/document/d/1x0wFNtoK0DzdmHhCNxhJApLJ9BpmhkvAdT6Oz779WvY/edit?usp=sharing)
+- [FIRA website](/)
+- [FIRA on Facebook](https://www.facebook.com/groups/firarobot/)
+- [FIRA on Instagram](https://www.instagram.com/firaworldcup/?hl=en)
+- [FIRA on LinkedIn](https://www.linkedin.com/company/fira-roboworldcup/)
+- [The latest online version of the call for papers](https://docs.google.com/document/d/1P06B1jmgHYbEnvA2wN1ATRdMC0CVpgSFxCoYa9qivZg/edit?usp=sharing)
+- [Registration on AVIS Events](http://events.avisengine.com)
 
-#### **Registration fee**
+## Contact
 
-Category
-
-Early bird
-
-registration fee by 15th June
-
-Regular
-
-registration fee by 15th July
-
-Late
-
-registration fee by 25th July
-
-Additional member
-
-Condition
-
-Sport/ 
-
-Challenge/ Air
-
-680
-
-750
-
-850
-
-250
-
-1 coach/ 4 members
-
-Youth
-
-420
-
-550
-
-700
-
-–
-
-2 members + 1 coach
-
-Additional member fee/Youth
-
-180
-
-220
-
-270
-
-–
-
-up to 2 members can be added  per a team
-
-parents/chaperones
-
-180
-
-220
-
-270
-
-–
-
-  
-
-FIRA Summit
-
-–
-
-250
-
-350
-
-–
-
-A registration for Sports/Challenge/Air/Youth/Youth Coach/ and Frontiers Camp Participant includes complementary registration to FIRA summit
-
--   Youth teams must have at most one coach and two student members to register. We strongly recommend teams register all team students at once.
--   Parents or other coaches need to register as Youth parents/chaperones for permission to enter the site at any time, be admitted to certain restricted areas, and participate in social events. 
--   The team’s work area is not accessible at any time. Parents accompanying their children who want to visit the site only during public access hours and only in areas open to the public do not need to register but buy a visitor ticket.
--   Invitation letters to FIRA Summit only participants are issued to those with accepted publications. On the registration website, choose “Summit 2024 Event” for your possible registration. 
--   All registered team members are automatically admitted to the FRIA Summit, and they do not need to register separately.
-
-**Payment methods**
-
-Our registration website offers the following payment options:
-
--   PayPal payment. This is the preferred method.
--   Wire Transfer (USD). Available only until **July 25, 2024.** Wire transfer should be used in exceptional cases only if credit card payment is not possible.
-
-Registration will be considered complete only if the amount due is received in its totality in US Dollars in the bank account on or before the respective date (e.g., June 15, for early registration). It is your responsibility to ensure this will be the case. To help expedite the payment process, please send your wire transfer transaction information to [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmai.com). Wire transfer payments will be deactivated after **July 25, 2024**.
-
-**Visas and cancellation policy**
-
-Participants from some countries require a visa for Brazil. Once the team registration and member registration have been completed (received and paid in total), an invitation letter will be sent to those who requested one.  
-
-If your visa application is unsuccessful and your registration was completed (i.e., the payment received) by **June 16, 2024**, and your cancellation is requested before **July 16, 2024,** then the total registration amount will be refunded, except for a handling charge of $100 per person, if the team is also canceled. Otherwise, there is no refund.
-
-##### **More information on the FIRA official website** 
-
-[**www.firaworldcup.org**](/) 
-
-##### **More information on the FIRA social medias**
-
-[**https://www.facebook.com/groups/firarobot/**](https://www.facebook.com/groups/firarobot/) 
-
-[**https://www.instagram.com/firaworldcup/?hl=en**](https://www.instagram.com/firaworldcup/?hl=en) 
-
-[**https://www.linkedin.com/company/fira-roboworldcup/**](https://www.linkedin.com/company/fira-roboworldcup/) 
-
-**Contact**    
-
-FIRA HQ Executive Secretary:  Christine Kim [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmai.com)/ +82-10-5208-4354
-
-FIRA World Summit Chair: Prof. Soroush Sadeghnejad [summit@firaworldcup.org](mailto:summit@firaworldcup.org)/ +98-21-64545952
-
-#### The latest online version of CFP
-
-#### Registration Link
+- **FIRA HQ Executive Secretary:** Christine Kim, [hqoffice.fira@gmail.com](mailto:hqoffice.fira@gmail.com), +82-10-5208-4354
+- **FIRA World Summit Chair:** Prof. Soroush Sadeghnejad, [summit@firaworldcup.org](mailto:summit@firaworldcup.org), +98-21-64545952

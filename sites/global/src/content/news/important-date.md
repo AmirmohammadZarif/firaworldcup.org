@@ -13,16 +13,12 @@ source:
   url: https://firaworldcup.org/research/fira-world-summit-2022/important-date/
 ---
 
-#### FIRA 2022 World Summit
+We call for short papers reporting innovative, original research relevant to intelligent robotics and artificial intelligence. Within the scope of the [Summit topics](/news/submission-2), we also encourage high-quality short overview articles and papers describing real-world applications. We invite researchers to submit their work whether or not they take part in the FIRA competitions or have a FIRA team.
 
-#### Important Dates
+## Important dates
 
-Submission of short papers: 15th July 2022
-
-Notification to authors: 5th August 2022
-
-FIRA World Summit 2022: 26th – 30th August 2022
-
-We call for submissions of short papers, reporting innovative, original research with relevance to areas of intelligent robotics and artificial intelligence. A detailed list of topics is given below. Within the described scope of topics we also encourage submissions of high-quality overview short articles, papers describing real-world. We invite researchers to submit their work independently of whether they participate in the FIRA competitions or have a FIRA team.
-
-## The latest online version of CFP
+| Milestone | Date |
+| --- | --- |
+| Submission of short papers | 15 July 2022 |
+| Notification to authors | 5 August 2022 |
+| FIRA World Summit 2022 | 26–30 August 2022 |

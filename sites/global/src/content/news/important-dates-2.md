@@ -10,16 +10,12 @@ source:
   url: https://firaworldcup.org/uncategorized/important-dates-2/
 ---
 
-#### FIRA 2023 World Summit
+We call for short papers reporting innovative, original research relevant to intelligent robotics and artificial intelligence. Within the scope of the [Summit topics](/news/submission-3), we also encourage high-quality short overview articles and papers describing real-world applications. We invite researchers to submit their work whether or not they take part in the FIRA competitions or have a FIRA team.
 
-#### Important Dates
+## Important dates
 
-Submission of short papers: 5th June 2023
-
-Notification to authors: 30th June 2023
-
-FIRA World Summit 2023: 17th – 31st July 2023
-
-We call for submissions of short papers, reporting innovative, original research with relevance to areas of intelligent robotics and artificial intelligence. A detailed list of topics is given below. Within the described scope of topics we also encourage submissions of high-quality overview short articles, papers describing real-world. We invite researchers to submit their work independently of whether they participate in the FIRA competitions or have a FIRA team.
-
-## The latest online version of CFP
+| Milestone | Date |
+| --- | --- |
+| Submission of short papers | 5 June 2023 |
+| Notification to authors | 30 June 2023 |
+| FIRA World Summit 2023 | 17–21 July 2023 |

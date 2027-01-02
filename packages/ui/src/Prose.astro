@@ -85,6 +85,26 @@ const { field } = Astro.props;
     background: var(--surface-sunken);
   }
 
+  /* A paragraph of nothing but linked images is a gallery — the migrated
+     photo pages are written that way. Lay the thumbnails out as a grid that
+     opens each photo full size, rather than a run of inline images. */
+  .prose :global(p:has(> a + a > img)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+    gap: var(--space-s);
+  }
+
+  .prose :global(p:has(> a + a > img) > a) {
+    display: block;
+  }
+
+  .prose :global(p:has(> a + a > img) img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
   .prose :global(blockquote) {
     margin-inline: 0;
     padding-inline-start: var(--space-m);
@@ -131,6 +151,13 @@ const { field } = Astro.props;
     text-align: start;
     padding: var(--space-xs) var(--space-s);
     border-bottom: 1px solid var(--line);
+  }
+
+  /* In a table, breaking links anywhere lets a column shrink until "2024"
+     wraps after its third digit. Tables scroll instead, so a link there
+     only breaks when a single word cannot fit. */
+  .prose :global(:is(td, th) a) {
+    overflow-wrap: break-word;
   }
 
   .prose :global(th) {

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import Flag from "@fira/ui/Flag.astro";
+import PersonCard from "../components/PersonCard.astro";
 import site from "virtual:fira/site";
 
 import { getCategoriesWithLeagues, getPeopleGroups } from "../content.ts";
@@ -45,14 +45,6 @@ const ordered = [...groups.keys()].sort((a, b) => {
 const groupTitle = (key: string) =>
   t.groups[key] ?? key.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
-/** Initials, for the people who have no portrait on file. */
-const initials = (name: string) =>
-  name
-    .replace(/^(Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.)\s+/, "")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("");
 ---
 
 <Base title={t.organization} section="/organization" description={t.organizationDescription}>
@@ -69,42 +61,7 @@ const initials = (name: string) =>
 
           <ul class="people">
             {groups.get(key)!.map((person) => (
-              <li
-                class="person"
-                style={
-                  person.data.category
-                    ? `--hue: var(--category-${person.data.category})`
-                    : undefined
-                }
-              >
-                {person.data.photo ? (
-                  <img
-                    class="portrait"
-                    src={person.data.photo}
-                    alt={person.data.photoAlt ?? person.data.name}
-                    width="200"
-                    height="200"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  /* Not every committee member has a photograph on file, and a
-                     blank square reads as a broken image rather than an
-                     absence. Their initials hold the space instead. */
-                  <span class="portrait placeholder" aria-hidden="true">
-                    {initials(person.data.name)}
-                  </span>
-                )}
-
-                <p class="name">{person.data.name}</p>
-                <p class="role label">{person.data.role}</p>
-                {person.data.country && (
-                  <p class="country">
-                    <Flag country={person.data.country} base={site.flagBase} />
-                    {person.data.country}
-                  </p>
-                )}
-              </li>
+              <PersonCard {...person.data} />
             ))}
           </ul>
         </section>
@@ -115,32 +72,20 @@ const initials = (name: string) =>
       committees.length > 0 && (
         <section class="group">
           <h2>{groupTitle(LEAGUE_GROUP)}</h2>
-          <ul class="committees">
+          <div class="committees">
             {committees.map(({ league, category, members }) => (
-              <li class="committee" style={`--hue: var(--category-${category})`}>
+              <section class="committee" style={`--hue: var(--category-${category})`}>
                 <h3>
                   <a href={`/categories/${category}/${league.id}`}>{league.data.title}</a>
                 </h3>
-                <ul>
+                <ul class="people">
                   {members.map((person) => (
-                    <li>
-                      <span class="member">{person.data.name}</span>
-                      <span class="seat">
-                        {person.data.role}
-                        {person.data.country && (
-                          <>
-                            {" · "}
-                            <Flag country={person.data.country} base={site.flagBase} />
-                            {person.data.country}
-                          </>
-                        )}
-                      </span>
-                    </li>
+                    <PersonCard {...person.data} />
                   ))}
                 </ul>
-              </li>
+              </section>
             ))}
-          </ul>
+          </div>
         </section>
       )
     }
@@ -181,100 +126,23 @@ const initials = (name: string) =>
     gap: var(--space-l) var(--space-m);
   }
 
-  .person {
+  .committees {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xs);
-    min-width: 0;
+    gap: var(--space-xl);
   }
 
-  .portrait {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunken);
-    margin-bottom: var(--space-2xs);
-    /* A chair's category, as the same hue the rest of the site uses for it. */
-    border-block-end: 3px solid var(--hue, transparent);
-  }
-
-  .placeholder {
-    display: grid;
-    place-items: center;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--step-3);
-    color: var(--ink-muted);
-  }
-
-  .name {
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .role {
-    color: var(--ink-muted);
-  }
-
-  .committees {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: var(--space-s);
-  }
-
-  .committee {
-    padding: var(--space-m);
-    border-radius: var(--radius-lg);
-    background: var(--surface-sunken);
-    border-block-start: 4px solid var(--hue);
-  }
-
+  /* Each league is a sub-group in its category's hue: the heading carries
+     the colour, the people below are the same cards as every other body. */
   .committee h3 {
     font-size: var(--step-1);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-m);
+    padding-inline-start: var(--space-s);
+    border-inline-start: 4px solid var(--hue);
   }
 
   .committee h3 a {
     text-decoration: none;
     color: var(--hue);
-  }
-
-  .committee ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-  }
-
-  .committee li {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .member {
-    font-weight: 600;
-  }
-
-  .seat {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.3em;
-    font-size: 0.864rem;
-    color: var(--ink-muted);
-  }
-
-  .country {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    color: var(--ink-muted);
-    font-size: 0.9rem;
   }
 </style>

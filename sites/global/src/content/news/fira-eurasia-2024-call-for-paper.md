@@ -1,5 +1,5 @@
 ---
-title: FIRA Eurasia RoboWorld Cup 2024
+title: "FIRA Eurasia RoboWorld Cup 2024: Call for participation"
 date: 2024-09-26T14:20:23
 draft: false
 summary: "The FIRA Eurasia Regional Chapter invites teams to Van, Türkiye, for the Eurasia RoboWorld Cup, 6–9 November 2024."
@@ -12,10 +12,6 @@ source:
   id: 6174
   url: https://firaworldcup.org/news/fira-eurasia-2024-call-for-paper/
 ---
-
-## FIRA Eurasia RoboWorld Cup 2024
-
-**6–9 November 2024, Van, Türkiye**
 
 Hosted by the FIRA Eurasia Regional Chapter in Van, Türkiye, and organised by the FIRA Eurasia Regional Chapter and AVIS Group.
 
@@ -86,9 +82,13 @@ Teams that do not yet have a chapter may contact FIRA HQ directly for qualificat
 
 Van Province lies in the Eastern Anatolian region of Türkiye, between Lake Van and the Iranian border. Its area is 20,921 km² and its population 1,128,749 (2022). The capital is the city of Van, with a population of 525,016 at the end of 2022, and the second-largest city is Erciş, with 92,945.
 
-**Weather in November.** Van averages about 10°C (50°F) in November, down from 17.1°C (62.8°F) in October. Late evenings and nights grow cold as winter approaches.
+### Weather in November
 
-**Accommodation.** There are many hotels near the venue but no dormitory in the area. Hotels offer special rates to FIRA Eurasia participants.
+Van averages about 10°C (50°F) in November, down from 17.1°C (62.8°F) in October. Late evenings and nights grow cold as winter approaches.
+
+### Accommodation
+
+There are many hotels near the venue but no dormitory in the area. Hotels offer special rates to FIRA Eurasia participants.
 
 ## Registration fees (USD)
 

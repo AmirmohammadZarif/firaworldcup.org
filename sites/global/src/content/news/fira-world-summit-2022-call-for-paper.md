@@ -1,5 +1,5 @@
 ---
-title: FIRA World Summit 2022 Call for Paper
+title: "FIRA World Summit 2022: Call for papers"
 date: 2022-04-18T13:11:48
 draft: false
 summary: "Short papers on robotics, intelligent systems and simulation for the 2022 Summit, 26–30 August."
@@ -13,14 +13,10 @@ source:
   url: https://firaworldcup.org/news/fira-world-summit-2022-call-for-paper/
 ---
 
-#### FIRA 2021 World Summit
+The FIRA World Summit will be held together with the FIRA Robot World SimulCup from 26–30 August 2022. The FIRA RoboWorld Cup and Summit are organised to share ideas and research results in AI and robotics. The Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
 
-#### Call for paper
+**Notice about the COVID-19 pandemic:** it is impossible to predict how the COVID-19 pandemic will progress. The organizing committee of the FIRA 2022 World Summit is therefore preparing to hold this year's conference fully online, on the official FIRA Discord channel.
 
-The FIRA World Summit will be held in conjunction with FIRA Robot World SimulCup, from 26th to 30th of August 2022. The purposes of organizing FIRA RoboWorldCup and Summit are to share many ideas and research results in AI and robotics areas. The FIRA Summit is soliciting novel research results on advanced robotics, intelligent systems, and building successful simulations for robots and systems.
+## Call for papers
 
-**Notice about COVID-19 pandemic**: It is impossible to predict the further progression of the COVID-19 pandemic. The organizing committee of the FIRA 2022 World Summit is therefore preparing himself to hold this year conference, fully online, via FIRA official discord channel.
-
-We call for submissions of short papers, reporting innovative, original research with relevance to areas of intelligent robotics and artificial intelligence. A detailed list of topics is given below. Within the described scope of topics we also encourage submissions of high-quality overview short articles, papers describing real-worldWe invite researchers to submit their work independently of whether they participate in the FIRA competitions or have a FIRA team.
-
-## The latest online version of CFP
+We call for short papers reporting innovative, original research relevant to intelligent robotics and artificial intelligence. Within the scope of the [Summit topics](/news/submission-2), we also encourage high-quality short overview articles and papers describing real-world applications. We invite researchers to submit their work whether or not they take part in the FIRA competitions or have a FIRA team.

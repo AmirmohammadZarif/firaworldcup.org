@@ -1,5 +1,5 @@
 ---
-title: FIRA World Summit 2021 Update – Submission of short papers date
+title: "FIRA World Summit 2021 update: Submission of short papers date"
 date: 2021-10-28T05:36:27
 draft: false
 summary: "The short-paper deadline moves from 25 October to 4 November 2021."
@@ -13,18 +13,13 @@ source:
   url: https://firaworldcup.org/news/fira-world-summit-2021-update-submission-of-short-papers-date/
 ---
 
-Updated Submission of short papers date
+The deadline for the **submission of short papers** has been **extended** from 25 October to **4 November 2021**.
 
-The deadline for the **submission of the shorts papers** has been updated and **extended** from **25th October** to **4th November**.
+## Important dates
 
-#### Important dates
-
-Submission of short papers: **4 November 2021 (Updated)**
-
-Notification to authors: **15 November 2021**
-
-Submission of camera-ready copies: **30 November 2021**
-
-FIRA World Summit 2021: **1-7 December 2021**
-
-## The latest online version of CFP
+| Milestone | Date |
+| --- | --- |
+| Submission of short papers | 4 November 2021 (updated) |
+| Notification to authors | 15 November 2021 |
+| Submission of camera-ready copies | 30 November 2021 |
+| FIRA World Summit 2021 | 1–7 December 2021 |

@@ -69,6 +69,35 @@ export async function getNewsForLeague(leagueId: string) {
 }
 
 /**
+ * One person often sits on several bodies — a vice president who also chairs
+ * a category, a secretary who co-chairs a league — and each seat is its own
+ * entry. A portrait uploaded for one seat belongs to the person, so an entry
+ * without a photo borrows one from another entry with the same name. Names
+ * are compared without titles, case or punctuation: "Prof. Jacky Baltes" and
+ * "Jacky Baltes" are the same person.
+ */
+const personKey = (name: string) =>
+  name
+    .replace(/^(Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.)\s+/i, "")
+    .toLowerCase()
+    .replace(/[^\p{L}]+/gu, "");
+
+function withSharedPortraits<T extends { data: { name: string; photo?: string; photoAlt?: string } }>(
+  entries: T[],
+): T[] {
+  const portraits = new Map<string, string>();
+  for (const entry of entries) {
+    const key = personKey(entry.data.name);
+    if (entry.data.photo && !portraits.has(key)) portraits.set(key, entry.data.photo);
+  }
+  return entries.map((entry) => {
+    if (entry.data.photo) return entry;
+    const photo = portraits.get(personKey(entry.data.name));
+    return photo ? { ...entry, data: { ...entry.data, photo, photoAlt: entry.data.name } } : entry;
+  });
+}
+
+/**
  * Committee members, grouped by the body they sit on.
  *
  * Returns groups rather than a flat list because that is the only shape the
@@ -76,7 +105,7 @@ export async function getNewsForLeague(leagueId: string) {
  * people re-derives it the same way.
  */
 export async function getPeopleGroups() {
-  const entries = published(await getCollection("people"));
+  const entries = withSharedPortraits(published(await getCollection("people")));
   const sorted = entries.sort(
     (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
   );
@@ -104,7 +133,7 @@ export const hasPeople = () => HAS_PEOPLE;
 /** The chair, co-chairs and technical committee of one league. */
 export async function getLeagueCommittee(leagueId: string) {
   if (!HAS_PEOPLE) return [];
-  const entries = published(await getCollection("people"));
+  const entries = withSharedPortraits(published(await getCollection("people")));
   return entries
     .filter((person) => person.data.league === leagueId)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
@@ -116,7 +145,7 @@ export async function getLeagueCommittee(leagueId: string) {
  */
 export async function getCategoryChairs(categoryId: string) {
   if (!HAS_PEOPLE) return [];
-  const entries = published(await getCollection("people"));
+  const entries = withSharedPortraits(published(await getCollection("people")));
   return entries
     .filter((person) => person.data.group === "general-chairs" && person.data.category === categoryId)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
